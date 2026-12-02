@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topological Insulators — Insulating Bulk, Conducting Edge</title>
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for Crisp Mathematical Typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- ========================================================================
+       CHROME: TOP NAVIGATION & SCROLL PROGRESS (Hidden in Presentation Mode)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#section-01" class="brand-mark">
+        <span class="brand-dot brand-dot--cyan" aria-hidden="true"></span>
+        <span class="brand-dot brand-dot--amber" aria-hidden="true"></span>
+        <span class="brand-text" data-bind="meta.speakerLabel">
+          SCIENTIFIC PRESENTATION // CONDENSED MATTER PHYSICS
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Section navigation">
+        <ul class="nav-list" id="nav-list">
+          <!-- Populated dynamically from js/content.config.js -->
+        </ul>
+      </nav>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         SECTION 01 — HERO (DARK SHOWCASE #0B0F19)
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_01_HERO -->
+    <div class="hero-pin-stage" id="hero-pin-stage">
+      <section
+        id="section-01"
+        class="section section--hero"
+        data-section="1"
+        aria-labelledby="hero-title"
+      >
+        <div class="hero-warp-frame" id="hero-warp-frame">
+          <!-- Full-bleed interactive lattice simulation -->
+          <canvas
+            id="hero-lattice-canvas"
+            class="hero-canvas"
+            aria-label="Interactive 2D topological insulator lattice showing spin-polarized edge currents routing around cursor perturbations"
+          ></canvas>
+
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <div class="container hero-layout">
+            <div class="hero-copy">
+              <div class="section-meta section-meta--dark">
+                <span class="mono-index" data-bind="hero.index">01 / 06</span>
+                <span class="meta-divider">/</span>
+                <span class="mono-tag" data-bind="hero.eyebrow">Quantum Matter &amp; Band Topology</span>
+              </div>
+
+              <h1 id="hero-title" class="display-title display-title--hero">
+                <span data-bind="hero.title">Topological Insulators:</span>
+                <em class="title-italic" data-bind="hero.titleAccent">Insulating Bulk, Conducting Edge</em>
+              </h1>
+
+              <p class="hero-subtitle" data-bind="hero.subtitle">
+                A phase of quantum matter where spin-orbit coupling twists the electronic band
+                structure—locking the interior into an insulator while forcing dissipationless,
+                spin-polarized currents along the boundary.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#section-02" class="btn-editorial btn-editorial--light" data-scroll-to="#section-02">
+                  <span data-bind="hero.ctaLabel">Explore the Physics</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+
+                <div class="lattice-controls" role="group" aria-label="Lattice simulation controls">
+                  <button type="button" class="chip-btn is-active" data-spin-filter="both">
+                    Both Spins
+                  </button>
+                  <button type="button" class="chip-btn" data-spin-filter="up">
+                    <span class="dot dot--cyan"></span> Spin ↑
+                  </button>
+                  <button type="button" class="chip-btn" data-spin-filter="down">
+                    <span class="dot dot--amber"></span> Spin ↓
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-hud" aria-label="Lattice legend">
+              <div class="hud-card">
+                <div class="hud-header">
+                  <span class="mono-label">LIVE BOUNDARY SIMULATION</span>
+                  <span class="hud-status">60 FPS · HELICAL EDGE</span>
+                </div>
+                <ul class="hud-legend" id="hero-legend">
+                  <!-- Populated from content.config.js -->
+                </ul>
+                <p class="hud-hint" data-bind="hero.canvasHint">
+                  Move cursor across lattice boundary to introduce a non-magnetic defect
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- /CONTENT SLOT: SECTION_01_HERO -->
+
+    <!-- ======================================================================
+         SECTION 02 — THE CORE CONCEPT (BULK VS. BOUNDARY & BAND INVERSION)
+         Glides smoothly up and over the pinching Hero section
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_02_CORE_CONCEPT -->
+    <section
+      id="section-02"
+      class="section section--light section--overlap"
+      data-section="2"
+      aria-labelledby="core-heading"
+    >
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta">
+            <span class="mono-index" data-bind="coreConcept.index">02 / 06</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-tag">Bulk-Boundary Correspondence</span>
+          </div>
+          <h2 id="core-heading" class="display-title" data-bind="coreConcept.heading">
+            Bulk vs. Boundary
+          </h2>
+          <p class="section-lead" data-bind="coreConcept.subheading">
+            Why two materials with identical crystal symmetry and insulating bulk gaps behave
+            completely differently at their surfaces.
+          </p>
+        </header>
+
+        <!-- Interactive Band Inversion Control Bar -->
+        <div class="inversion-workbench">
+          <div class="workbench-controls">
+            <div class="control-head">
+              <label for="band-inversion-slider" class="mono-label" data-bind="coreConcept.slider.label">
+                Spin-Orbit Coupling / Mass Parameter (m)
+              </label>
+              <span class="mono-readout" id="inversion-readout">m = -0.75 (Inverted · ν = 1)</span>
+            </div>
+
+            <input
+              type="range"
+              id="band-inversion-slider"
+              class="editorial-slider"
+              min="-1"
+              max="1"
+              step="0.01"
+              value="-0.75"
+              aria-describedby="inversion-readout"
+            />
+
+            <div class="slider-scale">
+              <button type="button" class="scale-preset" data-mass="0.8">
+                Conventional (m &gt; 0)
+              </button>
+              <button type="button" class="scale-preset" data-mass="0">
+                Gap Closing (m = 0)
+              </button>
+              <button type="button" class="scale-preset" data-mass="-0.8">
+                Topological (m &lt; 0)
+              </button>
+            </div>
+          </div>
+
+          <div class="workbench-visual">
+            <canvas
+              id="band-inversion-canvas"
+              class="inversion-canvas"
+              width="760"
+              height="320"
+              aria-label="Interactive band inversion energy dispersion E(k) and real-space edge conduction state diagram"
+            ></canvas>
+          </div>
+        </div>
+
+        <!-- 50/50 Split Comparison -->
+        <div class="split-grid" id="core-split-grid">
+          <article class="concept-card" id="card-conventional" data-phase="conventional">
+            <div class="card-top">
+              <span class="phase-badge" data-bind="coreConcept.cards.conventional.badge">
+                Trivial Phase · ν = 0
+              </span>
+              <span class="mono-code">E_gap &gt; 0 · No Edge Modes</span>
+            </div>
+            <h3 class="card-title" data-bind="coreConcept.cards.conventional.title">
+              Conventional Insulator
+            </h3>
+            <p class="card-body" data-bind="coreConcept.cards.conventional.description"></p>
+            <ul class="card-list" id="conventional-bullets"></ul>
+          </article>
+
+          <article class="concept-card concept-card--highlighted" id="card-topological" data-phase="topological">
+            <div class="card-top">
+              <span class="phase-badge phase-badge--active" data-bind="coreConcept.cards.topological.badge">
+                Topological Phase · ν = 1
+              </span>
+              <span class="mono-code">Band Inversion · Helical Edge</span>
+            </div>
+            <h3 class="card-title" data-bind="coreConcept.cards.topological.title">
+              Topological Insulator
+            </h3>
+            <p class="card-body" data-bind="coreConcept.cards.topological.description"></p>
+            <ul class="card-list" id="topological-bullets"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- /CONTENT SLOT: SECTION_02_CORE_CONCEPT -->
+
+    <!-- ======================================================================
+         SECTION 03 — TOPOLOGICAL INVARIANTS (HORIZONTAL SCROLL SEQUENCE)
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_03_TOPOLOGICAL_INVARIANTS -->
+    <section
+      id="section-03"
+      class="section section--light section--invariants"
+      data-section="3"
+      aria-labelledby="invariants-heading"
+    >
+      <div class="invariants-pin" id="invariants-pin">
+        <div class="container invariants-header-wrap">
+          <div class="section-header section-header--compact">
+            <div class="section-meta">
+              <span class="mono-index" data-bind="invariants.index">03 / 06</span>
+              <span class="meta-divider">/</span>
+              <span class="mono-tag">Homeomorphism &amp; Berry Curvature</span>
+            </div>
+            <div class="invariants-title-row">
+              <div>
+                <h2 id="invariants-heading" class="display-title" data-bind="invariants.heading">
+                  Topological Invariants
+                </h2>
+                <p class="section-lead" data-bind="invariants.subheading">
+                  Smooth deformations never change an integer invariant—until the gap closes.
+                </p>
+              </div>
+
+              <!-- Direct stage selectors for presentation click/projection control -->
+              <div class="stage-pills" role="tablist" aria-label="Topology deformation stages">
+                <button type="button" class="stage-pill is-active" data-stage="0">I · Genus g=0</button>
+                <button type="button" class="stage-pill" data-stage="1">II · Mug ↔ Donut</button>
+                <button type="button" class="stage-pill" data-stage="2">III · Chern / Z₂</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Scroll Track -->
+        <div class="invariants-viewport">
+          <div class="invariants-track" id="invariants-track">
+            <!-- Persistent Morphing Visual Stage pinned alongside/inside track -->
+            <div class="invariant-panel invariant-panel--visual">
+              <div class="morph-stage-box">
+                <div class="morph-hud">
+                  <span class="mono-label">MANIFOLD DEFORMATION SEQUENCE</span>
+                  <span class="mono-readout" id="morph-stage-readout">g = 0 → g = 1</span>
+                </div>
+                <canvas
+                  id="topology-morph-canvas"
+                  width="640"
+                  height="380"
+                  aria-label="Continuous deformation from sphere to torus and coffee mug to Brillouin zone Chern flux"
+                ></canvas>
+                <div class="morph-progress-rail" aria-hidden="true">
+                  <div class="morph-progress-fill" id="morph-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modular Stage Cards populated from content.config.js -->
+            <div class="invariants-cards-strip" id="invariants-cards-strip">
+              <!-- Stages I, II, III injected cleanly by main.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /CONTENT SLOT: SECTION_03_TOPOLOGICAL_INVARIANTS -->
+
+    <!-- ======================================================================
+         SECTION 04 — SPIN-MOMENTUM LOCKING & KEY PROPERTIES (3-COL BENTO)
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_04_SPIN_MOMENTUM_LOCKING -->
+    <section
+      id="section-04"
+      class="section section--light"
+      data-section="4"
+      aria-labelledby="properties-heading"
+    >
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta">
+            <span class="mono-index" data-bind="properties.index">04 / 06</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-tag">Protected Boundary Dynamics</span>
+          </div>
+          <h2 id="properties-heading" class="display-title" data-bind="properties.heading">
+            Spin-Momentum Locking &amp; Symmetry
+          </h2>
+          <p class="section-lead" data-bind="properties.subheading">
+            Three foundational mechanisms that protect edge transport against everyday disorder.
+          </p>
+        </header>
+
+        <div class="bento-grid" id="properties-bento-grid">
+          <!-- 3 Modular Cards populated from content.config.js with bespoke inline physics diagrams -->
+        </div>
+      </div>
+    </section>
+    <!-- /CONTENT SLOT: SECTION_04_SPIN_MOMENTUM_LOCKING -->
+
+    <!-- ======================================================================
+         SECTION 05 — EXPERIMENTAL REALIZATIONS & MATERIALS
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_05_MATERIALS -->
+    <section
+      id="section-05"
+      class="section section--light section--tinted"
+      data-section="5"
+      aria-labelledby="materials-heading"
+    >
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta">
+            <span class="mono-index" data-bind="materials.index">05 / 06</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-tag">Spectroscopy &amp; Transport</span>
+          </div>
+          <h2 id="materials-heading" class="display-title" data-bind="materials.heading">
+            Experimental Realizations
+          </h2>
+          <p class="section-lead" data-bind="materials.subheading">
+            Benchmark 2D and 3D topological insulator platforms verified by transport and spectroscopy.
+          </p>
+        </header>
+
+        <div class="table-shell">
+          <table class="materials-table">
+            <thead id="materials-thead"></thead>
+            <tbody id="materials-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Explicit Lab Data / Figures Drop-in Slot -->
+        <div class="lab-data-slot" data-slot="experimental-charts">
+          <!-- TODO: Add lab data/charts here -->
+          <div class="slot-badge">TODO: Add lab data/charts here</div>
+          <div class="slot-body">
+            <h3 class="slot-title" data-bind="materials.todoBanner.label">
+              Lab Data &amp; Spectroscopy Placeholder
+            </h3>
+            <p class="slot-text" data-bind="materials.todoBanner.note">
+              TODO: Add lab data/charts here — e.g., ARPES band dispersion maps, four-terminal
+              resistance vs. gate voltage, or STM dI/dV spectra.
+            </p>
+          </div>
+          <div class="slot-grid-preview" aria-hidden="true">
+            <div class="slot-placeholder-box">
+              <span class="mono-label">FIG 5A · ARPES E(k)</span>
+              <span class="slot-placeholder-sub">Drop figure / SVG / Chart.js</span>
+            </div>
+            <div class="slot-placeholder-box">
+              <span class="mono-label">FIG 5B · R_xx vs V_g</span>
+              <span class="slot-placeholder-sub">Drop transport dataset</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /CONTENT SLOT: SECTION_05_MATERIALS -->
+
+    <!-- ======================================================================
+         SECTION 06 — APPLICATIONS & FUTURE OUTLOOK
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_06_OUTLOOK -->
+    <section
+      id="section-06"
+      class="section section--light section--closing"
+      data-section="6"
+      aria-labelledby="outlook-heading"
+    >
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta">
+            <span class="mono-index" data-bind="outlook.index">06 / 06</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-tag">Frontier &amp; Discussion</span>
+          </div>
+          <h2 id="outlook-heading" class="display-title" data-bind="outlook.heading">
+            Applications &amp; Future Outlook
+          </h2>
+          <p class="section-lead" data-bind="outlook.subheading">
+            Translating protected boundary physics into low-dissipation electronics and
+            fault-tolerant quantum architectures.
+          </p>
+        </header>
+
+        <div class="outlook-grid" id="outlook-grid">
+          <!-- 3 Modular Pillar Cards populated from content.config.js -->
+        </div>
+
+        <aside class="qa-panel" aria-labelledby="qa-heading">
+          <div class="qa-header">
+            <span class="mono-label" id="qa-heading" data-bind="outlook.qaPrompt.label">
+              Q&amp;A Discussion Prompts
+            </span>
+            <span class="mono-code">OPEN DISCUSSION</span>
+          </div>
+          <ol class="qa-list" id="qa-list">
+            <!-- Populated from content.config.js -->
+          </ol>
+        </aside>
+      </div>
+    </section>
+    <!-- /CONTENT SLOT: SECTION_06_OUTLOOK -->
+
+    <!-- ======================================================================
+         BI2SE3 Z2 INVARIANT SHOWCASE (Placed at end of site for testing;
+         self-contained module ready to relocate inside Section 03)
+         ====================================================================== -->
+    <!-- CONTENT SLOT: SECTION_07_BI2SE3_Z2 -->
+    <section
+      id="section-bi2se3-z2"
+      class="section section--light section--tinted section--z2-showcase"
+      data-section="7"
+      aria-labelledby="bi2se3-z2-heading"
+    >
+      <div class="container">
+        <header class="section-header section-header--compact">
+          <div class="section-meta">
+            <span class="mono-index">07 / 07</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-tag">Bi₂Se₃ · Quantum ESPRESSO + Z2Pack</span>
+          </div>
+          <div class="z2-header-row">
+            <div>
+              <h2 id="bi2se3-z2-heading" class="display-title">
+                Visualizing the Z₂ Invariant in Bi₂Se₃
+              </h2>
+              <p class="section-lead">
+                From the quintuple-layer crystal structure to Wannier Charge Centre flow across
+                time-reversal invariant momentum planes.
+              </p>
+            </div>
+
+            <!-- 2-Tab Switcher -->
+            <div class="z2-tabs" role="tablist" aria-label="Bi2Se3 Z2 visualization tabs">
+              <button
+                type="button"
+                class="z2-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-z2-tab="crystal"
+              >
+                1. Crystal &amp; Bulk-Boundary
+              </button>
+              <button
+                type="button"
+                class="z2-tab"
+                role="tab"
+                aria-selected="false"
+                data-z2-tab="kspace"
+              >
+                2. k-Space Planes &amp; WCC Flow
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- TAB 1: 3D Bi2Se3 CRYSTAL STRUCTURE & BULK-BOUNDARY -->
+        <div class="z2-panel" id="z2-panel-crystal" data-z2-panel="crystal">
+          <div class="z2-grid">
+            <!-- Left: Three.js 3D Crystal -->
+            <div class="z2-stage-frame">
+              <div class="z2-stage-hud">
+                <span class="mono-label">3D QUINTUPLE LAYER (Se–Bi–Se–Bi–Se)</span>
+                <span class="mono-code">DRAG TO ROTATE · c-AXIS ↑</span>
+              </div>
+              <div
+                id="bi2se3-three-container"
+                class="z2-three-canvas"
+                aria-label="Interactive 3D Bi2Se3 quintuple layer ball-and-stick crystal model"
+              ></div>
+              <div class="z2-stage-legend">
+                <span class="legend-chip"><span class="dot dot--amber"></span> Bi (Amber)</span>
+                <span class="legend-chip"><span class="dot dot--cyan"></span> Se Surface</span>
+                <span class="legend-chip"><span class="dot dot--muted"></span> Se Interior</span>
+              </div>
+            </div>
+
+            <!-- Right: Toggle Switch + 2D Companion Cross-Section -->
+            <div class="z2-info-panel">
+              <div class="z2-toggle-group" role="group" aria-label="Crystal phase view">
+                <button
+                  type="button"
+                  class="z2-mode-btn is-active"
+                  id="btn-bulk-mode"
+                  data-crystal-mode="bulk"
+                >
+                  Show Bulk Insulator
+                </button>
+                <button
+                  type="button"
+                  class="z2-mode-btn"
+                  id="btn-surface-mode"
+                  data-crystal-mode="surface"
+                >
+                  Show Surface Conduction (ν₀ = 1)
+                </button>
+              </div>
+
+              <div class="z2-mode-copy" id="z2-copy-bulk">
+                <div class="z2-badge-row">
+                  <span class="phase-badge phase-badge--active">Bulk Gap ≈ 0.33 eV (QE + SOC)</span>
+                </div>
+                <p class="card-body">
+                  Bi₂Se₃ crystallizes in rhombohedral quintuple layers (Se–Bi–Se–Bi–Se) stacked
+                  along the crystallographic <em>c</em>-axis. Strong spin-orbit coupling inverts
+                  the Bi 6p and Se 4p band parities at the Γ point while preserving an insulating
+                  interior gap.
+                </p>
+              </div>
+
+              <div class="z2-mode-copy" id="z2-copy-surface" hidden>
+                <div class="z2-badge-row">
+                  <span class="phase-badge phase-badge--cyan">Helical Surface States · ν₀ = 1</span>
+                </div>
+                <p class="card-body">
+                  At the crystal termination, the bulk topological invariant forces gapless Dirac
+                  surface channels with opposite spin-momentum locking on top and bottom facets
+                  (<span class="mono-code" style="color: var(--spin-cyan);">+k, ↑</span> vs.
+                  <span class="mono-code" style="color: var(--spin-amber);">-k, ↓</span>).
+                </p>
+                <p class="z2-caption">
+                  <em>
+                    Schematic of surface states protected by bulk ν₀ = 1 (surface states cited from
+                    literature; bulk invariant computed via Z2Pack).
+                  </em>
+                </p>
+              </div>
+
+              <div class="z2-profile-box">
+                <canvas
+                  id="bi2se3-profile-canvas"
+                  width="540"
+                  height="210"
+                  aria-label="2D quintuple layer bulk vs surface conduction schematic"
+                ></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: k-SPACE PLANES & WCC HORIZONTAL-LINE TEST -->
+        <div class="z2-panel" id="z2-panel-kspace" data-z2-panel="kspace" hidden>
+          <div class="z2-grid">
+            <!-- Left Panel: 3D Momentum Space -->
+            <div class="z2-stage-frame">
+              <div class="z2-stage-hud">
+                <span class="mono-label">3D BRILLOUIN ZONE PLANES</span>
+                <span class="mono-code">CLICK PLANE TO INSPECT</span>
+              </div>
+              <div
+                id="bz-three-container"
+                class="z2-three-canvas"
+                aria-label="Interactive 3D reciprocal-space unit cell with clickable k3=0 and k3=1/2 planes"
+              ></div>
+              <div class="plane-selector-row" role="group" aria-label="Select Brillouin zone plane">
+                <button type="button" class="plane-btn is-active" data-bz-plane="k0">
+                  <span>Plane A: <code>k₃ = 0</code></span>
+                  <span class="plane-badge plane-badge--cyan">Z₂ = 1</span>
+                </button>
+                <button type="button" class="plane-btn" data-bz-plane="khalf">
+                  <span>Plane B: <code>k₃ = 1/2</code></span>
+                  <span class="plane-badge plane-badge--slate">Z₂ = 0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Panel: Interactive WCC Horizontal-Line Test -->
+            <div class="z2-info-panel">
+              <div class="wcc-header-bar">
+                <div class="wcc-crossings-badge" id="wcc-crossings-badge">
+                  Crossings: 1 (Odd → Z₂ = 1)
+                </div>
+                <button
+                  type="button"
+                  class="z2-output-toggle"
+                  id="wcc-output-toggle"
+                  aria-pressed="false"
+                >
+                  View Actual Z2Pack Output
+                </button>
+              </div>
+
+              <!-- Interactive WCC Canvas View -->
+              <div id="wcc-interactive-wrap">
+                <div class="wcc-canvas-box">
+                  <canvas
+                    id="wcc-flow-canvas"
+                    width="560"
+                    height="300"
+                    aria-label="Interactive Wannier Charge Centre flow and horizontal reference line test"
+                  ></canvas>
+                </div>
+
+                <div class="wcc-slider-bar">
+                  <label for="wcc-ref-slider" class="mono-label">
+                    Reference Line x̄ (drag plot or slide):
+                  </label>
+                  <input
+                    type="range"
+                    id="wcc-ref-slider"
+                    class="editorial-slider"
+                    min="0.05"
+                    max="0.95"
+                    step="0.01"
+                    value="0.52"
+                  />
+                </div>
+              </div>
+
+              <!-- Swappable Actual Z2Pack Output Image -->
+              <div id="wcc-actual-wrap" class="wcc-actual-wrap" hidden>
+                <img
+                  src="./z2_wcc.png"
+                  alt="Actual Z2Pack Wannier Charge Centre flow output for Bi2Se3"
+                  class="wcc-actual-img"
+                  id="wcc-actual-img"
+                />
+                <div class="wcc-actual-fallback" id="wcc-actual-fallback" hidden>
+                  <span class="mono-label">PLOT FILE NOT FOUND: ./z2_wcc.png</span>
+                  <p class="card-body">
+                    Place your exported <code>z2_wcc.png</code> figure in the project root folder
+                    (<code>ED_website/z2_wcc.png</code>) to display your real Z2Pack output here.
+                  </p>
+                </div>
+                <p class="z2-caption">
+                  Actual Z2Pack WCC evolution along the Bi₂Se₃ k-space plane.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Invariant Formula Footer -->
+        <div class="z2-formula-banner">
+          <span class="mono-label">STRONG TOPOLOGICAL INVARIANT</span>
+          <div class="z2-formula-math">
+            \[ \nu_0 = \bigl(Z_2(k_3 = 0) + Z_2(k_3 = 1/2)\bigr) \bmod 2 = (1 + 0) \bmod 2 = \mathbf{1} \]
+          </div>
+          <span class="plane-badge plane-badge--cyan">3D STRONG TI</span>
+        </div>
+
+        <footer class="site-footer">
+          <p class="mono-label" data-bind="outlook.footerNote">
+            Built for live scientific presentation · Press P or use the bottom-right control for
+            Presentation Focus Mode.
+          </p>
+        </footer>
+      </div>
+    </section>
+    <!-- /CONTENT SLOT: SECTION_07_BI2SE3_Z2 -->
+  </main>
+
+  <!-- ========================================================================
+       FLOATING PRESENTATION FOCUS MODE CONTROL
+       ======================================================================== -->
+  <div class="presentation-dock" id="presentation-dock" role="region" aria-label="Presentation controls">
+    <div class="slide-controls" id="slide-controls" hidden>
+      <button
+        type="button"
+        class="dock-icon-btn"
+        id="prev-slide-btn"
+        aria-label="Previous section (Arrow Up)"
+        title="Previous section (↑)"
+      >
+        ↑
+      </button>
+      <span class="slide-counter" id="slide-counter">01 / 06</span>
+      <button
+        type="button"
+        class="dock-icon-btn"
+        id="next-slide-btn"
+        aria-label="Next section (Arrow Down)"
+        title="Next section (↓)"
+      >
+        ↓
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="presentation-toggle"
+      id="presentation-toggle"
+      aria-pressed="false"
+      title="Toggle Presentation Focus Mode (Shortcut: P)"
+    >
+      <span class="toggle-indicator" aria-hidden="true"></span>
+      <span class="toggle-label">Presentation Mode</span>
+      <kbd class="toggle-kbd">P</kbd>
+    </button>
+  </div>
+
+  <!-- Animation Libraries (GSAP, ScrollTrigger, Lenis) with graceful fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+
+  <!-- Modular Application Scripts -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
