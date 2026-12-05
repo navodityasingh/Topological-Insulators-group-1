@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Page — Topological Insulators</title>
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for Crisp Mathematical Typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <link rel="stylesheet" href="./css/styles.css?v=20261205c" />
+</head>
+<body>
+  <!-- Translucent Side Gutters matching main presentation -->
+  <div class="edge-gutter edge-gutter--left" aria-hidden="true"></div>
+  <div class="edge-gutter edge-gutter--right" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-dot brand-dot--cyan" aria-hidden="true"></span>
+        <span class="brand-dot brand-dot--amber" aria-hidden="true"></span>
+        <span class="brand-text">Topological Insulators</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span>Presentations</span>
+            </a>
+          </li>
+          <li>
+            <a href="./concept-diagram.html" class="nav-link">
+              <span>Concept Diagram</span>
+            </a>
+          </li>
+          <li>
+            <a href="./test2.html" class="nav-link is-active">
+              <span>Test Page</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--light" style="padding-top: calc(var(--header-height) + 3.5rem);">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-head-badge-row">
+            <span class="section-num-badge">TEST</span>
+            <div>
+              <div class="section-meta">
+                <span class="mono-index">SANDBOX PAGE</span>
+                <span class="meta-divider">/</span>
+                <span class="mono-tag">Layout, Typography &amp; KaTeX Verification</span>
+              </div>
+              <h1 class="display-title">Component &amp; Layout Test Page</h1>
+            </div>
+          </div>
+          <p class="section-lead">
+            A standalone sandbox page using the project's editorial stylesheet, translucent edge
+            gutters, and KaTeX math rendering. Use this page to prototype new sections, figures,
+            or interactive widgets before integrating them into the main presentation.
+          </p>
+        </header>
+
+        <div class="lab-data-slot" style="margin-bottom: 2rem;">
+          <div class="slot-badge">TEST · INTERACTIVE PROBE</div>
+          <div class="slot-body">
+            <h2 class="slot-title">Spin-Momentum Locking Check</h2>
+            <p class="slot-text">
+              Sample KaTeX equation:
+              \( H_{\text{surf}}(\mathbf{k}) = \hbar v_F (\sigma_x k_y - \sigma_y k_x) \),
+              with strong 3D invariant \( \nu_0 = 1 \). Click the button below to verify
+              client-side interactivity and gutter tint updates.
+            </p>
+            <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" class="btn-editorial btn-editorial--dark" id="test-toggle-btn">
+                Toggle Gutter Tint
+              </button>
+              <a href="./index.html" class="z2-output-toggle">← Back to Presentation</a>
+            </div>
+          </div>
+          <div class="slot-grid-preview">
+            <div class="slot-placeholder-box">
+              <span class="mono-label">SPIN ↑ CHANNEL</span>
+              <span class="slot-placeholder-sub" id="test-status-label">Tint: Cyan (Default)</span>
+            </div>
+            <div class="slot-placeholder-box">
+              <span class="mono-label">KATEX STATUS</span>
+              <span class="slot-placeholder-sub" id="katex-status-label">Checking…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const katexStatus = document.getElementById("katex-status-label");
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+          ],
+          throwOnError: false,
+        });
+        katexStatus.textContent = "Rendered OK";
+      } else {
+        katexStatus.textContent = "KaTeX script not loaded";
+      }
+
+      const toggleBtn = document.getElementById("test-toggle-btn");
+      const statusLabel = document.getElementById("test-status-label");
+      let isAmber = false;
+
+      toggleBtn.addEventListener("click", () => {
+        isAmber = !isAmber;
+        document.documentElement.style.setProperty(
+          "--edge-tint",
+          isAmber ? "rgba(245, 158, 11, 0.16)" : "rgba(6, 182, 212, 0.14)"
+        );
+        statusLabel.textContent = isAmber ? "Tint: Amber (Spin ↓)" : "Tint: Cyan (Default)";
+      });
+    });
+  </script>
+</body>
+</html>
