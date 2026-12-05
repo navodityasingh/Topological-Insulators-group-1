@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept Diagram — Topological Materials Physics Graph</title>
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css?v=20261205c" />
+</head>
+<body class="concept-page">
+  <!-- Translucent Side Gutters matching main presentation -->
+  <div class="edge-gutter edge-gutter--left" aria-hidden="true"></div>
+  <div class="edge-gutter edge-gutter--right" aria-hidden="true"></div>
+
+  <!-- Top Bar: Two Primary Sections (Presentations & Concept Diagram) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-dot brand-dot--cyan" aria-hidden="true"></span>
+        <span class="brand-dot brand-dot--amber" aria-hidden="true"></span>
+        <span class="brand-text">Topological Insulators</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span>Presentations</span>
+            </a>
+          </li>
+          <li>
+            <a href="./concept-diagram.html" class="nav-link is-active">
+              <span>Concept Diagram</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="concept-main">
+    <!-- Toolbar -->
+    <section class="concept-toolbar-wrap" aria-label="Concept graph controls">
+      <div class="concept-toolbar">
+        <div class="concept-title-block">
+          <h1 class="concept-heading">Concept Physics Simulation</h1>
+          <p class="concept-hint">
+            Hover any concept icon to inspect its intro &amp; figure slot · Drag nodes to pull connected springs
+          </p>
+        </div>
+
+        <div class="concept-controls">
+          <div class="domain-pills" role="group" aria-label="Filter by physics domain">
+            <button type="button" class="stage-pill is-active" data-domain-filter="all">All</button>
+            <button type="button" class="stage-pill" data-domain-filter="math">Math &amp; Topology</button>
+            <button type="button" class="stage-pill" data-domain-filter="physics">Quantum Physics</button>
+            <button type="button" class="stage-pill" data-domain-filter="materials">Phases &amp; Materials</button>
+            <button type="button" class="stage-pill" data-domain-filter="applications">Apps &amp; Challenges</button>
+          </div>
+
+          <div class="concept-actions">
+            <input
+              type="search"
+              id="concept-search"
+              class="concept-search"
+              placeholder="Filter concepts…"
+              aria-label="Filter concepts by keyword"
+            />
+            <button
+              type="button"
+              id="toggle-edge-labels"
+              class="stage-pill is-active"
+              aria-pressed="true"
+            >
+              Edge Labels
+            </button>
+            <button type="button" id="reheat-graph-btn" class="stage-pill">
+              Re-center Physics
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Viewport Force-Directed Graph Stage -->
+    <section class="graph-stage" id="graph-stage" aria-label="Interactive topological materials concept map">
+      <canvas id="concept-graph-canvas"></canvas>
+
+      <!-- Square Hover / Pinned Popup Card -->
+      <aside class="concept-popup" id="concept-popup" hidden role="dialog" aria-live="polite">
+        <div class="popup-header">
+          <span class="popup-domain-pill" id="popup-domain">Domain</span>
+          <span class="popup-icon-badge" id="popup-icon">ℤ₂</span>
+        </div>
+        <h2 class="popup-title" id="popup-title">Concept Title</h2>
+        <p class="popup-intro" id="popup-intro"></p>
+        <div class="popup-image-box" id="popup-image-box">
+          <!-- Populated dynamically with empty image slot or image URL -->
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initConceptGraph } from "./js/concept-graph.js?v=20261205c";
+    initConceptGraph();
+  </script>
+</body>
+</html>

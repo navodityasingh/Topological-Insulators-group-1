@@ -1,10 +1,9 @@
-import { SITE_CONFIG } from "./content.config.js";
+import { SITE_CONFIG, SLIDE_TINTS, QUIZ_QUESTIONS } from "./content.config.js?v=20261205c";
 import {
-  initHeroLattice,
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
   getPropertyDiagramSVG,
-} from "./visuals.js";
+} from "./visuals.js?v=20261205c";
 
 /* ============================================================================
  * 1. HYDRATE MODULAR CONTENT FROM SITE_CONFIG
@@ -16,7 +15,6 @@ function getByPath(obj, path) {
 function hydrateContent() {
   document.title = SITE_CONFIG.meta.title;
 
-  // Bind [data-bind="dot.path"] elements
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const value = getByPath(SITE_CONFIG, el.dataset.bind);
     if (typeof value === "string") {
@@ -24,16 +22,17 @@ function hydrateContent() {
     }
   });
 
-  // Top Navigation Links
+  // Top Bar: Two Primary Sections (Presentations & Concept Diagram)
   const navList = document.getElementById("nav-list");
   if (navList) {
-    navList.innerHTML = SITE_CONFIG.meta.navLinks
+    navList.innerHTML = SITE_CONFIG.meta.topNav
       .map(
-        (link, i) => `
+        (item, i) => `
         <li>
-          <a href="#${link.id}" class="nav-link ${i === 0 ? "is-active" : ""}" data-scroll-to="#${link.id}">
-            <span class="nav-index">${link.index}</span>
-            <span>${link.label}</span>
+          <a href="${item.href}" class="nav-link ${i === 0 ? "is-active" : ""}" ${
+            item.scrollTo ? `data-scroll-to="${item.scrollTo}"` : ""
+          }>
+            <span>${item.label}</span>
           </a>
         </li>`
       )
@@ -54,7 +53,45 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 02: Bullet lists
+  // 2x3 Roadmap Overview Grid
+  const roadmapGrid = document.getElementById("roadmap-grid");
+  if (roadmapGrid) {
+    roadmapGrid.innerHTML = SITE_CONFIG.roadmap
+      .map(
+        (item) => `
+        <a href="${item.target}" class="roadmap-card" data-scroll-to="${item.target}">
+          <div class="roadmap-card-top">
+            <span class="roadmap-num">${item.index}</span>
+            <span class="status-pill">${item.tag}</span>
+          </div>
+          <div>
+            <h3 class="roadmap-title">${item.title}</h3>
+            <p class="roadmap-sub">${item.subtitle}</p>
+          </div>
+          <p class="roadmap-summary">${item.summary}</p>
+        </a>`
+      )
+      .join("");
+  }
+
+  // Section 01.3: Why They Matter Now
+  const whyMatterGrid = document.getElementById("why-matter-grid");
+  if (whyMatterGrid) {
+    whyMatterGrid.innerHTML = SITE_CONFIG.intro.whyMatterCards
+      .map(
+        (card) => `
+        <article class="concept-card">
+          <div class="card-top">
+            <span class="phase-badge">${card.metric}</span>
+          </div>
+          <h4 class="card-subtitle">${card.title}</h4>
+          <p class="card-body">${card.body}</p>
+        </article>`
+      )
+      .join("");
+  }
+
+  // Section 02.1: Conventional vs. Topological bullets
   const convList = document.getElementById("conventional-bullets");
   if (convList) {
     convList.innerHTML = SITE_CONFIG.coreConcept.cards.conventional.bulletPoints
@@ -68,26 +105,7 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 03: Horizontal Invariants Stage Cards
-  const stagesStrip = document.getElementById("invariants-cards-strip");
-  if (stagesStrip) {
-    stagesStrip.innerHTML = SITE_CONFIG.invariants.stages
-      .map(
-        (stage, idx) => `
-        <article class="invariant-stage-card ${idx === 0 ? "is-current" : ""}" data-stage-card="${idx}">
-          <div>
-            <span class="mono-label">${stage.step}</span>
-            <h3 class="card-title">${stage.title}</h3>
-            <p class="card-body">${stage.body}</p>
-          </div>
-          <div class="formula-box">\\[${stage.formula}\\]</div>
-          <p class="stage-note">${stage.note}</p>
-        </article>`
-      )
-      .join("");
-  }
-
-  // Section 04: 3-Column Bento Grid
+  // Section 02.3: 3-Column Bento Grid
   const bentoGrid = document.getElementById("properties-bento-grid");
   if (bentoGrid) {
     bentoGrid.innerHTML = SITE_CONFIG.properties.cards
@@ -96,7 +114,7 @@ function hydrateContent() {
         <article class="bento-card">
           <div class="bento-diagram">${getPropertyDiagramSVG(card.id)}</div>
           <span class="mono-label">${card.tag}</span>
-          <h3 class="card-title">${card.title}</h3>
+          <h4 class="card-subtitle">${card.title}</h4>
           <div class="formula-box">\\[${card.equation}\\]</div>
           <p class="card-body">${card.description}</p>
           <div class="bento-highlight">${card.highlight}</div>
@@ -105,7 +123,22 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 05: Materials Table
+  // Section 03.1: 5-Step Computational Pipeline
+  const pipelineBar = document.getElementById("pipeline-bar");
+  if (pipelineBar) {
+    pipelineBar.innerHTML = SITE_CONFIG.pipeline
+      .map(
+        (p) => `
+        <div class="pipeline-step">
+          <span class="mono-index">STEP ${p.step}</span>
+          <h4 class="pipeline-step-title">${p.title}</h4>
+          <p class="pipeline-step-detail">${p.detail}</p>
+        </div>`
+      )
+      .join("");
+  }
+
+  // Section 03.1: Materials Table
   const thead = document.getElementById("materials-thead");
   const tbody = document.getElementById("materials-tbody");
   if (thead && tbody) {
@@ -129,34 +162,17 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 06: Outlook Pillars & Q&A Prompts
-  const outlookGrid = document.getElementById("outlook-grid");
-  if (outlookGrid) {
-    outlookGrid.innerHTML = SITE_CONFIG.outlook.pillars
-      .map(
-        (item) => `
-        <article class="outlook-card">
-          <div class="outlook-card-top">
-            <span class="mono-index">${item.index}</span>
-            <span class="status-pill">${item.tag}</span>
-          </div>
-          <h3 class="card-title">${item.title}</h3>
-          <p class="card-body">${item.description}</p>
-        </article>`
-      )
-      .join("");
-  }
-
-  const qaList = document.getElementById("qa-list");
-  if (qaList) {
-    qaList.innerHTML = SITE_CONFIG.outlook.qaPrompt.questions
-      .map((q) => `<li>${q}</li>`)
+  // Section 06.1: Key Takeaways
+  const takeawaysList = document.getElementById("takeaways-list");
+  if (takeawaysList) {
+    takeawaysList.innerHTML = SITE_CONFIG.summary.takeaways
+      .map((item) => `<li>${item}</li>`)
       .join("");
   }
 }
 
 /* ============================================================================
- * 2. KATEX MATH RENDERING (WITH DEFERRED RETRY)
+ * 2. KATEX MATH RENDERING
  * ============================================================================ */
 function renderMath(retries = 12) {
   if (typeof window.renderMathInElement === "function") {
@@ -173,20 +189,61 @@ function renderMath(retries = 12) {
 }
 
 /* ============================================================================
- * 3. INTERACTIVE PHYSICS WIDGETS
+ * 3. INTERACTIVE PHYSICS WIDGETS (HERO 3D, TOPOLOGY ANALOGY, BAND INVERSION, BANDS)
  * ============================================================================ */
 function setupInteractiveWidgets() {
-  // Hero Lattice Controls
-  const heroLattice = initHeroLattice(document.getElementById("hero-lattice-canvas"));
+  // Cover / Hero 3D Topological Insulator Slab
+  let hero3D = { setSpinFilter: () => {} };
+  const hero3DContainer = document.getElementById("hero-3d-container");
+  if (hero3DContainer) {
+    import("./hero-3d.js?v=20261205")
+      .then((mod) => {
+        hero3D = mod.initHero3DSlab(hero3DContainer);
+      })
+      .catch((err) => console.warn("Hero 3D slab failed to initialize:", err));
+  }
+
   document.querySelectorAll("[data-spin-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-spin-filter]").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      heroLattice.setSpinFilter(btn.dataset.spinFilter);
+      hero3D.setSpinFilter(btn.dataset.spinFilter);
     });
   });
 
-  // Section 02: Band Inversion Slider & Split Card Emphasis
+  // Section 01.2: Topology Analogy (Sphere -> Mug/Donut -> BZ Torus)
+  const topologyMorph = createTopologyMorphVisualizer(
+    document.getElementById("topology-morph-canvas")
+  );
+  const morphFill = document.getElementById("morph-progress-fill");
+  const morphReadout = document.getElementById("morph-stage-readout");
+  const stagePills = document.querySelectorAll(".stage-pill");
+  const stageCards = document.querySelectorAll("[data-stage-card]");
+
+  function setAnalogyStage(idx) {
+    const progressTargets = [0.16, 0.52, 0.88];
+    const labels = [
+      "g = 0 · Continuous Deformation",
+      "g = 1 · Mug ↔ Donut Homeomorphism",
+      "BZ Torus · Quantized Chern / Z₂",
+    ];
+    const p = progressTargets[idx] ?? 0.16;
+    topologyMorph.setProgress(p);
+    if (morphFill) morphFill.style.width = `${Math.round(p * 100)}%`;
+    if (morphReadout) morphReadout.textContent = labels[idx] || labels[0];
+    stagePills.forEach((pill, i) => pill.classList.toggle("is-active", i === idx));
+    stageCards.forEach((card, i) => card.classList.toggle("is-current", i === idx));
+  }
+
+  stagePills.forEach((pill) => {
+    pill.addEventListener("click", () => setAnalogyStage(Number(pill.dataset.stage)));
+  });
+  stageCards.forEach((card) => {
+    card.addEventListener("click", () => setAnalogyStage(Number(card.dataset.stageCard)));
+  });
+  setAnalogyStage(0);
+
+  // Section 02.1: Band Inversion Slider & Cards
   const slider = document.getElementById("band-inversion-slider");
   const readout = document.getElementById("inversion-readout");
   const convCard = document.getElementById("card-conventional");
@@ -204,9 +261,7 @@ function setupInteractiveWidgets() {
     if (val > 0.05) phaseText = "Trivial Insulator · ν = 0";
     else if (val < -0.05) phaseText = "Inverted · Topological ν = 1";
 
-    if (readout) {
-      readout.textContent = `m = ${val.toFixed(2)} (${phaseText})`;
-    }
+    if (readout) readout.textContent = `m = ${val.toFixed(2)} (${phaseText})`;
 
     if (convCard && topoCard) {
       convCard.classList.toggle("is-emphasized", val > 0.05);
@@ -238,37 +293,14 @@ function setupInteractiveWidgets() {
 }
 
 /* ============================================================================
- * 4. LENIS + GSAP SCROLL CHOREOGRAPHY (TOP PINCH WARP & HORIZONTAL TRACK)
+ * 4. LENIS + GSAP SCROLL CHOREOGRAPHY (TOP PINCH WARP OVER HERO)
  * ============================================================================ */
 function setupScrollChoreography() {
   const progressBar = document.getElementById("scroll-progress-bar");
   const heroWarpFrame = document.getElementById("hero-warp-frame");
   const heroStage = document.getElementById("hero-pin-stage");
-  const section02 = document.getElementById("section-02");
+  const overlapSection = document.getElementById("roadmap-overview");
 
-  const topologyMorph = createTopologyMorphVisualizer(
-    document.getElementById("topology-morph-canvas")
-  );
-  const morphFill = document.getElementById("morph-progress-fill");
-  const morphReadout = document.getElementById("morph-stage-readout");
-  const stagePills = document.querySelectorAll(".stage-pill");
-  const stageCards = document.querySelectorAll("[data-stage-card]");
-
-  function updateStageUI(p) {
-    if (morphFill) morphFill.style.width = `${Math.round(p * 100)}%`;
-    const activeStage = p < 0.36 ? 0 : p < 0.72 ? 1 : 2;
-    const labels = [
-      "g = 0 · Continuous Deformation",
-      "g = 1 · Mug ↔ Donut Homeomorphism",
-      "BZ Torus · Quantized Chern / Z₂",
-    ];
-    if (morphReadout) morphReadout.textContent = labels[activeStage];
-
-    stagePills.forEach((pill, i) => pill.classList.toggle("is-active", i === activeStage));
-    stageCards.forEach((card, i) => card.classList.toggle("is-current", i === activeStage));
-  }
-
-  // Smooth scrolling via Lenis (if loaded)
   let lenis = null;
   if (typeof window.Lenis === "function") {
     lenis = new window.Lenis({
@@ -281,8 +313,6 @@ function setupScrollChoreography() {
   const hasGSAP =
     typeof window.gsap === "object" && typeof window.ScrollTrigger === "function";
 
-  let invariantsST = null;
-
   if (hasGSAP) {
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
@@ -290,14 +320,12 @@ function setupScrollChoreography() {
 
     if (lenis) {
       lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
     }
 
-    // 4A. Top Pinch / Perspective Warp on Outgoing Hero Section
-    if (heroWarpFrame && heroStage && section02) {
+    // Top Pinch / Perspective Warp on Outgoing Cover Hero
+    if (heroWarpFrame && overlapSection) {
       gsap.to(heroWarpFrame, {
         scaleX: 0.9,
         scaleY: 0.93,
@@ -307,47 +335,14 @@ function setupScrollChoreography() {
         filter: "brightness(0.72)",
         ease: "none",
         scrollTrigger: {
-          trigger: section02,
+          trigger: overlapSection,
           start: "top bottom",
           end: "top top",
           scrub: true,
         },
       });
     }
-
-    // 4B. Section 03: Horizontal Scroll-Triggered Sequence (Desktop)
-    const pinEl = document.getElementById("invariants-pin");
-    const trackEl = document.getElementById("invariants-track");
-    if (pinEl && trackEl) {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 821px)", () => {
-        const getScrollDistance = () =>
-          Math.max(0, trackEl.scrollWidth - window.innerWidth + 48);
-
-        const tween = gsap.to(trackEl, {
-          x: () => -getScrollDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: pinEl,
-            start: "top top",
-            end: () => `+=${Math.max(900, getScrollDistance() * 1.15)}`,
-            pin: true,
-            scrub: 0.85,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              topologyMorph.setProgress(self.progress);
-              updateStageUI(self.progress);
-            },
-          },
-        });
-        invariantsST = tween.scrollTrigger;
-        return () => {
-          invariantsST = null;
-        };
-      });
-    }
   } else {
-    // Graceful fallback if GSAP/Lenis CDN unavailable
     if (lenis) {
       function raf(time) {
         lenis.raf(time);
@@ -358,8 +353,8 @@ function setupScrollChoreography() {
     window.addEventListener(
       "scroll",
       () => {
-        if (!heroWarpFrame || !section02) return;
-        const rect = section02.getBoundingClientRect();
+        if (!heroWarpFrame || !overlapSection) return;
+        const rect = overlapSection.getBoundingClientRect();
         const t = Math.max(0, Math.min(1, 1 - rect.top / window.innerHeight));
         const sx = 1 - t * 0.1;
         const sy = 1 - t * 0.07;
@@ -370,23 +365,6 @@ function setupScrollChoreography() {
     );
   }
 
-  // Clickable stage pills in Section 03 (works both as manual scrubber & scroll jump)
-  stagePills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const idx = Number(pill.dataset.stage);
-      const targetProgress = idx === 0 ? 0.12 : idx === 1 ? 0.52 : 0.88;
-      if (invariantsST) {
-        const targetY =
-          invariantsST.start + (invariantsST.end - invariantsST.start) * targetProgress;
-        scrollToTarget(targetY);
-      } else {
-        topologyMorph.setProgress(targetProgress);
-        updateStageUI(targetProgress);
-      }
-    });
-  });
-
-  // Scroll Progress Bar + Header Dark/Light Detection
   function updateScrollChrome() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -400,7 +378,6 @@ function setupScrollChoreography() {
   window.addEventListener("scroll", updateScrollChrome, { passive: true });
   updateScrollChrome();
 
-  // Unified smooth scroll helper
   function scrollToTarget(target) {
     if (lenis) {
       lenis.scrollTo(target, { duration: 1.0 });
@@ -412,7 +389,6 @@ function setupScrollChoreography() {
     }
   }
 
-  // Anchor clicks
   document.querySelectorAll("[data-scroll-to]").forEach((anchor) => {
     anchor.addEventListener("click", (e) => {
       e.preventDefault();
@@ -424,9 +400,9 @@ function setupScrollChoreography() {
 }
 
 /* ============================================================================
- * 5. PRESENTATION FOCUS MODE & SECTION SLIDE SNAP NAVIGATION
+ * 5. PRESENTATION MODE, SLIDE TINTS & SUBSECTION BREADCRUMB TRACKER
  * ============================================================================ */
-function setupPresentationMode(scrollToTarget) {
+function setupPresentationAndTints(scrollToTarget) {
   const sections = Array.from(document.querySelectorAll("section[data-section]"));
   const toggleBtn = document.getElementById("presentation-toggle");
   const slideControls = document.getElementById("slide-controls");
@@ -434,6 +410,7 @@ function setupPresentationMode(scrollToTarget) {
   const prevBtn = document.getElementById("prev-slide-btn");
   const nextBtn = document.getElementById("next-slide-btn");
   const navLinks = document.querySelectorAll(".nav-link");
+  const breadcrumbText = document.getElementById("talk-breadcrumb-text");
 
   let isPresentationMode = false;
   let currentIndex = 0;
@@ -444,11 +421,23 @@ function setupPresentationMode(scrollToTarget) {
     const totalNum = String(sections.length).padStart(2, "0");
     if (slideCounter) slideCounter.textContent = `${displayNum} / ${totalNum}`;
 
-    navLinks.forEach((link, i) => link.classList.toggle("is-active", i === currentIndex));
+    const secEl = sections[currentIndex];
+    const secKey = secEl?.dataset.section || "cover";
+    const edgeTint = SLIDE_TINTS[secKey] || SLIDE_TINTS.cover;
+    document.documentElement.style.setProperty("--edge-tint", edgeTint);
+
+    if (breadcrumbText && secEl?.dataset.talkLabel) {
+      breadcrumbText.textContent = secEl.dataset.talkLabel;
+    }
+
+    // Highlight top nav ("Presentations" active on presentation page)
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      link.classList.toggle("is-active", href === "#roadmap-overview");
+    });
   }
 
-  // Track visible section via IntersectionObserver
-  const observer = new IntersectionObserver(
+  const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -457,10 +446,31 @@ function setupPresentationMode(scrollToTarget) {
         }
       });
     },
-    { threshold: 0.35 }
+    { threshold: 0.2, rootMargin: "-15% 0px -35% 0px" }
   );
-  sections.forEach((sec) => observer.observe(sec));
+  sections.forEach((sec) => sectionObserver.observe(sec));
   setActiveSection(0);
+
+  // Fine-grained subsection tracker for the bottom-left mini-indicator
+  const subsections = Array.from(document.querySelectorAll("[data-subsection]"));
+  const subnavPills = Array.from(document.querySelectorAll(".subnav-pill"));
+  const subObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (breadcrumbText) {
+            breadcrumbText.textContent = entry.target.dataset.subsection;
+          }
+          const id = `#${entry.target.id}`;
+          subnavPills.forEach((pill) =>
+            pill.classList.toggle("is-active", pill.getAttribute("href") === id)
+          );
+        }
+      });
+    },
+    { threshold: 0.25, rootMargin: "-20% 0px -45% 0px" }
+  );
+  subsections.forEach((sub) => subObserver.observe(sub));
 
   function goToSlide(idx) {
     const clamped = Math.max(0, Math.min(sections.length - 1, idx));
@@ -476,9 +486,7 @@ function setupPresentationMode(scrollToTarget) {
       const label = toggleBtn.querySelector(".toggle-label");
       if (label) label.textContent = isPresentationMode ? "Focus Mode On" : "Presentation Mode";
     }
-    if (slideControls) {
-      slideControls.hidden = !isPresentationMode;
-    }
+    if (slideControls) slideControls.hidden = !isPresentationMode;
   }
 
   toggleBtn?.addEventListener("click", () => togglePresentationMode());
@@ -510,11 +518,9 @@ function setupPresentationMode(scrollToTarget) {
 }
 
 /* ============================================================================
- * 6. BI2SE3 Z2 INVARIANT MODULE (3D CRYSTAL + k-SPACE PLANES + WCC FLOW)
+ * 6. BI2SE3 Z2 & CRYSTAL INTERACTIVE VISUALIZERS (SECTIONS 02.2 & 03.1)
  * ============================================================================ */
-async function setupBi2Se3Z2Module() {
-  const tabBtns = document.querySelectorAll("[data-z2-tab]");
-  const panels = document.querySelectorAll("[data-z2-panel]");
+async function setupBi2Se3Visualizers() {
   const modeBtns = document.querySelectorAll("[data-crystal-mode]");
   const copyBulk = document.getElementById("z2-copy-bulk");
   const copySurface = document.getElementById("z2-copy-surface");
@@ -527,7 +533,6 @@ async function setupBi2Se3Z2Module() {
   const wccActualImg = document.getElementById("wcc-actual-img");
   const wccActualFallback = document.getElementById("wcc-actual-fallback");
 
-  // Graceful image fallback if z2_wcc.png is not yet placed in the workspace
   if (wccActualImg && wccActualFallback) {
     wccActualImg.addEventListener("error", () => {
       wccActualImg.hidden = true;
@@ -545,7 +550,7 @@ async function setupBi2Se3Z2Module() {
   let wccTester = { setPlane: () => {}, setRefY: () => {} };
 
   try {
-    const mod = await import("./bi2se3-z2.js");
+    const mod = await import("./bi2se3-z2.js?v=20261205");
 
     crystalViewer = mod.initBi2Se3CrystalViewer(
       document.getElementById("bi2se3-three-container")
@@ -588,23 +593,6 @@ async function setupBi2Se3Z2Module() {
     console.warn("Bi2Se3 Three.js module failed to initialize:", err);
   }
 
-  // Tab switching
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.z2Tab;
-      tabBtns.forEach((b) => {
-        const active = b.dataset.z2Tab === target;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      panels.forEach((p) => {
-        p.hidden = p.dataset.z2Panel !== target;
-      });
-      window.dispatchEvent(new Event("resize"));
-    });
-  });
-
-  // Tab 1: Bulk Insulator vs Surface Conduction toggle
   modeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const mode = btn.dataset.crystalMode;
@@ -616,12 +604,10 @@ async function setupBi2Se3Z2Module() {
     });
   });
 
-  // Tab 2: WCC Reference Line slider
   refSlider?.addEventListener("input", (e) => {
     wccTester.setRefY(e.target.value);
   });
 
-  // Tab 2: Swap between Interactive Schematic and Actual z2_wcc.png Output
   outputToggle?.addEventListener("click", () => {
     const showingActual = outputToggle.getAttribute("aria-pressed") === "true";
     const nextState = !showingActual;
@@ -635,13 +621,125 @@ async function setupBi2Se3Z2Module() {
 }
 
 /* ============================================================================
+ * 7. INTERACTIVE AUDIENCE QUIZ (SECTION 06 · 6.2)
+ * ============================================================================ */
+function setupQuiz() {
+  const progressLabel = document.getElementById("quiz-progress-label");
+  const scorePill = document.getElementById("quiz-score-pill");
+  const questionEl = document.getElementById("quiz-question");
+  const optionsEl = document.getElementById("quiz-options");
+  const feedbackEl = document.getElementById("quiz-feedback");
+  const feedbackStatus = document.getElementById("quiz-feedback-status");
+  const feedbackText = document.getElementById("quiz-feedback-text");
+  const prevBtn = document.getElementById("quiz-prev-btn");
+  const nextBtn = document.getElementById("quiz-next-btn");
+  const resetBtn = document.getElementById("quiz-reset-btn");
+
+  if (!questionEl || !optionsEl || !QUIZ_QUESTIONS.length) return;
+
+  let qIndex = 0;
+  const selections = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+  function getScore() {
+    return selections.reduce(
+      (sum, sel, idx) => sum + (sel === QUIZ_QUESTIONS[idx].answerIndex ? 1 : 0),
+      0
+    );
+  }
+
+  function renderQuiz() {
+    const q = QUIZ_QUESTIONS[qIndex];
+    const selected = selections[qIndex];
+    const answered = selected !== null;
+
+    if (progressLabel) {
+      progressLabel.textContent = `QUESTION ${qIndex + 1} OF ${QUIZ_QUESTIONS.length}`;
+    }
+    if (scorePill) {
+      scorePill.textContent = `Score: ${getScore()} / ${QUIZ_QUESTIONS.length}`;
+    }
+    questionEl.textContent = q.question;
+
+    optionsEl.innerHTML = q.options
+      .map((opt, idx) => {
+        let cls = "quiz-option";
+        if (answered) {
+          if (idx === q.answerIndex) cls += " is-correct";
+          else if (idx === selected) cls += " is-wrong";
+        }
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-quiz-option="${idx}"
+            ${answered ? "disabled" : ""}
+          >
+            <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+          </button>`;
+      })
+      .join("");
+
+    optionsEl.querySelectorAll("[data-quiz-option]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (selections[qIndex] !== null) return;
+        selections[qIndex] = Number(btn.dataset.quizOption);
+        renderQuiz();
+      });
+    });
+
+    if (feedbackEl && feedbackStatus && feedbackText) {
+      feedbackEl.hidden = !answered;
+      if (answered) {
+        const correct = selected === q.answerIndex;
+        feedbackStatus.textContent = correct ? "✓ CORRECT" : "✕ NOT QUITE";
+        feedbackStatus.classList.toggle("is-wrong", !correct);
+        feedbackText.textContent = q.explanation;
+      }
+    }
+
+    if (prevBtn) prevBtn.disabled = qIndex === 0;
+    if (nextBtn) {
+      nextBtn.textContent =
+        qIndex === QUIZ_QUESTIONS.length - 1 ? "Review First →" : "Next Question →";
+    }
+  }
+
+  prevBtn?.addEventListener("click", () => {
+    if (qIndex > 0) {
+      qIndex -= 1;
+      renderQuiz();
+    }
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    qIndex = (qIndex + 1) % QUIZ_QUESTIONS.length;
+    renderQuiz();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    selections.fill(null);
+    qIndex = 0;
+    renderQuiz();
+  });
+
+  renderQuiz();
+}
+
+/* ============================================================================
  * BOOTSTRAP
  * ============================================================================ */
-document.addEventListener("DOMContentLoaded", () => {
+function boot() {
   hydrateContent();
   renderMath();
   setupInteractiveWidgets();
   const { scrollToTarget } = setupScrollChoreography();
-  setupPresentationMode(scrollToTarget);
-  setupBi2Se3Z2Module();
-});
+  setupPresentationAndTints(scrollToTarget);
+  setupBi2Se3Visualizers();
+  setupQuiz();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
+}
