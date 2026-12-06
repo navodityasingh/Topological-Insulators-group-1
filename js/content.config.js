@@ -13,14 +13,14 @@
  * Keyed by `data-slide-tint` / `data-section` identifier.
  */
 export const SLIDE_TINTS = {
-  cover: "rgba(94, 78, 63, 0.20)",     // Cover / Hero: Deep umber
-  roadmap: "rgba(194, 195, 155, 0.24)", // Roadmap Grid: Muted sage
-  1: "rgba(140, 144, 97, 0.20)",       // Section 01 · Introduction: Olive moss
-  2: "rgba(194, 195, 155, 0.26)",      // Section 02 · Physics: Muted sage
-  3: "rgba(140, 144, 97, 0.24)",       // Section 03 · Types & Materials: Olive moss
-  4: "rgba(94, 78, 63, 0.16)",         // Section 04 · Applications: Warm umber
-  5: "rgba(194, 195, 155, 0.24)",      // Section 05 · Challenges & Future: Muted sage
-  6: "rgba(140, 144, 97, 0.22)",       // Section 06 · Summary & Quiz: Olive moss
+  cover: "rgba(29, 59, 47, 0.22)",     // Cover / Hero: Deep forest
+  roadmap: "rgba(199, 180, 138, 0.22)", // Roadmap Grid: Warm sand
+  1: "rgba(126, 140, 105, 0.20)",       // Section 01 · Introduction: Sage moss
+  2: "rgba(199, 180, 138, 0.24)",       // Section 02 · Physics: Warm sand
+  3: "rgba(126, 140, 105, 0.24)",       // Section 03 · Types & Materials: Sage moss
+  4: "rgba(29, 59, 47, 0.14)",          // Section 04 · Applications: Forest tint
+  5: "rgba(199, 180, 138, 0.22)",       // Section 05 · Challenges & Future: Warm sand
+  6: "rgba(126, 140, 105, 0.22)",       // Section 06 · Summary & Quiz: Sage moss
 };
 
 /**

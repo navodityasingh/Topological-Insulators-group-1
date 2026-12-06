@@ -2,27 +2,27 @@
    DESIGN TOKENS — EDITORIAL PHYSICS PALETTE & TYPOGRAPHY
    ============================================================================ */
 :root {
-  /* Surfaces & Ink — Earthy Umber, Olive Moss, Muted Sage & Warm Cream */
-  --bg-light: #e8e3c8;
-  --bg-surface: #f4f0dc;
-  --bg-tinted: #d5d4b2;
-  --bg-hero: #5e4e3f;
-  --bg-hero-elevated: rgba(70, 58, 46, 0.84);
-  --bg-dark-panel: #45392d;
+  /* Surfaces & Ink — Deep Forest, Sage Moss, Warm Sand & Alabaster Cream */
+  --bg-light: #f4f0e5;
+  --bg-surface: #fbf9f3;
+  --bg-tinted: #eae3d1;
+  --bg-hero: #1d3b2f;
+  --bg-hero-elevated: rgba(23, 48, 38, 0.84);
+  --bg-dark-panel: #173026;
 
-  --ink-primary: #342a21;
-  --ink-secondary: #5e4e3f;
-  --ink-muted: #6c6452;
-  --ink-on-dark: #f4f0dc;
-  --ink-on-dark-muted: #c2c39b;
+  --ink-primary: #1d3b2f;
+  --ink-secondary: #364f44;
+  --ink-muted: #5c6b58;
+  --ink-on-dark: #f4f0e5;
+  --ink-on-dark-muted: #c7b48a;
 
-  --border-subtle: rgba(94, 78, 63, 0.18);
-  --border-strong: rgba(94, 78, 63, 0.34);
-  --border-dark: rgba(232, 227, 200, 0.22);
+  --border-subtle: rgba(29, 59, 47, 0.14);
+  --border-strong: rgba(29, 59, 47, 0.28);
+  --border-dark: rgba(244, 240, 229, 0.2);
 
   /* Exclusive Edge-State & Spin-Momentum Accent Tokens */
-  --spin-cyan: #8c9061;
-  --spin-amber: #c2c39b;
+  --spin-cyan: #7e8c69;
+  --spin-amber: #c7b48a;
 
   /* Typography */
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -33,11 +33,11 @@
   --container-max: 1240px;
   --header-height: 68px;
   --gutter-width: clamp(16px, 3vw, 48px);
-  --edge-tint: rgba(140, 144, 97, 0.18);
+  --edge-tint: rgba(126, 140, 105, 0.18);
   --radius-card: 18px;
   --radius-pill: 999px;
-  --shadow-editorial: 0 20px 50px -18px rgba(52, 42, 33, 0.12);
-  --shadow-overlap: 0 -24px 60px rgba(44, 36, 29, 0.32);
+  --shadow-editorial: 0 20px 50px -18px rgba(29, 59, 47, 0.11);
+  --shadow-overlap: 0 -24px 60px rgba(20, 42, 33, 0.34);
 }
 
 /* ============================================================================
@@ -119,14 +119,14 @@ a {
 
 .edge-gutter--left {
   left: 0;
-  border-right: 1px solid rgba(232, 227, 200, 0.2);
-  box-shadow: inset -1px 0 0 rgba(52, 42, 33, 0.1);
+  border-right: 1px solid rgba(244, 240, 229, 0.22);
+  box-shadow: inset -1px 0 0 rgba(29, 59, 47, 0.08);
 }
 
 .edge-gutter--right {
   right: 0;
-  border-left: 1px solid rgba(232, 227, 200, 0.2);
-  box-shadow: inset 1px 0 0 rgba(52, 42, 33, 0.1);
+  border-left: 1px solid rgba(244, 240, 229, 0.22);
+  box-shadow: inset 1px 0 0 rgba(29, 59, 47, 0.08);
 }
 
 /* ============================================================================
@@ -139,7 +139,7 @@ a {
   right: var(--gutter-width);
   z-index: 50;
   height: var(--header-height);
-  background: rgba(232, 227, 200, 0.88);
+  background: rgba(244, 240, 229, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -148,7 +148,7 @@ a {
 }
 
 body.is-at-hero .site-header {
-  background: rgba(70, 58, 46, 0.78);
+  background: rgba(23, 48, 38, 0.78);
   border-bottom-color: var(--border-dark);
   color: var(--ink-on-dark);
 }
@@ -187,13 +187,13 @@ body.is-presentation-mode .site-header {
 .brand-dot--cyan,
 .dot--cyan {
   background: var(--spin-cyan);
-  box-shadow: 0 0 10px rgba(140, 144, 97, 0.65);
+  box-shadow: 0 0 10px rgba(126, 140, 105, 0.65);
 }
 
 .brand-dot--amber,
 .dot--amber {
   background: var(--spin-amber);
-  box-shadow: 0 0 10px rgba(194, 195, 155, 0.65);
+  box-shadow: 0 0 10px rgba(199, 180, 138, 0.65);
 }
 
 .brand-text {
@@ -390,7 +390,7 @@ body.is-at-hero .scroll-progress-bar {
   overflow: hidden;
   transform-origin: center top;
   will-change: transform, border-radius, filter;
-  box-shadow: 0 30px 80px rgba(52, 42, 33, 0.35);
+  box-shadow: 0 30px 80px rgba(20, 42, 33, 0.38);
 }
 
 /* Incoming Section 02 glides cleanly over the pinching Hero */
@@ -420,9 +420,9 @@ body.is-at-hero .scroll-progress-bar {
   z-index: 1;
   background: radial-gradient(
     ellipse at 26% 52%,
-    rgba(56, 46, 36, 0.86) 0%,
-    rgba(74, 61, 49, 0.45) 48%,
-    rgba(94, 78, 63, 0.08) 100%
+    rgba(20, 42, 33, 0.86) 0%,
+    rgba(29, 59, 47, 0.45) 48%,
+    rgba(29, 59, 47, 0.08) 100%
   );
   pointer-events: none;
 }
@@ -483,7 +483,7 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.35rem;
   padding: 0.3rem;
   border-radius: var(--radius-pill);
-  background: rgba(232, 227, 200, 0.1);
+  background: rgba(244, 240, 229, 0.1);
   border: 1px solid var(--border-dark);
 }
 
@@ -502,7 +502,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .chip-btn.is-active {
-  background: rgba(232, 227, 200, 0.22);
+  background: rgba(244, 240, 229, 0.2);
   color: var(--ink-on-dark);
 }
 
@@ -514,7 +514,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .dot--muted {
-  background: #8f8472;
+  background: #6f7c6e;
 }
 
 .hud-card {
@@ -619,7 +619,7 @@ body.is-at-hero .scroll-progress-bar {
   border-radius: 50%;
   background: var(--ink-primary);
   border: 3px solid var(--bg-surface);
-  box-shadow: 0 2px 8px rgba(52, 42, 33, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 59, 47, 0.25);
   cursor: pointer;
 }
 
@@ -629,7 +629,7 @@ body.is-at-hero .scroll-progress-bar {
   border-radius: 50%;
   background: var(--ink-primary);
   border: 3px solid var(--bg-surface);
-  box-shadow: 0 2px 8px rgba(52, 42, 33, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 59, 47, 0.25);
   cursor: pointer;
 }
 
@@ -839,7 +839,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .morph-hud .mono-readout {
-  background: rgba(232, 227, 200, 0.12);
+  background: rgba(244, 240, 229, 0.12);
   color: var(--ink-on-dark);
 }
 
@@ -1156,11 +1156,11 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.45rem;
   padding: 0.35rem 0.55rem;
   border-radius: var(--radius-pill);
-  background: rgba(52, 42, 33, 0.94);
+  background: rgba(23, 48, 38, 0.94);
   color: var(--ink-on-dark);
   border: 1px solid var(--border-dark);
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(44, 36, 29, 0.28);
+  box-shadow: 0 10px 28px rgba(20, 42, 33, 0.28);
 }
 
 .slide-controls[hidden] {
@@ -1181,7 +1181,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .dock-icon-btn:hover {
-  background: rgba(232, 227, 200, 0.18);
+  background: rgba(244, 240, 229, 0.18);
 }
 
 .slide-counter {
@@ -1197,12 +1197,12 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.55rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
-  background: rgba(244, 240, 220, 0.94);
+  background: rgba(251, 249, 243, 0.94);
   color: var(--ink-primary);
   font-size: 0.76rem;
   font-weight: 600;
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(52, 42, 33, 0.16);
+  box-shadow: 0 10px 28px rgba(29, 59, 47, 0.15);
   transition: all 0.2s ease;
 }
 
@@ -1320,7 +1320,7 @@ body.is-at-hero .scroll-progress-bar {
   width: 100%;
   height: 360px;
   border-radius: 12px;
-  background: radial-gradient(circle at 50% 45%, rgba(140, 144, 97, 0.16), rgba(52, 42, 33, 0.96));
+  background: radial-gradient(circle at 50% 45%, rgba(126, 140, 105, 0.16), rgba(20, 42, 33, 0.96));
   overflow: hidden;
   position: relative;
 }
@@ -1375,13 +1375,13 @@ body.is-at-hero .scroll-progress-bar {
 .z2-mode-btn.is-active {
   background: var(--ink-primary);
   color: var(--ink-on-dark);
-  box-shadow: 0 4px 12px rgba(52, 42, 33, 0.18);
+  box-shadow: 0 4px 12px rgba(29, 59, 47, 0.18);
 }
 
 .phase-badge--cyan {
-  background: rgba(140, 144, 97, 0.22);
-  color: #464a2b;
-  border: 1px solid rgba(140, 144, 97, 0.48);
+  background: rgba(126, 140, 105, 0.22);
+  color: #1d3b2f;
+  border: 1px solid rgba(126, 140, 105, 0.48);
 }
 
 .z2-caption {
@@ -1417,7 +1417,7 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.6rem 0.85rem;
   border-radius: 12px;
   border: 1px solid var(--border-dark);
-  background: rgba(232, 227, 200, 0.08);
+  background: rgba(244, 240, 229, 0.08);
   color: var(--bg-light);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -1426,7 +1426,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .plane-btn.is-active {
   border-color: var(--spin-amber);
-  background: rgba(140, 144, 97, 0.28);
+  background: rgba(126, 140, 105, 0.28);
   color: var(--ink-on-dark);
 }
 
@@ -1439,15 +1439,15 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .plane-badge--cyan {
-  background: rgba(140, 144, 97, 0.28);
+  background: rgba(126, 140, 105, 0.3);
   color: var(--bg-light);
-  border: 1px solid rgba(194, 195, 155, 0.5);
+  border: 1px solid rgba(199, 180, 138, 0.48);
 }
 
 .plane-badge--slate {
-  background: rgba(194, 195, 155, 0.16);
+  background: rgba(199, 180, 138, 0.16);
   color: var(--ink-on-dark-muted);
-  border: 1px solid rgba(194, 195, 155, 0.35);
+  border: 1px solid rgba(199, 180, 138, 0.35);
 }
 
 .wcc-header-bar {
@@ -1464,9 +1464,9 @@ body.is-at-hero .scroll-progress-bar {
   font-weight: 600;
   padding: 0.38rem 0.8rem;
   border-radius: var(--radius-pill);
-  background: rgba(140, 144, 97, 0.22);
-  color: #464a2b;
-  border: 1px solid rgba(140, 144, 97, 0.48);
+  background: rgba(126, 140, 105, 0.22);
+  color: #1d3b2f;
+  border: 1px solid rgba(126, 140, 105, 0.48);
 }
 
 .wcc-crossings-badge.is-even {
@@ -1980,12 +1980,12 @@ body.is-at-hero .scroll-progress-bar {
 
 .quiz-option.is-correct {
   border-color: var(--spin-cyan);
-  background: rgba(140, 144, 97, 0.22);
+  background: rgba(126, 140, 105, 0.2);
 }
 
 .quiz-option.is-wrong {
-  border-color: var(--ink-secondary);
-  background: rgba(94, 78, 63, 0.14);
+  border-color: var(--spin-amber);
+  background: rgba(199, 180, 138, 0.22);
 }
 
 .quiz-feedback {
@@ -2005,11 +2005,11 @@ body.is-at-hero .scroll-progress-bar {
   font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
-  color: var(--spin-amber);
+  color: #a3b38b;
 }
 
 .quiz-feedback-status.is-wrong {
-  color: #e8c7a0;
+  color: var(--spin-amber);
 }
 
 .quiz-feedback-text {
@@ -2053,11 +2053,11 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.5rem;
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
-  background: rgba(244, 240, 220, 0.92);
+  background: rgba(251, 249, 243, 0.94);
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(52, 42, 33, 0.14);
+  box-shadow: 0 10px 28px rgba(29, 59, 47, 0.14);
   max-width: min(420px, 48vw);
   white-space: nowrap;
   overflow: hidden;
@@ -2065,7 +2065,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 body.is-at-hero .talk-breadcrumb {
-  background: rgba(69, 57, 45, 0.88);
+  background: rgba(23, 48, 38, 0.88);
   border-color: var(--border-dark);
   color: var(--ink-on-dark);
 }
@@ -2155,7 +2155,7 @@ body.is-at-hero .talk-breadcrumb {
   position: relative;
   flex: 1;
   min-height: 540px;
-  background: radial-gradient(circle at 50% 45%, #f4f0dc 0%, #e8e3c8 72%, #d5d4b2 100%);
+  background: radial-gradient(circle at 50% 45%, #fbf9f3 0%, #f4f0e5 72%, #eae3d1 100%);
   overflow: hidden;
 }
 
@@ -2171,13 +2171,13 @@ body.is-at-hero .talk-breadcrumb {
   width: 310px;
   min-height: 310px;
   z-index: 30;
-  background: rgba(244, 240, 220, 0.96);
+  background: rgba(251, 249, 243, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   padding: 1rem 1.05rem;
-  box-shadow: 0 22px 50px -12px rgba(52, 42, 33, 0.24);
+  box-shadow: 0 22px 50px -12px rgba(29, 59, 47, 0.22);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;

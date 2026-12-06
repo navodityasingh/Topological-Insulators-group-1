@@ -10,8 +10,8 @@
  */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-const CYAN = 0xb8bd84;  // Luminous Olive-Sage (Spin-Up)
-const AMBER = 0xe8e3c8; // Warm Cream (Spin-Down)
+const CYAN = 0x9eb086;  // Luminous Sage Moss (Spin-Up)
+const AMBER = 0xc7b48a; // Warm Sand (Spin-Down)
 
 export function initHero3DSlab(container) {
   if (!container) return { setSpinFilter: () => {}, destroy: () => {} };
@@ -31,8 +31,8 @@ export function initHero3DSlab(container) {
   container.appendChild(renderer.domElement);
 
   // Subtle editorial studio lighting
-  scene.add(new THREE.AmbientLight(0xe8e3c8, 0.62));
-  const keyLight = new THREE.DirectionalLight(0xf4f0dc, 1.0);
+  scene.add(new THREE.AmbientLight(0xf4f0e5, 0.62));
+  const keyLight = new THREE.DirectionalLight(0xfbf9f3, 1.0);
   keyLight.position.set(5, 8, 6);
   scene.add(keyLight);
   const cyanRim = new THREE.DirectionalLight(CYAN, 0.55);
@@ -70,9 +70,9 @@ export function initHero3DSlab(container) {
   // Translucent insulating core envelope
   const coreBoxGeom = new THREE.BoxGeometry(slabW, slabH, slabD);
   const coreBoxMat = new THREE.MeshPhysicalMaterial({
-    color: 0x3b3026,
+    color: 0x142a21,
     transparent: true,
-    opacity: 0.28,
+    opacity: 0.3,
     roughness: 0.65,
     depthWrite: false,
   });
@@ -80,7 +80,7 @@ export function initHero3DSlab(container) {
 
   const coreWire = new THREE.LineSegments(
     new THREE.EdgesGeometry(coreBoxGeom),
-    new THREE.LineBasicMaterial({ color: 0xc2c39b, transparent: true, opacity: 0.28 })
+    new THREE.LineBasicMaterial({ color: 0x7e8c69, transparent: true, opacity: 0.3 })
   );
   slabGroup.add(coreWire);
 
@@ -106,21 +106,21 @@ export function initHero3DSlab(container) {
     roughness: 0.5,
   });
   const seBulkMat = new THREE.MeshStandardMaterial({
-    color: 0xc2c39b,
+    color: 0x7e8c69,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.24,
     roughness: 0.5,
   });
   const seSurfaceMat = new THREE.MeshStandardMaterial({
-    color: 0xaab079,
+    color: 0x9eb086,
     transparent: true,
     opacity: 0.36,
     roughness: 0.4,
   });
   const bondMat = new THREE.LineBasicMaterial({
-    color: 0xc2c39b,
+    color: 0x7e8c69,
     transparent: true,
-    opacity: 0.16,
+    opacity: 0.18,
   });
 
   const layerPoints = [];
