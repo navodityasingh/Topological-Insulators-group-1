@@ -11,27 +11,27 @@
 export const CONCEPT_DOMAINS = {
   math: {
     label: "Math & Topology",
-    color: "#06B6D4",
-    badgeBg: "rgba(6, 182, 212, 0.14)",
-    badgeInk: "#0e7490",
+    color: "#8C9061",
+    badgeBg: "rgba(140, 144, 97, 0.22)",
+    badgeInk: "#464a2b",
   },
   physics: {
     label: "Quantum Physics",
-    color: "#3B82F6",
-    badgeBg: "rgba(59, 130, 246, 0.14)",
-    badgeInk: "#1d4ed8",
+    color: "#5E4E3F",
+    badgeBg: "rgba(94, 78, 63, 0.16)",
+    badgeInk: "#342a21",
   },
   materials: {
     label: "Phases & Materials",
-    color: "#F59E0B",
-    badgeBg: "rgba(245, 158, 11, 0.16)",
-    badgeInk: "#b45309",
+    color: "#767A4F",
+    badgeBg: "rgba(194, 195, 155, 0.36)",
+    badgeInk: "#464a2b",
   },
   applications: {
     label: "Apps & Challenges",
-    color: "#10B981",
-    badgeBg: "rgba(16, 185, 129, 0.14)",
-    badgeInk: "#047857",
+    color: "#6E5D4B",
+    badgeBg: "rgba(194, 195, 155, 0.28)",
+    badgeInk: "#342a21",
   },
 };
 

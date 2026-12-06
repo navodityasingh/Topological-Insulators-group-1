@@ -13,14 +13,14 @@
  * Keyed by `data-slide-tint` / `data-section` identifier.
  */
 export const SLIDE_TINTS = {
-  cover: "rgba(6, 182, 212, 0.14)",   // Cover / Hero: Deep midnight cyan
-  roadmap: "rgba(100, 116, 139, 0.10)", // Roadmap Grid: Neutral slate
-  1: "rgba(6, 182, 212, 0.14)",       // Section 01 · Introduction: Midnight cyan
-  2: "rgba(59, 130, 246, 0.12)",      // Section 02 · Physics: Cool slate-blue
-  3: "rgba(6, 182, 212, 0.18)",       // Section 03 · Types & Materials: Electric cyan/teal
-  4: "rgba(245, 158, 11, 0.14)",      // Section 04 · Applications: Warm amber
-  5: "rgba(99, 102, 241, 0.13)",      // Section 05 · Challenges & Future: Indigo-violet
-  6: "rgba(16, 185, 129, 0.12)",      // Section 06 · Summary & Quiz: Emerald-slate
+  cover: "rgba(94, 78, 63, 0.20)",     // Cover / Hero: Deep umber
+  roadmap: "rgba(194, 195, 155, 0.24)", // Roadmap Grid: Muted sage
+  1: "rgba(140, 144, 97, 0.20)",       // Section 01 · Introduction: Olive moss
+  2: "rgba(194, 195, 155, 0.26)",      // Section 02 · Physics: Muted sage
+  3: "rgba(140, 144, 97, 0.24)",       // Section 03 · Types & Materials: Olive moss
+  4: "rgba(94, 78, 63, 0.16)",         // Section 04 · Applications: Warm umber
+  5: "rgba(194, 195, 155, 0.24)",      // Section 05 · Challenges & Future: Muted sage
+  6: "rgba(140, 144, 97, 0.22)",       // Section 06 · Summary & Quiz: Olive moss
 };
 
 /**

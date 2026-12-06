@@ -3,7 +3,7 @@
  * INTERACTIVE FORCE-DIRECTED CONCEPT PHYSICS SIMULATION
  * ============================================================================
  */
-import { CONCEPT_DOMAINS, CONCEPT_NODES, CONCEPT_EDGES } from "./concepts-data.js?v=20261205";
+import { CONCEPT_DOMAINS, CONCEPT_NODES, CONCEPT_EDGES } from "./concepts-data.js?v=20261206a";
 
 export function initConceptGraph() {
   const stage = document.getElementById("graph-stage");
@@ -221,7 +221,7 @@ export function initConceptGraph() {
 
   function drawDotMatrixBackdrop() {
     const gap = 28;
-    ctx.fillStyle = "rgba(17, 24, 39, 0.08)";
+    ctx.fillStyle = "rgba(94, 78, 63, 0.11)";
     const ox = ((pan.x % gap) + gap) % gap;
     const oy = ((pan.y % gap) + gap) % gap;
     for (let x = ox; x < width; x += gap) {
@@ -261,11 +261,11 @@ export function initConceptGraph() {
       const cx = mx - (dy / len) * 22;
       const cy = my + (dx / len) * 22;
 
-      const domainColor = CONCEPT_DOMAINS[a.domain]?.color || "#64748B";
+      const domainColor = CONCEPT_DOMAINS[a.domain]?.color || "#8C9061";
 
       ctx.save();
-      ctx.globalAlpha = isFocusEdge ? 0.72 : 0.14;
-      ctx.strokeStyle = isFocusEdge ? domainColor : "#94A3B8";
+      ctx.globalAlpha = isFocusEdge ? 0.72 : 0.16;
+      ctx.strokeStyle = isFocusEdge ? domainColor : "#9E9A82";
       ctx.lineWidth = isFocusEdge && focusNode ? 2.2 : 1.35;
       ctx.beginPath();
       ctx.moveTo(p1.sx, p1.sy);
@@ -282,15 +282,15 @@ export function initConceptGraph() {
         const pw = tw + 12;
         const ph = 18;
 
-        ctx.fillStyle = isFocusEdge && focusNode ? domainColor : "rgba(255, 255, 255, 0.92)";
-        ctx.strokeStyle = isFocusEdge && focusNode ? domainColor : "rgba(17, 24, 39, 0.14)";
+        ctx.fillStyle = isFocusEdge && focusNode ? domainColor : "rgba(244, 240, 220, 0.94)";
+        ctx.strokeStyle = isFocusEdge && focusNode ? domainColor : "rgba(94, 78, 63, 0.22)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.roundRect(lx - pw / 2, ly - ph / 2, pw, ph, 9);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = isFocusEdge && focusNode ? "#FFFFFF" : "#4B5563";
+        ctx.fillStyle = isFocusEdge && focusNode ? "#F4F0DC" : "#5E4E3F";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(e.label, lx, ly + 0.5);
@@ -314,11 +314,11 @@ export function initConceptGraph() {
       const y0 = sy - n.h / 2;
 
       // Drop shadow
-      ctx.shadowColor = isActive ? "rgba(17, 24, 39, 0.22)" : "rgba(17, 24, 39, 0.08)";
+      ctx.shadowColor = isActive ? "rgba(52, 42, 33, 0.24)" : "rgba(52, 42, 33, 0.1)";
       ctx.shadowBlur = isActive ? 22 : 12;
       ctx.shadowOffsetY = isActive ? 8 : 4;
 
-      ctx.fillStyle = "#FFFFFF";
+      ctx.fillStyle = "#F4F0DC";
       ctx.beginPath();
       ctx.roundRect(x0, y0, n.w, n.h, 14);
       ctx.fill();
@@ -326,7 +326,7 @@ export function initConceptGraph() {
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
       ctx.lineWidth = isActive ? 2.2 : 1.2;
-      ctx.strokeStyle = isActive ? domainMeta.color : "#E5E7EB";
+      ctx.strokeStyle = isActive ? domainMeta.color : "#C2C39B";
       ctx.stroke();
 
       // Left Icon Badge Circle (hover target icon)
@@ -348,7 +348,7 @@ export function initConceptGraph() {
 
       // Node Title & Subtitle
       ctx.textAlign = "left";
-      ctx.fillStyle = "#111827";
+      ctx.fillStyle = "#342A21";
       ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
       const maxTextW = n.w - 56;
       const titleText =
@@ -357,7 +357,7 @@ export function initConceptGraph() {
           : n.title;
       ctx.fillText(titleText, x0 + 48, sy - 7);
 
-      ctx.fillStyle = "#6B7280";
+      ctx.fillStyle = "#6C6452";
       ctx.font = '400 10px "JetBrains Mono", monospace';
       const subText =
         ctx.measureText(n.subtitle).width > maxTextW

@@ -6,9 +6,9 @@
  * Γ–Z–F–Γ–L dispersion preview if the JSON file is not yet in the workspace.
  */
 
-const CYAN = "#06B6D4";
-const AMBER = "#F59E0B";
-const SLATE = "#94A3B8";
+const CYAN = "#B8BD84";
+const AMBER = "#E8E3C8";
+const SLATE = "#9E9783";
 
 function buildSyntheticBi2Se3Data() {
   const n = 160;
@@ -200,14 +200,14 @@ export async function initBi2Se3BandExplorer(canvas, statusEl, gapReadoutEl) {
     ctx.font = '12px "JetBrains Mono", monospace';
     data.ticks.forEach((t) => {
       const px = toX(t.pos);
-      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "rgba(232, 227, 200, 0.14)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(px, pad.top);
       ctx.lineTo(px, pad.top + plotH);
       ctx.stroke();
 
-      ctx.fillStyle = "#E5E7EB";
+      ctx.fillStyle = "#F4F0DC";
       ctx.textAlign = "center";
       ctx.fillText(t.label, px, h - 12);
     });
@@ -216,7 +216,7 @@ export async function initBi2Se3BandExplorer(canvas, statusEl, gapReadoutEl) {
     const yEf = toY(0);
     ctx.save();
     ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = "rgba(255,255,255,0.38)";
+    ctx.strokeStyle = "rgba(232, 227, 200, 0.42)";
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(pad.left, yEf);
@@ -226,7 +226,7 @@ export async function initBi2Se3BandExplorer(canvas, statusEl, gapReadoutEl) {
 
     // Energy axis labels
     ctx.textAlign = "right";
-    ctx.fillStyle = "#9CA3AF";
+    ctx.fillStyle = "#C2C39B";
     [-1.0, 0.0, 1.0].forEach((ev) => {
       ctx.fillText(`${ev > 0 ? "+" : ""}${ev.toFixed(1)}`, pad.left - 8, toY(ev) + 4);
     });
@@ -234,7 +234,7 @@ export async function initBi2Se3BandExplorer(canvas, statusEl, gapReadoutEl) {
     ctx.fillText("E − E_F (eV)", pad.left + 8, pad.top + 16);
 
     // Plot frame
-    ctx.strokeStyle = "rgba(255,255,255,0.25)";
+    ctx.strokeStyle = "rgba(232, 227, 200, 0.28)";
     ctx.lineWidth = 1.4;
     ctx.strokeRect(pad.left, pad.top, plotW, plotH);
 

@@ -7,8 +7,8 @@
  *   #F59E0B (Warm Amber)    -> Spin-Down / -k edge channel
  */
 
-const CYAN = "#06B6D4";
-const AMBER = "#F59E0B";
+const CYAN = "#B8BD84";
+const AMBER = "#E8E3C8";
 
 /* ----------------------------------------------------------------------------
  * 1. HERO TOPOLOGICAL LATTICE SIMULATION (Cursor-Perturbed Boundary States)
@@ -187,8 +187,8 @@ export function initHeroLattice(canvas) {
         const radius = 2 + (1 - t / trailSteps) * 3.4;
 
         ctx.fillStyle = pkt.spin === 1
-          ? `rgba(6, 182, 212, ${alpha})`
-          : `rgba(245, 158, 11, ${alpha})`;
+          ? `rgba(184, 189, 132, ${alpha})`
+          : `rgba(232, 227, 200, ${alpha})`;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
         ctx.fill();
@@ -321,7 +321,7 @@ export function createBandInversionVisualizer(canvas) {
     const kSpan = dividerX * 0.38;
 
     // Axes
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.strokeStyle = "rgba(232, 227, 200, 0.25)";
     ctx.beginPath();
     ctx.moveTo(cx - kSpan - 18, cy);
     ctx.lineTo(cx + kSpan + 18, cy);
@@ -329,7 +329,7 @@ export function createBandInversionVisualizer(canvas) {
     ctx.lineTo(cx, h - 32);
     ctx.stroke();
 
-    ctx.fillStyle = "#9CA3AF";
+    ctx.fillStyle = "#C2C39B";
     ctx.font = '12px "JetBrains Mono", monospace';
     ctx.fillText("E(k)", cx + 8, 44);
     ctx.fillText("k", cx + kSpan + 8, cy - 6);
@@ -352,7 +352,7 @@ export function createBandInversionVisualizer(canvas) {
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
-      ctx.strokeStyle = "#E5E7EB";
+      ctx.strokeStyle = "#F4F0DC";
       ctx.lineWidth = 2.5;
       ctx.stroke();
     }
@@ -385,7 +385,7 @@ export function createBandInversionVisualizer(canvas) {
       ctx.fillStyle = AMBER;
       ctx.fillText("↓ Edge", cx + edgeSpan * 0.45, cy + edgeSpan * 0.64);
     } else if (Math.abs(mass) <= 0.05) {
-      ctx.fillStyle = "#F9FAFB";
+      ctx.fillStyle = "#F4F0DC";
       ctx.beginPath();
       ctx.arc(cx, cy, 5, 0, Math.PI * 2);
       ctx.fill();
@@ -398,17 +398,17 @@ export function createBandInversionVisualizer(canvas) {
     const slabY = 58;
     const slabH = h - 104;
 
-    ctx.fillStyle = "#9CA3AF";
+    ctx.fillStyle = "#C2C39B";
     ctx.fillText("REAL-SPACE BOUNDARY", slabX, 36);
 
     // Slab rectangle (insulating bulk)
-    ctx.fillStyle = Math.abs(mass) <= 0.05 ? "rgba(255,255,255,0.08)" : "rgba(148,163,184,0.08)";
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.fillStyle = Math.abs(mass) <= 0.05 ? "rgba(232,227,200,0.1)" : "rgba(194,195,155,0.1)";
+    ctx.strokeStyle = "rgba(232,227,200,0.28)";
     ctx.lineWidth = 1.5;
     ctx.fillRect(slabX, slabY, slabW, slabH);
     ctx.strokeRect(slabX, slabY, slabW, slabH);
 
-    ctx.fillStyle = "#9CA3AF";
+    ctx.fillStyle = "#C2C39B";
     ctx.textAlign = "center";
     ctx.fillText(
       Math.abs(mass) <= 0.05 ? "BULK GAP CLOSED" : "INSULATING BULK",
@@ -488,7 +488,7 @@ export function createTopologyMorphVisualizer(canvas) {
       const rx = 105 + localT * 20;
       const ry = 105 - localT * 32;
 
-      ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.strokeStyle = "rgba(244,240,220,0.88)";
       ctx.lineWidth = 2.2;
       for (let lat = -3; lat <= 3; lat++) {
         const yOff = (lat / 3.5) * ry;
@@ -498,7 +498,7 @@ export function createTopologyMorphVisualizer(canvas) {
         ctx.stroke();
       }
 
-      ctx.fillStyle = "#E5E7EB";
+      ctx.fillStyle = "#E8E3C8";
       ctx.font = '13px "JetBrains Mono", monospace';
       ctx.fillText("g = 0  ·  No Holes  ·  χ = 2", 26, h - 24);
     } else if (progress < 0.72) {
@@ -509,7 +509,7 @@ export function createTopologyMorphVisualizer(canvas) {
 
       // Interpolate from mug silhouette + handle toward centered torus
       const cupWeight = 1 - localT;
-      ctx.strokeStyle = "#F9FAFB";
+      ctx.strokeStyle = "#F4F0DC";
       ctx.lineWidth = 2.4;
 
       if (cupWeight > 0.35) {
@@ -532,7 +532,7 @@ export function createTopologyMorphVisualizer(canvas) {
           const theta = (i / 16) * Math.PI * 2;
           const x = cx + Math.cos(theta) * (outerR * 0.72);
           const y = cy + Math.sin(theta) * (outerR * 0.42);
-          ctx.strokeStyle = i % 2 === 0 ? "rgba(255,255,255,0.6)" : "rgba(6,182,212,0.7)";
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(232,227,200,0.65)" : "rgba(184,189,132,0.75)";
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.ellipse(x, y, tubeR * 0.65, tubeR * 0.9, theta, 0, Math.PI * 2);
@@ -573,7 +573,7 @@ export function createTopologyMorphVisualizer(canvas) {
         }
       }
 
-      ctx.fillStyle = "#F9FAFB";
+      ctx.fillStyle = "#F4F0DC";
       ctx.font = '13px "JetBrains Mono", monospace';
       ctx.fillText("BZ Torus [-π, π]²  ·  Chern / Z₂ Invariant Quantized", 26, h - 24);
     }
@@ -600,10 +600,10 @@ export function getPropertyDiagramSVG(id) {
         <line x1="150" y1="18" x2="150" y2="122" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="3 3"/>
         <path d="M55 110 L245 30" stroke="${CYAN}" stroke-width="3" fill="none"/>
         <path d="M55 30 L245 110" stroke="${AMBER}" stroke-width="3" fill="none"/>
-        <circle cx="150" cy="70" r="5.5" fill="#FFFFFF"/>
+        <circle cx="150" cy="70" r="5.5" fill="#F4F0DC"/>
         <circle cx="205" cy="47" r="4.5" fill="${CYAN}"/>
         <circle cx="95" cy="47" r="4.5" fill="${AMBER}"/>
-        <text x="160" y="74" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">Kramers Point</text>
+        <text x="160" y="74" fill="#F4F0DC" font-family="JetBrains Mono" font-size="10">Kramers Point</text>
         <text x="198" y="34" fill="${CYAN}" font-family="JetBrains Mono" font-size="10">+k, ↑</text>
         <text x="66" y="34" fill="${AMBER}" font-family="JetBrains Mono" font-size="10">-k, ↓</text>
       </svg>`;
@@ -612,11 +612,11 @@ export function getPropertyDiagramSVG(id) {
   if (id === "backscattering") {
     return `
       <svg viewBox="0 0 300 140" role="img" aria-label="Edge state detour around non-magnetic impurity">
-        <rect x="24" y="54" width="252" height="66" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
-        <circle cx="150" cy="54" r="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.5)" stroke-dasharray="3 3"/>
+        <rect x="24" y="54" width="252" height="66" rx="8" fill="rgba(232,227,200,0.08)" stroke="rgba(232,227,200,0.24)"/>
+        <circle cx="150" cy="54" r="16" fill="rgba(232,227,200,0.14)" stroke="rgba(232,227,200,0.55)" stroke-dasharray="3 3"/>
         <path d="M30 54 L120 54 Q150 22 180 54 L270 54" stroke="${CYAN}" stroke-width="3" fill="none"/>
         <path d="M270 120 L30 120" stroke="${AMBER}" stroke-width="3" fill="none"/>
-        <text x="150" y="92" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono" font-size="10">NON-MAGNETIC DEFECT</text>
+        <text x="150" y="92" text-anchor="middle" fill="#C2C39B" font-family="JetBrains Mono" font-size="10">NON-MAGNETIC DEFECT</text>
         <text x="45" y="42" fill="${CYAN}" font-family="JetBrains Mono" font-size="10">→ No 180° Reflection</text>
       </svg>`;
   }
@@ -624,11 +624,11 @@ export function getPropertyDiagramSVG(id) {
   // Dirac cone dispersion
   return `
     <svg viewBox="0 0 300 140" role="img" aria-label="Dirac cone with spin-momentum locking">
-      <polygon points="150,70 95,22 205,22" fill="rgba(6,182,212,0.16)" stroke="${CYAN}" stroke-width="2"/>
-      <polygon points="150,70 95,118 205,118" fill="rgba(245,158,11,0.16)" stroke="${AMBER}" stroke-width="2"/>
+      <polygon points="150,70 95,22 205,22" fill="rgba(184,189,132,0.2)" stroke="${CYAN}" stroke-width="2"/>
+      <polygon points="150,70 95,118 205,118" fill="rgba(232,227,200,0.18)" stroke="${AMBER}" stroke-width="2"/>
       <ellipse cx="150" cy="30" rx="46" ry="10" fill="none" stroke="${CYAN}" stroke-width="1.8"/>
       <ellipse cx="150" cy="110" rx="46" ry="10" fill="none" stroke="${AMBER}" stroke-width="1.8"/>
-      <circle cx="150" cy="70" r="4.5" fill="#FFFFFF"/>
+      <circle cx="150" cy="70" r="4.5" fill="#F4F0DC"/>
       <text x="210" y="34" fill="${CYAN}" font-family="JetBrains Mono" font-size="10">Spin ⟂ k</text>
       <text x="210" y="114" fill="${AMBER}" font-family="JetBrains Mono" font-size="10">Opposite Helicity</text>
     </svg>`;

@@ -5,9 +5,9 @@
  */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-const CYAN = "#06B6D4";
-const AMBER = "#F59E0B";
-const SLATE = "#64748B";
+const CYAN = "#B8BD84";
+const AMBER = "#E8E3C8";
+const SLATE = "#9E9783";
 
 /* ----------------------------------------------------------------------------
  * SHARED HELPER: POINTER-DRAG ROTATION + INERTIA FOR THREE.JS GROUPS
@@ -95,11 +95,11 @@ export function initBi2Se3CrystalViewer(container) {
   container.appendChild(renderer.domElement);
 
   // Lighting
-  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+  scene.add(new THREE.AmbientLight(0xe8e3c8, 0.72));
+  const keyLight = new THREE.DirectionalLight(0xf4f0dc, 1.15);
   keyLight.position.set(5, 8, 7);
   scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0x06b6d4, 0.45);
+  const rimLight = new THREE.DirectionalLight(0x8c9061, 0.5);
   rimLight.position.set(-6, -4, -5);
   scene.add(rimLight);
 
@@ -132,7 +132,7 @@ export function initBi2Se3CrystalViewer(container) {
   const biGeom = new THREE.SphereGeometry(0.31, 24, 24);
   const seGeom = new THREE.SphereGeometry(0.21, 20, 20);
   const bondMat = new THREE.MeshStandardMaterial({
-    color: 0x64748b,
+    color: 0x9e9783,
     roughness: 0.5,
     transparent: true,
     opacity: 0.55,
@@ -151,8 +151,8 @@ export function initBi2Se3CrystalViewer(container) {
       const pos = new THREE.Vector3(ox + shiftX, layer.y, oz + shiftZ);
       const isBi = layer.el === "Bi";
       const mat = new THREE.MeshStandardMaterial({
-        color: isBi ? 0xf59e0b : layer.isSurface ? 0x38bdf8 : 0x64748b,
-        emissive: isBi ? 0x78350f : 0x082f49,
+        color: isBi ? 0xe8e3c8 : layer.isSurface ? 0xaab079 : 0x9e9783,
+        emissive: isBi ? 0x5e4e3f : 0x3b3d24,
         emissiveIntensity: 0.25,
         roughness: 0.3,
         metalness: 0.2,
@@ -189,7 +189,7 @@ export function initBi2Se3CrystalViewer(container) {
   }
 
   // Subtle c-axis indicator bar
-  const cAxisMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.5 });
+  const cAxisMat = new THREE.LineBasicMaterial({ color: 0xc2c39b, transparent: true, opacity: 0.5 });
   const cAxisGeom = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(-2.35, -2.2, 0),
     new THREE.Vector3(-2.35, 2.2, 0),
@@ -234,12 +234,12 @@ export function initBi2Se3CrystalViewer(container) {
     }
   }
 
-  // Top surface (+y): Cyan forward (+x), Amber backward (-x) for spin-momentum locking
-  createSurfaceChannel(2.42, -0.45, 1, 0x06b6d4);
-  createSurfaceChannel(2.42, 0.45, -1, 0xf59e0b);
+  // Top surface (+y): Olive-Sage forward (+x), Warm Cream backward (-x) for spin-momentum locking
+  createSurfaceChannel(2.42, -0.45, 1, 0xb8bd84);
+  createSurfaceChannel(2.42, 0.45, -1, 0xe8e3c8);
   // Bottom surface (-y): opposite helicity
-  createSurfaceChannel(-2.42, -0.45, -1, 0xf59e0b);
-  createSurfaceChannel(-2.42, 0.45, 1, 0x06b6d4);
+  createSurfaceChannel(-2.42, -0.45, -1, 0xe8e3c8);
+  createSurfaceChannel(-2.42, 0.45, 1, 0xb8bd84);
 
   const dragCtrl = attachDragRotation(renderer.domElement, rootGroup, { autoSpeed: 0.004 });
   let mode = "bulk";
@@ -424,19 +424,19 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
   const boxGeom = new THREE.BoxGeometry(2.4, 2.4, 2.4);
   const edgesGeom = new THREE.EdgesGeometry(boxGeom);
   const wireMat = new THREE.LineBasicMaterial({
-    color: 0x94a3b8,
+    color: 0xc2c39b,
     transparent: true,
     opacity: 0.55,
   });
   bzGroup.add(new THREE.LineSegments(edgesGeom, wireMat));
 
-  // Plane A: k3 = 0 (at y = 0, glowing cyan)
+  // Plane A: k3 = 0 (at y = 0, olive-sage)
   const planeGeom = new THREE.PlaneGeometry(2.36, 2.36);
   const plane0Mat = new THREE.MeshBasicMaterial({
-    color: 0x06b6d4,
+    color: 0x8c9061,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.48,
   });
   const plane0 = new THREE.Mesh(planeGeom, plane0Mat);
   plane0.rotation.x = Math.PI * 0.5;
@@ -446,13 +446,13 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
 
   const plane0Border = new THREE.LineSegments(
     new THREE.EdgesGeometry(planeGeom),
-    new THREE.LineBasicMaterial({ color: 0x06b6d4, linewidth: 2 })
+    new THREE.LineBasicMaterial({ color: 0xb8bd84, linewidth: 2 })
   );
   plane0.add(plane0Border);
 
-  // Plane B: k3 = 1/2 (at y = 1.2 top face, muted slate)
+  // Plane B: k3 = 1/2 (at y = 1.2 top face, muted taupe/cream)
   const planeHalfMat = new THREE.MeshBasicMaterial({
-    color: 0x64748b,
+    color: 0x9e9783,
     side: THREE.DoubleSide,
     transparent: true,
     opacity: 0.18,
@@ -465,14 +465,14 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
 
   const planeHalfBorder = new THREE.LineSegments(
     new THREE.EdgesGeometry(planeGeom),
-    new THREE.LineBasicMaterial({ color: 0x94a3b8 })
+    new THREE.LineBasicMaterial({ color: 0xc2c39b })
   );
   planeHalf.add(planeHalfBorder);
 
   // Center Γ point dot
   const gammaDot = new THREE.Mesh(
     new THREE.SphereGeometry(0.08, 16, 16),
-    new THREE.MeshBasicMaterial({ color: 0xffffff })
+    new THREE.MeshBasicMaterial({ color: 0xf4f0dc })
   );
   bzGroup.add(gammaDot);
 
@@ -505,7 +505,7 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
     const isK0 = planeId === "k0";
     plane0Mat.opacity = isK0 ? 0.52 : 0.14;
     planeHalfMat.opacity = isK0 ? 0.14 : 0.48;
-    planeHalfMat.color.setHex(isK0 ? 0x64748b : 0xf59e0b);
+    planeHalfMat.color.setHex(isK0 ? 0x9e9783 : 0xe8e3c8);
   }
 
   function handleResize() {
@@ -586,7 +586,7 @@ export function initWccFlowTester(canvas, onUpdateReadout) {
     }
     return [
       { points: upper, color: SLATE, label: "WCC Upper" },
-      { points: lower, color: "#94A3B8", label: "WCC Lower" },
+      { points: lower, color: "#C2C39B", label: "WCC Lower" },
     ];
   }
 
@@ -635,7 +635,7 @@ export function initWccFlowTester(canvas, onUpdateReadout) {
     ctx.strokeRect(pad.left, pad.top, plotW, plotH);
 
     // Axis ticks & labels
-    ctx.fillStyle = "#9CA3AF";
+    ctx.fillStyle = "#C2C39B";
     ctx.font = '12px "JetBrains Mono", monospace';
     ctx.fillText("1.0", 16, toPxY(1) + 4);
     ctx.fillText("0.5", 16, toPxY(0.5) + 4);
@@ -667,7 +667,7 @@ export function initWccFlowTester(canvas, onUpdateReadout) {
     // Draw Kramers degeneracy dots at k = 0 and k = pi
     const trimY = activePlane === "k0" ? [0.25, 0.75] : [0.32, 0.32];
     [0, 1].forEach((uEdge, idx) => {
-      ctx.fillStyle = "#FFFFFF";
+      ctx.fillStyle = "#F4F0DC";
       ctx.beginPath();
       ctx.arc(toPxX(uEdge), toPxY(trimY[idx]), 4.5, 0, Math.PI * 2);
       ctx.fill();
@@ -677,7 +677,7 @@ export function initWccFlowTester(canvas, onUpdateReadout) {
     const refPxY = toPxY(refY);
     ctx.save();
     ctx.setLineDash([7, 5]);
-    ctx.strokeStyle = "#F9FAFB";
+    ctx.strokeStyle = "#F4F0DC";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(pad.left, refPxY);
@@ -686,11 +686,11 @@ export function initWccFlowTester(canvas, onUpdateReadout) {
     ctx.restore();
 
     // Drag handle pill on right edge
-    ctx.fillStyle = "#FFFFFF";
+    ctx.fillStyle = "#F4F0DC";
     ctx.beginPath();
     ctx.roundRect(w - pad.right - 56, refPxY - 11, 52, 22, 11);
     ctx.fill();
-    ctx.fillStyle = "#111827";
+    ctx.fillStyle = "#342A21";
     ctx.font = '600 10px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
     ctx.fillText(`x̄=${refY.toFixed(2)}`, w - pad.right - 30, refPxY + 3.5);
@@ -709,7 +709,7 @@ export function initWccFlowTester(canvas, onUpdateReadout) {
       ctx.arc(hx, hy, 6.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = "#FFFFFF";
+      ctx.strokeStyle = "#F4F0DC";
       ctx.stroke();
       ctx.restore();
     });

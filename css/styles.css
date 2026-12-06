@@ -2,26 +2,27 @@
    DESIGN TOKENS — EDITORIAL PHYSICS PALETTE & TYPOGRAPHY
    ============================================================================ */
 :root {
-  /* Surfaces & Ink */
-  --bg-light: #fafafa;
-  --bg-surface: #ffffff;
-  --bg-tinted: #f3f4f6;
-  --bg-hero: #0b0f19;
-  --bg-hero-elevated: rgba(17, 24, 39, 0.78);
+  /* Surfaces & Ink — Earthy Umber, Olive Moss, Muted Sage & Warm Cream */
+  --bg-light: #e8e3c8;
+  --bg-surface: #f4f0dc;
+  --bg-tinted: #d5d4b2;
+  --bg-hero: #5e4e3f;
+  --bg-hero-elevated: rgba(70, 58, 46, 0.84);
+  --bg-dark-panel: #45392d;
 
-  --ink-primary: #111827;
-  --ink-secondary: #374151;
-  --ink-muted: #6b7280;
-  --ink-on-dark: #f9fafb;
-  --ink-on-dark-muted: #9ca3af;
+  --ink-primary: #342a21;
+  --ink-secondary: #5e4e3f;
+  --ink-muted: #6c6452;
+  --ink-on-dark: #f4f0dc;
+  --ink-on-dark-muted: #c2c39b;
 
-  --border-subtle: #e5e7eb;
-  --border-strong: #d1d5db;
-  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(94, 78, 63, 0.18);
+  --border-strong: rgba(94, 78, 63, 0.34);
+  --border-dark: rgba(232, 227, 200, 0.22);
 
   /* Exclusive Edge-State & Spin-Momentum Accent Tokens */
-  --spin-cyan: #06b6d4;
-  --spin-amber: #f59e0b;
+  --spin-cyan: #8c9061;
+  --spin-amber: #c2c39b;
 
   /* Typography */
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -32,11 +33,11 @@
   --container-max: 1240px;
   --header-height: 68px;
   --gutter-width: clamp(16px, 3vw, 48px);
-  --edge-tint: rgba(6, 182, 212, 0.14);
+  --edge-tint: rgba(140, 144, 97, 0.18);
   --radius-card: 18px;
   --radius-pill: 999px;
-  --shadow-editorial: 0 20px 50px -18px rgba(17, 24, 39, 0.09);
-  --shadow-overlap: 0 -24px 60px rgba(11, 15, 25, 0.35);
+  --shadow-editorial: 0 20px 50px -18px rgba(52, 42, 33, 0.12);
+  --shadow-overlap: 0 -24px 60px rgba(44, 36, 29, 0.32);
 }
 
 /* ============================================================================
@@ -118,14 +119,14 @@ a {
 
 .edge-gutter--left {
   left: 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset -1px 0 0 rgba(17, 24, 39, 0.08);
+  border-right: 1px solid rgba(232, 227, 200, 0.2);
+  box-shadow: inset -1px 0 0 rgba(52, 42, 33, 0.1);
 }
 
 .edge-gutter--right {
   right: 0;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 1px 0 0 rgba(17, 24, 39, 0.08);
+  border-left: 1px solid rgba(232, 227, 200, 0.2);
+  box-shadow: inset 1px 0 0 rgba(52, 42, 33, 0.1);
 }
 
 /* ============================================================================
@@ -138,7 +139,7 @@ a {
   right: var(--gutter-width);
   z-index: 50;
   height: var(--header-height);
-  background: rgba(250, 250, 250, 0.86);
+  background: rgba(232, 227, 200, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -147,7 +148,7 @@ a {
 }
 
 body.is-at-hero .site-header {
-  background: rgba(11, 15, 25, 0.72);
+  background: rgba(70, 58, 46, 0.78);
   border-bottom-color: var(--border-dark);
   color: var(--ink-on-dark);
 }
@@ -186,13 +187,13 @@ body.is-presentation-mode .site-header {
 .brand-dot--cyan,
 .dot--cyan {
   background: var(--spin-cyan);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+  box-shadow: 0 0 10px rgba(140, 144, 97, 0.65);
 }
 
 .brand-dot--amber,
 .dot--amber {
   background: var(--spin-amber);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 10px rgba(194, 195, 155, 0.65);
 }
 
 .brand-text {
@@ -323,7 +324,7 @@ body.is-at-hero .scroll-progress-bar {
   display: block;
   font-style: italic;
   font-weight: 400;
-  color: #e5e7eb;
+  color: var(--bg-light);
 }
 
 .section-header {
@@ -389,7 +390,7 @@ body.is-at-hero .scroll-progress-bar {
   overflow: hidden;
   transform-origin: center top;
   will-change: transform, border-radius, filter;
-  box-shadow: 0 30px 80px rgba(11, 15, 25, 0.45);
+  box-shadow: 0 30px 80px rgba(52, 42, 33, 0.35);
 }
 
 /* Incoming Section 02 glides cleanly over the pinching Hero */
@@ -419,9 +420,9 @@ body.is-at-hero .scroll-progress-bar {
   z-index: 1;
   background: radial-gradient(
     ellipse at 26% 52%,
-    rgba(11, 15, 25, 0.86) 0%,
-    rgba(11, 15, 25, 0.45) 48%,
-    rgba(11, 15, 25, 0.08) 100%
+    rgba(56, 46, 36, 0.86) 0%,
+    rgba(74, 61, 49, 0.45) 48%,
+    rgba(94, 78, 63, 0.08) 100%
   );
   pointer-events: none;
 }
@@ -444,7 +445,7 @@ body.is-at-hero .scroll-progress-bar {
 .hero-subtitle {
   font-size: clamp(1.05rem, 1.45vw, 1.25rem);
   line-height: 1.6;
-  color: #d1d5db;
+  color: var(--bg-light);
   max-width: 640px;
   margin: 0 0 2rem 0;
 }
@@ -482,7 +483,7 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.35rem;
   padding: 0.3rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(232, 227, 200, 0.1);
   border: 1px solid var(--border-dark);
 }
 
@@ -494,15 +495,15 @@ body.is-at-hero .scroll-progress-bar {
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: #d1d5db;
+  color: var(--bg-light);
   font-size: 0.78rem;
   font-weight: 500;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .chip-btn.is-active {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: rgba(232, 227, 200, 0.22);
+  color: var(--ink-on-dark);
 }
 
 .dot {
@@ -513,7 +514,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .dot--muted {
-  background: #4b5563;
+  background: #8f8472;
 }
 
 .hud-card {
@@ -618,7 +619,7 @@ body.is-at-hero .scroll-progress-bar {
   border-radius: 50%;
   background: var(--ink-primary);
   border: 3px solid var(--bg-surface);
-  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.25);
+  box-shadow: 0 2px 8px rgba(52, 42, 33, 0.25);
   cursor: pointer;
 }
 
@@ -628,7 +629,7 @@ body.is-at-hero .scroll-progress-bar {
   border-radius: 50%;
   background: var(--ink-primary);
   border: 3px solid var(--bg-surface);
-  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.25);
+  box-shadow: 0 2px 8px rgba(52, 42, 33, 0.25);
   cursor: pointer;
 }
 
@@ -653,14 +654,14 @@ body.is-at-hero .scroll-progress-bar {
 .scale-preset.is-active {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .workbench-visual {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   border-radius: 14px;
   padding: 0.75rem;
-  border: 1px solid rgba(17, 24, 39, 0.12);
+  border: 1px solid var(--border-subtle);
 }
 
 .inversion-canvas {
@@ -714,7 +715,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .phase-badge--active {
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .card-title {
@@ -790,7 +791,7 @@ body.is-at-hero .scroll-progress-bar {
 .stage-pill.is-active {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .invariants-viewport {
@@ -815,7 +816,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .morph-stage-box {
   height: 100%;
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   color: var(--ink-on-dark);
   border-radius: var(--radius-card);
   padding: 1.25rem;
@@ -838,8 +839,8 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .morph-hud .mono-readout {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: rgba(232, 227, 200, 0.12);
+  color: var(--ink-on-dark);
 }
 
 #topology-morph-canvas {
@@ -925,7 +926,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .bento-diagram {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   border-radius: 12px;
   padding: 0.75rem;
   height: 170px;
@@ -1032,7 +1033,7 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .slot-title {
@@ -1100,7 +1101,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .qa-panel {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   color: var(--ink-on-dark);
   border-radius: var(--radius-card);
   padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -1127,7 +1128,7 @@ body.is-at-hero .scroll-progress-bar {
   flex-direction: column;
   gap: 0.75rem;
   font-size: 1rem;
-  color: #e5e7eb;
+  color: var(--bg-light);
 }
 
 .site-footer {
@@ -1155,11 +1156,11 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.45rem;
   padding: 0.35rem 0.55rem;
   border-radius: var(--radius-pill);
-  background: rgba(17, 24, 39, 0.92);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(52, 42, 33, 0.94);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--border-dark);
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 28px rgba(44, 36, 29, 0.28);
 }
 
 .slide-controls[hidden] {
@@ -1170,9 +1171,9 @@ body.is-at-hero .scroll-progress-bar {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-dark);
   background: transparent;
-  color: #ffffff;
+  color: var(--ink-on-dark);
   display: grid;
   place-items: center;
   font-size: 0.8rem;
@@ -1180,7 +1181,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .dock-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(232, 227, 200, 0.18);
 }
 
 .slide-counter {
@@ -1196,19 +1197,19 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.55rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(244, 240, 220, 0.94);
   color: var(--ink-primary);
   font-size: 0.76rem;
   font-weight: 600;
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
+  box-shadow: 0 10px 28px rgba(52, 42, 33, 0.16);
   transition: all 0.2s ease;
 }
 
 .presentation-toggle[aria-pressed="true"] {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .toggle-indicator {
@@ -1272,7 +1273,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .z2-tab.is-active {
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .z2-panel[hidden] {
@@ -1288,7 +1289,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .z2-stage-frame {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   color: var(--ink-on-dark);
   border-radius: var(--radius-card);
   padding: 1.25rem;
@@ -1312,14 +1313,14 @@ body.is-at-hero .scroll-progress-bar {
 
 .z2-stage-hud .mono-code {
   font-size: 0.68rem;
-  color: #e5e7eb;
+  color: var(--bg-light);
 }
 
 .z2-three-canvas {
   width: 100%;
   height: 360px;
   border-radius: 12px;
-  background: radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.08), rgba(11, 15, 25, 0.96));
+  background: radial-gradient(circle at 50% 45%, rgba(140, 144, 97, 0.16), rgba(52, 42, 33, 0.96));
   overflow: hidden;
   position: relative;
 }
@@ -1330,7 +1331,7 @@ body.is-at-hero .scroll-progress-bar {
   gap: 1rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: #d1d5db;
+  color: var(--bg-light);
 }
 
 .legend-chip {
@@ -1373,14 +1374,14 @@ body.is-at-hero .scroll-progress-bar {
 
 .z2-mode-btn.is-active {
   background: var(--ink-primary);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.14);
+  color: var(--ink-on-dark);
+  box-shadow: 0 4px 12px rgba(52, 42, 33, 0.18);
 }
 
 .phase-badge--cyan {
-  background: rgba(6, 182, 212, 0.14);
-  color: #0e7490;
-  border: 1px solid rgba(6, 182, 212, 0.4);
+  background: rgba(140, 144, 97, 0.22);
+  color: #464a2b;
+  border: 1px solid rgba(140, 144, 97, 0.48);
 }
 
 .z2-caption {
@@ -1392,7 +1393,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .z2-profile-box {
   margin-top: auto;
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   border-radius: 12px;
   padding: 0.65rem;
 }
@@ -1416,17 +1417,17 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.6rem 0.85rem;
   border-radius: 12px;
   border: 1px solid var(--border-dark);
-  background: rgba(255, 255, 255, 0.06);
-  color: #e5e7eb;
+  background: rgba(232, 227, 200, 0.08);
+  color: var(--bg-light);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   transition: all 0.2s ease;
 }
 
 .plane-btn.is-active {
-  border-color: var(--spin-cyan);
-  background: rgba(6, 182, 212, 0.14);
-  color: #ffffff;
+  border-color: var(--spin-amber);
+  background: rgba(140, 144, 97, 0.28);
+  color: var(--ink-on-dark);
 }
 
 .plane-badge {
@@ -1438,15 +1439,15 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .plane-badge--cyan {
-  background: rgba(6, 182, 212, 0.18);
-  color: var(--spin-cyan);
-  border: 1px solid rgba(6, 182, 212, 0.45);
+  background: rgba(140, 144, 97, 0.28);
+  color: var(--bg-light);
+  border: 1px solid rgba(194, 195, 155, 0.5);
 }
 
 .plane-badge--slate {
-  background: rgba(100, 116, 139, 0.22);
-  color: #cbd5e1;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(194, 195, 155, 0.16);
+  color: var(--ink-on-dark-muted);
+  border: 1px solid rgba(194, 195, 155, 0.35);
 }
 
 .wcc-header-bar {
@@ -1463,9 +1464,9 @@ body.is-at-hero .scroll-progress-bar {
   font-weight: 600;
   padding: 0.38rem 0.8rem;
   border-radius: var(--radius-pill);
-  background: rgba(6, 182, 212, 0.12);
-  color: #0e7490;
-  border: 1px solid rgba(6, 182, 212, 0.4);
+  background: rgba(140, 144, 97, 0.22);
+  color: #464a2b;
+  border: 1px solid rgba(140, 144, 97, 0.48);
 }
 
 .wcc-crossings-badge.is-even {
@@ -1489,11 +1490,11 @@ body.is-at-hero .scroll-progress-bar {
 .z2-output-toggle[aria-pressed="true"] {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .wcc-canvas-box {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   border-radius: 12px;
   padding: 0.55rem;
 }
@@ -1523,7 +1524,7 @@ body.is-at-hero .scroll-progress-bar {
   object-fit: contain;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: #ffffff;
+  background: var(--bg-surface);
 }
 
 .wcc-actual-fallback {
@@ -1534,7 +1535,7 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .z2-formula-banner {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   color: var(--ink-on-dark);
   border-radius: var(--radius-card);
   padding: 1rem 1.5rem;
@@ -1553,7 +1554,7 @@ body.is-at-hero .scroll-progress-bar {
 .z2-formula-math {
   font-family: var(--font-mono);
   font-size: 0.98rem;
-  color: #f9fafb;
+  color: var(--ink-on-dark);
   overflow-x: auto;
 }
 
@@ -1637,7 +1638,7 @@ body.is-at-hero .scroll-progress-bar {
   height: 56px;
   border-radius: 14px;
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
   font-family: var(--font-serif);
   font-size: 2rem;
   display: grid;
@@ -1667,7 +1668,7 @@ body.is-at-hero .scroll-progress-bar {
 .subnav-pill.is-active {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .subsection-block {
@@ -1707,7 +1708,7 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.22rem 0.55rem;
   border-radius: 7px;
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .subsection-title {
@@ -1830,11 +1831,11 @@ body.is-at-hero .scroll-progress-bar {
 .band-toggle.is-active {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .bands-canvas-shell {
-  background: #0b0f19;
+  background: var(--bg-dark-panel);
   border-radius: 12px;
   padding: 0.65rem;
 }
@@ -1846,7 +1847,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .bands-figure-frame {
   margin: 0;
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 1rem;
@@ -1942,7 +1943,7 @@ body.is-at-hero .scroll-progress-bar {
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
 }
 
 .quiz-question {
@@ -1979,17 +1980,17 @@ body.is-at-hero .scroll-progress-bar {
 
 .quiz-option.is-correct {
   border-color: var(--spin-cyan);
-  background: rgba(6, 182, 212, 0.12);
+  background: rgba(140, 144, 97, 0.22);
 }
 
 .quiz-option.is-wrong {
-  border-color: var(--spin-amber);
-  background: rgba(245, 158, 11, 0.14);
+  border-color: var(--ink-secondary);
+  background: rgba(94, 78, 63, 0.14);
 }
 
 .quiz-feedback {
-  background: #0b0f19;
-  color: #f9fafb;
+  background: var(--bg-dark-panel);
+  color: var(--ink-on-dark);
   border-radius: 12px;
   padding: 1rem 1.2rem;
   margin-bottom: 1.2rem;
@@ -2004,17 +2005,17 @@ body.is-at-hero .scroll-progress-bar {
   font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
-  color: var(--spin-cyan);
+  color: var(--spin-amber);
 }
 
 .quiz-feedback-status.is-wrong {
-  color: var(--spin-amber);
+  color: #e8c7a0;
 }
 
 .quiz-feedback-text {
   margin: 0;
   font-size: 0.9rem;
-  color: #e5e7eb;
+  color: var(--bg-light);
 }
 
 .quiz-nav-bar {
@@ -2033,7 +2034,7 @@ body.is-at-hero .scroll-progress-bar {
 
 .btn-editorial--dark {
   background: var(--ink-primary);
-  color: #ffffff;
+  color: var(--ink-on-dark);
   border: none;
 }
 
@@ -2052,11 +2053,11 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.5rem;
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(244, 240, 220, 0.92);
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.12);
+  box-shadow: 0 10px 28px rgba(52, 42, 33, 0.14);
   max-width: min(420px, 48vw);
   white-space: nowrap;
   overflow: hidden;
@@ -2064,9 +2065,9 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 body.is-at-hero .talk-breadcrumb {
-  background: rgba(17, 24, 39, 0.85);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #f9fafb;
+  background: rgba(69, 57, 45, 0.88);
+  border-color: var(--border-dark);
+  color: var(--ink-on-dark);
 }
 
 /* ============================================================================
@@ -2154,7 +2155,7 @@ body.is-at-hero .talk-breadcrumb {
   position: relative;
   flex: 1;
   min-height: 540px;
-  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 75%, #f1f5f9 100%);
+  background: radial-gradient(circle at 50% 45%, #f4f0dc 0%, #e8e3c8 72%, #d5d4b2 100%);
   overflow: hidden;
 }
 
@@ -2170,13 +2171,13 @@ body.is-at-hero .talk-breadcrumb {
   width: 310px;
   min-height: 310px;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(244, 240, 220, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   padding: 1rem 1.05rem;
-  box-shadow: 0 22px 50px -12px rgba(17, 24, 39, 0.24);
+  box-shadow: 0 22px 50px -12px rgba(52, 42, 33, 0.24);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -2247,7 +2248,7 @@ body.is-at-hero .talk-breadcrumb {
 
 .popup-image-box.has-image {
   border-style: solid;
-  background: #ffffff;
+  background: var(--bg-surface);
 }
 
 .popup-img {
