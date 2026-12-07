@@ -1960,23 +1960,55 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 /* Section 05.1 Core Challenges 2x4 Bento Grid, Core Bottleneck & References */
+.challenges-subpart {
+  margin-bottom: 1.75rem;
+}
+
+.challenges-subpart:last-child {
+  margin-bottom: 0;
+}
+
+.challenges-subpart[hidden] {
+  display: none;
+}
+
+.challenges-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.challenges-subhead-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
 .challenges-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.15rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.challenges-grid--two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .challenge-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  padding: 1.2rem 1.25rem;
+  padding: 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   box-shadow: var(--shadow-editorial);
-  cursor: pointer;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease,
     background-color 0.22s ease;
 }
@@ -1984,12 +2016,6 @@ body.is-at-hero .scroll-progress-bar {
 .challenge-card:hover {
   transform: translateY(-3px);
   border-color: var(--ink-primary);
-}
-
-.challenge-card.is-expanded {
-  border-color: var(--ink-primary);
-  background: var(--bg-light);
-  box-shadow: 0 22px 48px -16px rgba(29, 59, 47, 0.2);
 }
 
 .challenge-card-top {
@@ -2022,54 +2048,20 @@ body.is-at-hero .scroll-progress-bar {
   height: 16px;
 }
 
-.challenge-expand-pill {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  display: grid;
-  place-items: center;
-  color: var(--ink-secondary);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.challenge-card.is-expanded .challenge-expand-pill {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--ink-on-dark);
-}
-
 .challenge-title {
-  font-family: var(--font-serif);
-  font-size: 1.32rem;
-  font-weight: 400;
-  line-height: 1.16;
+  font-family: var(--font-sans);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.25;
   margin: 0.1rem 0 0 0;
   color: var(--ink-primary);
 }
 
 .challenge-desc {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.55;
   color: var(--ink-secondary);
-}
-
-.challenge-detail {
-  margin-top: auto;
-  padding-top: 0.65rem;
-  border-top: 1px dashed var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
-}
-
-.challenge-detail[hidden] {
-  display: none;
 }
 
 .bottleneck-callout {
@@ -2077,7 +2069,7 @@ body.is-at-hero .scroll-progress-bar {
   color: var(--ink-on-dark);
   border-radius: var(--radius-card);
   border-left: 5px solid var(--spin-amber);
-  padding: clamp(1.35rem, 2.5vw, 1.85rem) clamp(1.4rem, 3vw, 2.1rem);
+  padding: clamp(1.5rem, 2.8vw, 2.15rem) clamp(1.5rem, 3vw, 2.35rem);
   box-shadow: var(--shadow-editorial);
 }
 
@@ -2087,7 +2079,7 @@ body.is-at-hero .scroll-progress-bar {
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
 }
 
 .bottleneck-badge {
@@ -2105,22 +2097,42 @@ body.is-at-hero .scroll-progress-bar {
 
 .bottleneck-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
   font-weight: 400;
   line-height: 1.15;
-  margin: 0 0 0.55rem 0;
+  margin: 0 0 0.75rem 0;
   color: var(--ink-on-dark);
 }
 
 .bottleneck-text {
   margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.62;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--bg-light);
 }
 
+.bottleneck-ref {
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-dark);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-on-dark-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bottleneck-ref a {
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+
 .references-drawer {
-  margin-top: 2.25rem;
+  margin-top: 1rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
@@ -2152,9 +2164,16 @@ body.is-at-hero .scroll-progress-bar {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   line-height: 1.5;
   color: var(--ink-secondary);
+}
+
+.references-list a {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
 }
 
 /* Section 05.2 Scope & Computational Limitations Accordion */
@@ -2616,6 +2635,7 @@ body.is-at-hero .talk-breadcrumb {
   .bento-grid,
   .outlook-grid,
   .challenges-grid,
+  .challenges-grid--two-col,
   .advantages-bento,
   .slot-grid-preview,
   .quiz-options,

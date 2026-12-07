@@ -754,28 +754,24 @@ function setupAdvantageCards() {
   });
 }
 
-function setupChallengeCards() {
-  const cards = document.querySelectorAll("#challenges-bento-grid .challenge-card");
-  if (!cards.length) return;
+function setupChallengeSubtabs() {
+  const filterBtns = document.querySelectorAll("[data-challenge-filter]");
+  const parts = document.querySelectorAll("[data-challenge-part]");
+  if (!filterBtns.length || !parts.length) return;
 
-  const toggleCard = (card) => {
-    const nextState = !card.classList.contains("is-expanded");
-    card.classList.toggle("is-expanded", nextState);
-    card.setAttribute("aria-expanded", String(nextState));
-    const pill = card.querySelector(".challenge-expand-pill");
-    if (pill) pill.textContent = nextState ? "−" : "+";
-    const detail = card.querySelector(".challenge-detail");
-    if (detail) detail.hidden = !nextState;
-  };
-
-  cards.forEach((card) => {
-    card.addEventListener("click", () => toggleCard(card));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleCard(card);
-      }
+  function applyFilter(filter) {
+    filterBtns.forEach((btn) => {
+      const active = btn.dataset.challengeFilter === filter;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
+    parts.forEach((part) => {
+      part.hidden = filter !== "all" && part.dataset.challengePart !== filter;
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.challengeFilter));
   });
 }
 
@@ -791,7 +787,7 @@ function boot() {
   setupBi2Se3Visualizers();
   setupQuiz();
   setupAdvantageCards();
-  setupChallengeCards();
+  setupChallengeSubtabs();
 }
 
 if (document.readyState === "loading") {
