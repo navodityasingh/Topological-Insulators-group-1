@@ -534,14 +534,19 @@ async function setupBi2Se3Visualizers() {
   const wccActualFallback = document.getElementById("wcc-actual-fallback");
 
   if (wccActualImg && wccActualFallback) {
-    wccActualImg.addEventListener("error", () => {
+    const showFallback = () => {
       wccActualImg.hidden = true;
       wccActualFallback.hidden = false;
-    });
-    wccActualImg.addEventListener("load", () => {
+    };
+    const showImage = () => {
       wccActualImg.hidden = false;
       wccActualFallback.hidden = true;
-    });
+    };
+    wccActualImg.addEventListener("error", showFallback);
+    wccActualImg.addEventListener("load", showImage);
+    if (wccActualImg.complete && wccActualImg.naturalWidth === 0) {
+      showFallback();
+    }
   }
 
   let crystalViewer = { setMode: () => {} };
