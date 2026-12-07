@@ -1078,6 +1078,103 @@ body.is-at-hero .scroll-progress-bar {
   padding-bottom: 5.5rem;
 }
 
+/* Section 04 Key Advantages Asymmetric Bento Grid */
+.advantages-block {
+  margin-bottom: 2.5rem;
+}
+
+.advantages-bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.advantage-card {
+  grid-column: span 2;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-editorial);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.advantage-card--featured {
+  grid-column: span 4;
+}
+
+.advantage-card--wide {
+  grid-column: span 3;
+}
+
+.advantage-card:hover,
+.advantage-card:focus-visible,
+.advantage-card.is-highlighted {
+  transform: translateY(-3px);
+  border-color: #06b6d4;
+  box-shadow: 0 18px 42px -16px rgba(6, 182, 212, 0.28),
+    0 0 0 1px rgba(6, 182, 212, 0.35);
+}
+
+.advantage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.advantage-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(126, 140, 105, 0.16);
+  border: 1px solid rgba(126, 140, 105, 0.35);
+  color: var(--ink-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.advantage-card:hover .advantage-icon,
+.advantage-card:focus-visible .advantage-icon,
+.advantage-card.is-highlighted .advantage-icon {
+  border-color: rgba(6, 182, 212, 0.6);
+  background: rgba(6, 182, 212, 0.12);
+  color: #0e7490;
+}
+
+.advantage-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.advantage-title {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0.15rem 0 0 0;
+  color: var(--ink-primary);
+}
+
+.advantage-desc {
+  margin: 0;
+  font-size: 1rem; /* 18px minimum projector body size */
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.advantages-references {
+  margin-top: 1.25rem;
+}
+
 .outlook-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2495,6 +2592,19 @@ body.is-at-hero .talk-breadcrumb {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .advantages-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advantage-card,
+  .advantage-card--wide {
+    grid-column: span 1;
+  }
+
+  .advantage-card--featured {
+    grid-column: span 2;
+  }
+
   .pipeline-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2506,10 +2616,17 @@ body.is-at-hero .talk-breadcrumb {
   .bento-grid,
   .outlook-grid,
   .challenges-grid,
+  .advantages-bento,
   .slot-grid-preview,
   .quiz-options,
   .pipeline-bar {
     grid-template-columns: 1fr;
+  }
+
+  .advantage-card,
+  .advantage-card--featured,
+  .advantage-card--wide {
+    grid-column: span 1;
   }
 
   .talk-breadcrumb {

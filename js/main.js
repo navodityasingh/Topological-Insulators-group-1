@@ -731,8 +731,29 @@ function setupQuiz() {
 }
 
 /* ============================================================================
- * 8. SECTION 05.1 INTERACTIVE CHALLENGE CARDS
+ * 8. SECTION 04 ADVANTAGE & SECTION 05.1 CHALLENGE INTERACTIVE CARDS
  * ============================================================================ */
+function setupAdvantageCards() {
+  const cards = document.querySelectorAll("#advantages-bento-grid .advantage-card");
+  if (!cards.length) return;
+
+  const toggleHighlight = (card) => {
+    const nextState = !card.classList.contains("is-highlighted");
+    card.classList.toggle("is-highlighted", nextState);
+    card.setAttribute("aria-pressed", String(nextState));
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => toggleHighlight(card));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleHighlight(card);
+      }
+    });
+  });
+}
+
 function setupChallengeCards() {
   const cards = document.querySelectorAll("#challenges-bento-grid .challenge-card");
   if (!cards.length) return;
@@ -769,6 +790,7 @@ function boot() {
   setupPresentationAndTints(scrollToTarget);
   setupBi2Se3Visualizers();
   setupQuiz();
+  setupAdvantageCards();
   setupChallengeCards();
 }
 
