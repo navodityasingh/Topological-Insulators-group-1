@@ -731,6 +731,34 @@ function setupQuiz() {
 }
 
 /* ============================================================================
+ * 8. SECTION 05.1 INTERACTIVE CHALLENGE CARDS
+ * ============================================================================ */
+function setupChallengeCards() {
+  const cards = document.querySelectorAll("#challenges-bento-grid .challenge-card");
+  if (!cards.length) return;
+
+  const toggleCard = (card) => {
+    const nextState = !card.classList.contains("is-expanded");
+    card.classList.toggle("is-expanded", nextState);
+    card.setAttribute("aria-expanded", String(nextState));
+    const pill = card.querySelector(".challenge-expand-pill");
+    if (pill) pill.textContent = nextState ? "−" : "+";
+    const detail = card.querySelector(".challenge-detail");
+    if (detail) detail.hidden = !nextState;
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => toggleCard(card));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCard(card);
+      }
+    });
+  });
+}
+
+/* ============================================================================
  * BOOTSTRAP
  * ============================================================================ */
 function boot() {
@@ -741,6 +769,7 @@ function boot() {
   setupPresentationAndTints(scrollToTarget);
   setupBi2Se3Visualizers();
   setupQuiz();
+  setupChallengeCards();
 }
 
 if (document.readyState === "loading") {

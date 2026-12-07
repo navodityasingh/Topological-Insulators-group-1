@@ -30,7 +30,7 @@
     crossorigin="anonymous"
   ></script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261206b" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261207b" />
 </head>
 <body>
   <!-- ========================================================================
@@ -816,32 +816,203 @@
             <span class="sub-index">5.1</span>
             <h3 class="subsection-title">Material &amp; Fabrication Challenges</h3>
           </div>
-          <div class="outlook-grid">
-            <article class="outlook-card">
-              <span class="mono-label">BULK DEFECTS</span>
-              <h4 class="card-subtitle">Intrinsic Se Vacancies</h4>
-              <p class="card-body">
-                As-grown Bi₂Se₃ crystals naturally host Selenium vacancies that donate electrons,
-                shifting \(E_F\) into the bulk conduction band and shunting surface currents.
+
+          <div class="challenges-grid" id="challenges-bento-grid">
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="12" r="8" />
+                      <circle cx="9.5" cy="10" r="1.4" fill="currentColor" />
+                      <circle cx="14.5" cy="14" r="1.4" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">01 · DEFECTS</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Unwanted Bulk Conductivity &amp; Defects</h4>
+              <p class="challenge-desc">
+                Vacancies and antisite defects in \(\text{Bi}_2\text{Se}_3\) and \(\text{Bi}_2\text{Te}_3\)
+                heavily n-type dope the crystal, driving bulk conduction that masks surface states.
               </p>
+              <div class="challenge-detail" hidden>
+                Impact: Bulk carriers shunt protected boundary transport in as-grown crystals.
+              </div>
             </article>
-            <article class="outlook-card">
-              <span class="mono-label">SCALING</span>
-              <h4 class="card-subtitle">CMOS Wafer Integration</h4>
-              <p class="card-body">
-                Growing defect-free, stoichiometric quintuple layers via MBE/CVD directly on
-                silicon wafers without interfacial oxidation remains an active engineering hurdle.
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 16h16M4 12h16M4 8h16" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">02 · GROWTH</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Thin-Film Fabrication Precision</h4>
+              <p class="challenge-desc">
+                Growing topological thin films with consistent composition and crystallinity requires
+                tight control over growth conditions and substrate choice.
               </p>
+              <div class="challenge-detail" hidden>
+                Requirement: Stoichiometric quintuple-layer growth with minimal interfacial strain.
+              </div>
             </article>
-            <article class="outlook-card">
-              <span class="mono-label">DECOHERENCE</span>
-              <h4 class="card-subtitle">Room-Temperature Stability</h4>
-              <p class="card-body">
-                Phonon scattering and magnetic impurities at ambient 300 K can degrade spin
-                coherence lengths unless surface states are properly encapsulated.
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">03 · SURFACE</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Surface Quality &amp; Environmental Stability</h4>
+              <p class="challenge-desc">
+                Contamination, surface imperfections, and harsh chemical or ambient conditions
+                degrade surface states, making ultra-clean preparation essential.
               </p>
+              <div class="challenge-detail" hidden>
+                Mitigation: UHV preparation and protective capping layers preserve surface Dirac states.
+              </div>
+            </article>
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M5 12h14M12 5v14" stroke-linecap="round" />
+                      <circle cx="12" cy="12" r="5" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">04 · TUNABILITY</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Maintaining Surface States Under Control</h4>
+              <p class="challenge-desc">
+                Preserving topologically protected surface states while simultaneously tuning
+                magnetic and electronic properties remains difficult.
+              </p>
+              <div class="challenge-detail" hidden>
+                Trade-off: Magnetic dopants and gating can perturb time-reversal protection.
+              </div>
+            </article>
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 17l5-5 4 4 7-9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">05 · SWITCHING</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Controlling Topological Phase Transitions</h4>
+              <p class="challenge-desc">
+                Switching electronic phases reliably using external electric fields, magnetic fields,
+                or chemical doping requires delicate control.
+              </p>
+              <div class="challenge-detail" hidden>
+                Challenge: Achieving repeatable, low-energy on/off topological switching.
+              </div>
+            </article>
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 4v10m0 0a3 3 0 100 6 3 3 0 000-6z" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">06 · THERMAL</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Temperature Sensitivity</h4>
+              <p class="challenge-desc">
+                Many topological and magnetic behaviors depend strongly on temperature, limiting
+                practical room-temperature device operation.
+              </p>
+              <div class="challenge-detail" hidden>
+                Constraint: Cryogenic regimes often needed to suppress phonons and magnetic disorder.
+              </div>
+            </article>
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="9" cy="12" r="4" />
+                      <circle cx="15" cy="12" r="4" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">07 · MECHANISMS</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Incomplete Mechanistic Understanding</h4>
+              <p class="challenge-desc">
+                Key mechanisms—including surface–bulk electron interactions and enhanced catalytic
+                activity—are not yet fully understood.
+              </p>
+              <div class="challenge-detail" hidden>
+                Open Question: Coupling between topological surface charge and bulk/catalytic states.
+              </div>
+            </article>
+
+            <article class="challenge-card" tabindex="0" role="button" aria-expanded="false">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="4" y="6" width="16" height="12" rx="2" />
+                      <path d="M9 12h6" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">08 · SCALE-UP</span>
+                </div>
+                <span class="challenge-expand-pill" aria-hidden="true">+</span>
+              </div>
+              <h4 class="challenge-title">Path to Commercial Viability</h4>
+              <p class="challenge-desc">
+                Significant experimental work is still needed to translate lab demonstrations into
+                reliable, scalable, commercially viable electronic devices.
+              </p>
+              <div class="challenge-detail" hidden>
+                Next Milestone: Wafer-scale reproducibility and CMOS integration benchmarks.
+              </div>
             </article>
           </div>
+
+          <aside class="bottleneck-callout" aria-labelledby="bottleneck-heading">
+            <div class="bottleneck-callout-top">
+              <span class="bottleneck-badge">The Core Bottleneck</span>
+              <span class="mono-code">Materials Priority</span>
+            </div>
+            <h4 id="bottleneck-heading" class="bottleneck-title">The Unsolved Bulk-Insulating Problem</h4>
+            <p class="bottleneck-text">
+              Almost all proposed applications assume a truly insulating bulk. In reality, materials
+              like \(\text{Bi}_2\text{Se}_3\) suffer from defect-induced bulk carriers that chemical
+              doping, nanostructuring, and electric gating have not yet fully eliminated—making new
+              high-quality materials and growth techniques an urgent priority.
+            </p>
+          </aside>
         </div>
         <!-- /CONTENT SLOT: 5.1_FABRICATION_CHALLENGES -->
 
@@ -932,6 +1103,19 @@
           </div>
         </div>
         <!-- /CONTENT SLOT: 5.3_FUTURE_OUTLOOK -->
+
+        <details class="references-drawer" id="sec05-references">
+          <summary class="references-summary">
+            <span>[References] · Section 05 Literature Sources</span>
+            <span class="mono-code">Expand ▾</span>
+          </summary>
+          <ol class="references-list">
+            <li><em>Small Science</em> (2021) — DOI: <code>10.1002/smsc.202100106</code></li>
+            <li><em>Nanomaterials</em> (2022) — <code>PMC9565853</code> (<em>Progress, Advantages, and Challenges of Topological Material Catalysts</em>)</li>
+            <li><em>Challenges of Topological Insulator Research: \(\text{Bi}_2\text{Te}_3\) Thin Films and Magnetic Heterostructures</em> (2020)</li>
+            <li><em>CECAM Workshop</em> — (citation details pending completion)</li>
+          </ol>
+        </details>
       </div>
     </section>
 
@@ -1076,6 +1260,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 
   <!-- Modular Application Scripts -->
-  <script type="module" src="./js/main.js?v=20261207a"></script>
+  <script type="module" src="./js/main.js?v=20261207b"></script>
 </body>
 </html>
