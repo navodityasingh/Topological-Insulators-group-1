@@ -2590,6 +2590,322 @@ body.is-at-hero .talk-breadcrumb {
 }
 
 /* ============================================================================
+   CONCEPTS GLOSSARY PAGE (concepts.html) & PRESENTATION CROSS-LINKS
+   ============================================================================ */
+.concept-term-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--spin-cyan);
+  transition: color 0.18s ease, text-decoration-color 0.18s ease, background-color 0.18s ease;
+  border-radius: 3px;
+}
+
+.concept-term-link:hover,
+.concept-term-link:focus-visible {
+  color: var(--ink-primary);
+  background-color: rgba(126, 140, 105, 0.18);
+  text-decoration-color: var(--ink-primary);
+  text-decoration-style: solid;
+}
+
+.concepts-main {
+  padding-top: var(--header-height);
+}
+
+.concepts-hero-section {
+  min-height: auto;
+  padding: clamp(2.5rem, 5vh, 4rem) 0 clamp(2.5rem, 4vh, 3.5rem);
+}
+
+.concepts-list-section {
+  min-height: auto;
+  padding: clamp(2.5rem, 5vh, 4rem) 0 5rem;
+}
+
+.concepts-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.concept-flow-panel {
+  background: var(--bg-dark-panel);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.concept-flow-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.concept-flow-header .mono-label {
+  color: var(--ink-on-dark-muted);
+}
+
+.concept-flow-header .mono-code {
+  color: var(--bg-light);
+}
+
+.concept-flow-map {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.concept-flow-step {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.concept-flow-node {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: rgba(244, 240, 229, 0.08);
+  border: 1px solid var(--border-dark);
+  border-radius: 13px;
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.concept-flow-node:hover,
+.concept-flow-node:focus-visible,
+.concept-flow-node.is-active {
+  transform: translateY(-2px);
+  border-color: var(--spin-amber);
+  background: rgba(126, 140, 105, 0.28);
+}
+
+.flow-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.flow-node-top .mono-index {
+  color: var(--spin-amber);
+}
+
+.flow-node-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-on-dark-muted);
+  text-align: right;
+}
+
+.flow-node-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink-on-dark);
+}
+
+.flow-subtargets {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.flow-subchip {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark);
+  background: rgba(244, 240, 229, 0.08);
+  color: var(--bg-light);
+}
+
+.flow-subchip.is-active,
+.flow-subchip:hover {
+  background: var(--spin-amber);
+  border-color: var(--spin-amber);
+  color: var(--ink-primary);
+}
+
+.concept-flow-arrow {
+  width: 18px;
+  flex-shrink: 0;
+  color: var(--spin-amber);
+  opacity: 0.85;
+}
+
+.concept-flow-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.concepts-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.concepts-search-wide {
+  width: min(320px, 100%);
+  padding: 0.52rem 0.95rem;
+  background: var(--bg-surface);
+}
+
+.concepts-glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.glossary-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: clamp(1.4rem, 2.8vw, 2.1rem);
+  box-shadow: var(--shadow-editorial);
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glossary-card.is-target {
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 2px rgba(126, 140, 105, 0.38), var(--shadow-editorial);
+}
+
+.glossary-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.glossary-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.glossary-anchor-link {
+  opacity: 0.72;
+}
+
+.glossary-anchor-link:hover {
+  opacity: 1;
+}
+
+.glossary-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 0.55rem 0;
+  color: var(--ink-primary);
+}
+
+.glossary-summary {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.glossary-equation {
+  background: var(--bg-dark-panel);
+  color: var(--ink-on-dark);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  font-size: 0.96rem;
+}
+
+.glossary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.glossary-detail-item {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.glossary-related {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.related-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.related-concept-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-light);
+  color: var(--ink-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.related-concept-chip:hover {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+}
+
+.glossary-empty {
+  background: var(--bg-surface);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  padding: 2rem;
+  text-align: center;
+}
+
+.concepts-bottom-back {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================================================
    RESPONSIVE BREAKPOINTS (1280x720 projector, tablet, mobile)
    ============================================================================ */
 @media (max-width: 1080px) {
@@ -2615,6 +2931,15 @@ body.is-at-hero .talk-breadcrumb {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .concept-flow-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .concept-flow-arrow {
+    display: none;
+  }
+
   .advantage-card,
   .advantage-card--wide {
     grid-column: span 1;
@@ -2637,6 +2962,7 @@ body.is-at-hero .talk-breadcrumb {
   .challenges-grid,
   .challenges-grid--two-col,
   .advantages-bento,
+  .concept-flow-map,
   .slot-grid-preview,
   .quiz-options,
   .pipeline-bar {

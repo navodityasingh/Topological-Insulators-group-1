@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concepts — Topological Insulators Physics Reference</title>
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for Crisp Mathematical Typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <link rel="stylesheet" href="./css/styles.css?v=20261207d" />
+</head>
+<body class="concepts-page">
+  <!-- Translucent Side Gutters matching main presentation -->
+  <div class="edge-gutter edge-gutter--left" aria-hidden="true"></div>
+  <div class="edge-gutter edge-gutter--right" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-dot brand-dot--cyan" aria-hidden="true"></span>
+        <span class="brand-dot brand-dot--amber" aria-hidden="true"></span>
+        <span class="brand-text">Topological Insulators</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span>Presentations</span>
+            </a>
+          </li>
+          <li>
+            <a href="./concepts.html" class="nav-link is-active">
+              <span>Concepts</span>
+            </a>
+          </li>
+          <li>
+            <a href="./concept-diagram.html" class="nav-link">
+              <span>Concept Diagram</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="concepts-main">
+    <!-- Top Header & Interactive Concept Flow Map -->
+    <section class="section section--light concepts-hero-section">
+      <div class="container">
+        <div class="concepts-topbar">
+          <a href="./index.html#roadmap-overview" class="btn-editorial btn-editorial--dark" data-back-to-presentation>
+            <span aria-hidden="true">←</span>
+            <span data-back-label>Back to Presentation</span>
+          </a>
+          <span class="mono-code" id="concepts-count">8 / 8 concepts</span>
+        </div>
+
+        <header class="section-header">
+          <div class="section-meta">
+            <span class="mono-index">CONCEPTS &amp; EQUATIONS</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-tag">Theory Reference · Relativistic Quantum Matter</span>
+          </div>
+          <h1 class="display-title">Core Topological Physics Concepts</h1>
+          <p class="section-lead">
+            Explore the theoretical chain from the Dirac equation and spin-orbit coupling to band
+            inversion, topological invariants, and protected edge transport. Click any node in the
+            map below to jump straight to its full mathematical derivation.
+          </p>
+        </header>
+
+        <!-- Interactive Concept Flow Map -->
+        <div class="concept-flow-panel" aria-label="Interactive physics concept dependency diagram">
+          <div class="concept-flow-header">
+            <span class="mono-label">INTERACTIVE CONCEPT DIAGRAM · LOGICAL CAUSAL CHAIN</span>
+            <span class="mono-code">Click any node to jump ↓</span>
+          </div>
+          <div class="concept-flow-map" id="concept-flow-map">
+            <!-- Populated by js/concepts-page.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search / Category Filter Bar + Detailed Concept Cards -->
+    <section class="section section--light section--tinted concepts-list-section">
+      <div class="container">
+        <div class="concepts-controls-bar" role="region" aria-label="Filter concepts">
+          <div class="stage-pills" id="concepts-filter-bar" role="tablist" aria-label="Concept categories">
+            <!-- Populated by js/concepts-page.js -->
+          </div>
+          <input
+            type="search"
+            id="concepts-search"
+            class="concept-search concepts-search-wide"
+            placeholder="Search equations, terms, materials…"
+            aria-label="Search concepts"
+          />
+        </div>
+
+        <div class="concepts-glossary-list" id="concepts-glossary-list">
+          <!-- Populated from CONCEPTS_DATA in js/concepts-glossary.js -->
+        </div>
+
+        <div class="concepts-bottom-back">
+          <a href="./index.html#roadmap-overview" class="btn-editorial btn-editorial--dark" data-back-to-presentation>
+            <span aria-hidden="true">←</span>
+            <span data-back-label>Back to Presentation</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initConceptsPage } from "./js/concepts-page.js?v=20261207d";
+    initConceptsPage();
+  </script>
+</body>
+</html>

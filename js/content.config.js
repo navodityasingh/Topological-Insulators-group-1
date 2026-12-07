@@ -23,74 +23,13 @@ export const SLIDE_TINTS = {
   6: "rgba(126, 140, 105, 0.22)",       // Section 06 · Summary & Quiz: Sage moss
 };
 
-/**
- * Editable Audience Quiz Questions (Section 06 · 6.2 Interactive Audience Quiz)
- */
-export const QUIZ_QUESTIONS = [
-  {
-    id: "q1",
-    question:
-      "What prevents a 2D or 3D topological insulator surface electron from undergoing 180° backscattering off a non-magnetic impurity?",
-    options: [
-      "The bulk bandgap completely reflects impurities away from the crystal",
-      "Spin-momentum locking requires a spin flip that scalar disorder cannot supply",
-      "Electrons travel faster than the Fermi velocity of the lattice",
-      "Superconducting Cooper pairs screen all lattice defects",
-    ],
-    answerIndex: 1,
-    explanation:
-      "Under time-reversal symmetry, reversing momentum (k → -k) requires flipping spin (↑ → ↓). Non-magnetic disorder preserves time-reversal symmetry, so the backscattering matrix element vanishes.",
-  },
-  {
-    id: "q2",
-    question:
-      "In our Z2Pack calculation on Bi₂Se₃, how is the 3D strong topological invariant ν₀ = 1 obtained from the two k₃ planes?",
-    options: [
-      "ν₀ = (Z₂(k₃=0) + Z₂(k₃=1/2)) mod 2 = (1 + 0) mod 2 = 1",
-      "ν₀ = Z₂(k₃=0) × Z₂(k₃=1/2) = 1 × 0 = 1",
-      "By integrating the density of states across the Se vacancies",
-      "From the genus of the Bi₂Se₃ atomic unit cell alone",
-    ],
-    answerIndex: 0,
-    explanation:
-      "The strong invariant is the mod-2 parity sum of the 2D Z₂ invariants on the time-reversal invariant planes k₃ = 0 (Z₂ = 1, odd WCC crossings) and k₃ = 1/2 (Z₂ = 0, even WCC crossings).",
-  },
-  {
-    id: "q3",
-    question:
-      "Why is Spin-Orbit Coupling (SOC) essential to turn Bi₂Se₃ into a topological insulator in DFT?",
-    options: [
-      "SOC shrinks the lattice constant by 20%",
-      "SOC removes all Se atoms from the surface layer",
-      "SOC inverts the conduction and valence band parities near the Γ point",
-      "SOC converts Bi₂Se₃ into a ferromagnetic metal",
-    ],
-    answerIndex: 2,
-    explanation:
-      "Without SOC, Bi₂Se₃ has trivial orbital ordering. Strong SOC in heavy Bi 6p and Se 4p states flips their band parities at Γ, creating a non-trivial Z₂ = 1 bulk phase.",
-  },
-  {
-    id: "q4",
-    question:
-      "Which material challenge currently limits pure edge/surface-dominated transport in bulk-grown Bi₂Se₃?",
-    options: [
-      "Its bulk bandgap (~0.33 eV) is smaller than room-temperature thermal energy",
-      "Intrinsic Selenium (Se) vacancies act as n-type donors that populate bulk states",
-      "Its quintuple layers dissolve immediately in vacuum",
-      "Time-reversal symmetry is spontaneously broken at 300 K",
-    ],
-    answerIndex: 1,
-    explanation:
-      "While Bi₂Se₃'s ~0.33 eV gap is >10× k_B T at 300 K, naturally occurring Se vacancies push the Fermi level into the bulk conduction band unless compensated or gated.",
-  },
-];
-
 export const SITE_CONFIG = {
   meta: {
     title: "Topological Insulators — Insulating Bulk, Conducting Edge",
     brandLabel: "Topological Insulators",
     topNav: [
       { href: "#roadmap-overview", scrollTo: "#roadmap-overview", label: "Presentations" },
+      { href: "./concepts.html", label: "Concepts" },
       { href: "./concept-diagram.html", label: "Concept Diagram" },
     ],
   },
@@ -123,7 +62,8 @@ export const SITE_CONFIG = {
       target: "#section-01",
       title: "Introduction",
       subtitle: "Understanding the basics",
-      summary: "Bulk vs. boundary states, the coffee-mug analogy, and silicon scaling limits.",
+      summary:
+        "Protected edge channels, band topology analogies, and Bi₂Se₃ vs. silicon limits.",
       tag: "1.1 – 1.3",
     },
     {
@@ -161,10 +101,10 @@ export const SITE_CONFIG = {
     {
       index: "06",
       target: "#section-06",
-      title: "Summary and Quiz",
-      subtitle: "Key takeaways and interaction",
-      summary: "Core synthesis of physics & simulations plus live interactive audience quiz.",
-      tag: "6.1 – 6.2",
+      title: "Summary",
+      subtitle: "Key takeaways & synthesis",
+      summary: "Core synthesis of topological band physics, Bi₂Se₃ DFT/Z2Pack results, and outlook.",
+      tag: "6.1",
     },
   ],
 
@@ -209,10 +149,10 @@ export const SITE_CONFIG = {
         badge: "Topological Phase · ν = 1",
         title: "Topological Insulator",
         description:
-          "Strong spin-orbit coupling inverts conduction and valence band parities. To reconnect to the trivial vacuum, the gap must close right at the surface.",
+          'Strong <a class="concept-term-link" href="./concepts.html?from=sub-2-1#soc-dirac">spin-orbit coupling</a> inverts conduction and valence band parities (<a class="concept-term-link" href="./concepts.html?from=sub-2-1#band-inversion">band inversion</a>). To reconnect to the trivial vacuum, the gap must close right at the surface.',
         bulletPoints: [
           "Gapless Dirac surface/edge states span the bulk gap",
-          "Protected by bulk Z₂ invariant and time-reversal symmetry",
+          'Protected by bulk <a class="concept-term-link" href="./concepts.html?from=sub-2-1#berry-z2">Z₂ invariant</a> and <a class="concept-term-link" href="./concepts.html?from=sub-2-1#backscattering-trs">time-reversal symmetry</a>',
           "Spin-up and spin-down carriers counter-propagate",
         ],
       },
@@ -224,7 +164,7 @@ export const SITE_CONFIG = {
       {
         id: "trs",
         tag: "Symmetry Protection",
-        title: "Time-Reversal Symmetry",
+        title: '<a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Time-Reversal Symmetry</a>',
         equation: "\\mathcal{T}^2 = -1 \\implies E(\\mathbf{k},\\uparrow) = E(-\\mathbf{k},\\downarrow)",
         description:
           "For spin-1/2 electrons, Kramers' theorem guarantees degenerate time-reversed pairs at invariant momenta, preventing a gap from opening without breaking \\(\\mathcal{T}\\).",
@@ -233,7 +173,7 @@ export const SITE_CONFIG = {
       {
         id: "backscattering",
         tag: "Transport Robustness",
-        title: "Backscattering Immunity",
+        title: '<a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Backscattering Immunity</a>',
         equation: "\\langle -\\mathbf{k}, \\downarrow | V_{\\text{non-mag}} | \\mathbf{k}, \\uparrow \\rangle = 0",
         description:
           "Reversing momentum \\(\\mathbf{k} \\to -\\mathbf{k}\\) requires flipping spin. Non-magnetic scalar disorder cannot flip spin, so 180° reflection is forbidden.",
@@ -242,7 +182,7 @@ export const SITE_CONFIG = {
       {
         id: "dirac",
         tag: "Surface Dispersion",
-        title: "Dirac Cone Dispersion",
+        title: '<a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a>',
         equation: "H_{\\text{surf}}(\\mathbf{k}) = \\hbar v_F (\\sigma_x k_y - \\sigma_y k_x)",
         description:
           "Boundary states form a relativistic Dirac cone inside the bulk gap where electron spin is locked perpendicular to momentum.",
