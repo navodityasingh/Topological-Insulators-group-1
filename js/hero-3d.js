@@ -10,8 +10,8 @@
  */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-const CYAN = 0x9eb086;  // Luminous Sage Moss (Spin-Up)
-const AMBER = 0xc7b48a; // Warm Sand (Spin-Down)
+const CYAN = 0x06b6d4;
+const AMBER = 0xf59e0b;
 
 export function initHero3DSlab(container) {
   if (!container) return { setSpinFilter: () => {}, destroy: () => {} };
@@ -112,7 +112,7 @@ export function initHero3DSlab(container) {
     roughness: 0.5,
   });
   const seSurfaceMat = new THREE.MeshStandardMaterial({
-    color: 0x9eb086,
+    color: 0x38bdf8,
     transparent: true,
     opacity: 0.36,
     roughness: 0.4,

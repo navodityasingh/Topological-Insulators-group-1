@@ -7,8 +7,8 @@
  *   #F59E0B (Warm Amber)    -> Spin-Down / -k edge channel
  */
 
-const CYAN = "#9EB086";
-const AMBER = "#C7B48A";
+const CYAN = "#06B6D4";
+const AMBER = "#F59E0B";
 
 /* ----------------------------------------------------------------------------
  * 1. HERO TOPOLOGICAL LATTICE SIMULATION (Cursor-Perturbed Boundary States)
@@ -187,8 +187,8 @@ export function initHeroLattice(canvas) {
         const radius = 2 + (1 - t / trailSteps) * 3.4;
 
         ctx.fillStyle = pkt.spin === 1
-          ? `rgba(158, 176, 134, ${alpha})`
-          : `rgba(199, 180, 138, ${alpha})`;
+          ? `rgba(6, 182, 212, ${alpha})`
+          : `rgba(245, 158, 11, ${alpha})`;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
         ctx.fill();
@@ -532,7 +532,7 @@ export function createTopologyMorphVisualizer(canvas) {
           const theta = (i / 16) * Math.PI * 2;
           const x = cx + Math.cos(theta) * (outerR * 0.72);
           const y = cy + Math.sin(theta) * (outerR * 0.42);
-          ctx.strokeStyle = i % 2 === 0 ? "rgba(244,240,229,0.65)" : "rgba(158,176,134,0.8)";
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(244,240,229,0.65)" : "rgba(6,182,212,0.75)";
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.ellipse(x, y, tubeR * 0.65, tubeR * 0.9, theta, 0, Math.PI * 2);
@@ -624,8 +624,8 @@ export function getPropertyDiagramSVG(id) {
   // Dirac cone dispersion
   return `
     <svg viewBox="0 0 300 140" role="img" aria-label="Dirac cone with spin-momentum locking">
-      <polygon points="150,70 95,22 205,22" fill="rgba(158,176,134,0.22)" stroke="${CYAN}" stroke-width="2"/>
-      <polygon points="150,70 95,118 205,118" fill="rgba(199,180,138,0.22)" stroke="${AMBER}" stroke-width="2"/>
+      <polygon points="150,70 95,22 205,22" fill="rgba(6,182,212,0.16)" stroke="${CYAN}" stroke-width="2"/>
+      <polygon points="150,70 95,118 205,118" fill="rgba(245,158,11,0.16)" stroke="${AMBER}" stroke-width="2"/>
       <ellipse cx="150" cy="30" rx="46" ry="10" fill="none" stroke="${CYAN}" stroke-width="1.8"/>
       <ellipse cx="150" cy="110" rx="46" ry="10" fill="none" stroke="${AMBER}" stroke-width="1.8"/>
       <circle cx="150" cy="70" r="4.5" fill="#F4F0E5"/>

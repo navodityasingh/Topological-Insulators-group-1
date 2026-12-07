@@ -5,8 +5,8 @@
  */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-const CYAN = "#9EB086";
-const AMBER = "#C7B48A";
+const CYAN = "#06B6D4";
+const AMBER = "#F59E0B";
 const SLATE = "#8E9B88";
 
 /* ----------------------------------------------------------------------------
@@ -99,7 +99,7 @@ export function initBi2Se3CrystalViewer(container) {
   const keyLight = new THREE.DirectionalLight(0xfbf9f3, 1.15);
   keyLight.position.set(5, 8, 7);
   scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0x7e8c69, 0.5);
+  const rimLight = new THREE.DirectionalLight(0x06b6d4, 0.45);
   rimLight.position.set(-6, -4, -5);
   scene.add(rimLight);
 
@@ -151,8 +151,8 @@ export function initBi2Se3CrystalViewer(container) {
       const pos = new THREE.Vector3(ox + shiftX, layer.y, oz + shiftZ);
       const isBi = layer.el === "Bi";
       const mat = new THREE.MeshStandardMaterial({
-        color: isBi ? 0xc7b48a : layer.isSurface ? 0x9eb086 : 0x7e8c69,
-        emissive: isBi ? 0x4d3f22 : 0x1d3b2f,
+        color: isBi ? 0xf59e0b : layer.isSurface ? 0x38bdf8 : 0x7e8c69,
+        emissive: isBi ? 0x78350f : 0x082f49,
         emissiveIntensity: 0.25,
         roughness: 0.3,
         metalness: 0.2,
@@ -234,12 +234,12 @@ export function initBi2Se3CrystalViewer(container) {
     }
   }
 
-  // Top surface (+y): Sage Moss forward (+x), Warm Sand backward (-x) for spin-momentum locking
-  createSurfaceChannel(2.42, -0.45, 1, 0x9eb086);
-  createSurfaceChannel(2.42, 0.45, -1, 0xc7b48a);
+  // Top surface (+y): Cyan forward (+x), Amber backward (-x) for spin-momentum locking
+  createSurfaceChannel(2.42, -0.45, 1, 0x06b6d4);
+  createSurfaceChannel(2.42, 0.45, -1, 0xf59e0b);
   // Bottom surface (-y): opposite helicity
-  createSurfaceChannel(-2.42, -0.45, -1, 0xc7b48a);
-  createSurfaceChannel(-2.42, 0.45, 1, 0x9eb086);
+  createSurfaceChannel(-2.42, -0.45, -1, 0xf59e0b);
+  createSurfaceChannel(-2.42, 0.45, 1, 0x06b6d4);
 
   const dragCtrl = attachDragRotation(renderer.domElement, rootGroup, { autoSpeed: 0.004 });
   let mode = "bulk";
@@ -430,13 +430,13 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
   });
   bzGroup.add(new THREE.LineSegments(edgesGeom, wireMat));
 
-  // Plane A: k3 = 0 (at y = 0, sage moss)
+  // Plane A: k3 = 0 (at y = 0, glowing cyan)
   const planeGeom = new THREE.PlaneGeometry(2.36, 2.36);
   const plane0Mat = new THREE.MeshBasicMaterial({
-    color: 0x7e8c69,
+    color: 0x06b6d4,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.42,
   });
   const plane0 = new THREE.Mesh(planeGeom, plane0Mat);
   plane0.rotation.x = Math.PI * 0.5;
@@ -446,7 +446,7 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
 
   const plane0Border = new THREE.LineSegments(
     new THREE.EdgesGeometry(planeGeom),
-    new THREE.LineBasicMaterial({ color: 0x9eb086, linewidth: 2 })
+    new THREE.LineBasicMaterial({ color: 0x06b6d4, linewidth: 2 })
   );
   plane0.add(plane0Border);
 
@@ -505,7 +505,7 @@ export function initBrillouinPlaneViewer(container, onSelectPlane) {
     const isK0 = planeId === "k0";
     plane0Mat.opacity = isK0 ? 0.52 : 0.14;
     planeHalfMat.opacity = isK0 ? 0.14 : 0.48;
-    planeHalfMat.color.setHex(isK0 ? 0x8e9b88 : 0xc7b48a);
+    planeHalfMat.color.setHex(isK0 ? 0x8e9b88 : 0xf59e0b);
   }
 
   function handleResize() {

@@ -1,9 +1,9 @@
-import { SITE_CONFIG, SLIDE_TINTS } from "./content.config.js?v=20261207d";
+import { SITE_CONFIG, SLIDE_TINTS } from "./content.config.js?v=20261207e";
 import {
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
   getPropertyDiagramSVG,
-} from "./visuals.js?v=20261207d";
+} from "./visuals.js?v=20261207e";
 
 /* ============================================================================
  * 1. HYDRATE MODULAR CONTENT FROM SITE_CONFIG
@@ -196,7 +196,7 @@ function setupInteractiveWidgets() {
   let hero3D = { setSpinFilter: () => {} };
   const hero3DContainer = document.getElementById("hero-3d-container");
   if (hero3DContainer) {
-    import("./hero-3d.js?v=20261206b")
+    import("./hero-3d.js?v=20261207e")
       .then((mod) => {
         hero3D = mod.initHero3DSlab(hero3DContainer);
       })
@@ -555,7 +555,7 @@ async function setupBi2Se3Visualizers() {
   let wccTester = { setPlane: () => {}, setRefY: () => {} };
 
   try {
-    const mod = await import("./bi2se3-z2.js?v=20261206b");
+    const mod = await import("./bi2se3-z2.js?v=20261207e");;
 
     crystalViewer = mod.initBi2Se3CrystalViewer(
       document.getElementById("bi2se3-three-container")

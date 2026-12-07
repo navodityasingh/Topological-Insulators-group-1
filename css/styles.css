@@ -186,14 +186,14 @@ body.is-presentation-mode .site-header {
 
 .brand-dot--cyan,
 .dot--cyan {
-  background: var(--spin-cyan);
-  box-shadow: 0 0 10px rgba(126, 140, 105, 0.65);
+  background: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
 }
 
 .brand-dot--amber,
 .dot--amber {
-  background: var(--spin-amber);
-  box-shadow: 0 0 10px rgba(199, 180, 138, 0.65);
+  background: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
 }
 
 .brand-text {
@@ -1317,8 +1317,8 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .presentation-toggle[aria-pressed="true"] .toggle-indicator {
-  background: var(--spin-cyan);
-  box-shadow: 0 0 8px var(--spin-cyan);
+  background: #06b6d4;
+  box-shadow: 0 0 8px #06b6d4;
 }
 
 .toggle-kbd {
@@ -1522,8 +1522,8 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .plane-btn.is-active {
-  border-color: var(--spin-amber);
-  background: rgba(126, 140, 105, 0.28);
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.16);
   color: var(--ink-on-dark);
 }
 
@@ -1536,9 +1536,9 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .plane-badge--cyan {
-  background: rgba(126, 140, 105, 0.3);
-  color: var(--bg-light);
-  border: 1px solid rgba(199, 180, 138, 0.48);
+  background: rgba(6, 182, 212, 0.18);
+  color: #22d3ee;
+  border: 1px solid rgba(6, 182, 212, 0.48);
 }
 
 .plane-badge--slate {
