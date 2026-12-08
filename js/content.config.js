@@ -23,9 +23,71 @@ export const SLIDE_TINTS = {
   6: "rgba(126, 140, 105, 0.22)",       // Section 06 · Summary & Quiz: Sage moss
 };
 
+/**
+ * Editable Audience Quiz Questions (Section 06 · 6.2 Interactive Audience Quiz)
+ */
+export const QUIZ_QUESTIONS = [
+  {
+    id: "q1",
+    question:
+      "What prevents a 2D or 3D topological insulator surface electron from undergoing 180° backscattering off a non-magnetic impurity?",
+    options: [
+      "The bulk bandgap completely reflects impurities away from the crystal",
+      "Spin-momentum locking requires a spin flip that scalar disorder cannot supply",
+      "Electrons travel faster than the Fermi velocity of the lattice",
+      "Superconducting Cooper pairs screen all lattice defects",
+    ],
+    answerIndex: 1,
+    explanation:
+      "Under time-reversal symmetry, reversing momentum (k → -k) requires flipping spin (↑ → ↓). Non-magnetic disorder preserves time-reversal symmetry, so the backscattering matrix element vanishes.",
+  },
+  {
+    id: "q2",
+    question:
+      "In our Z2Pack calculation on Bi₂Se₃, how is the 3D strong topological invariant ν₀ = 1 obtained from the two k₃ planes?",
+    options: [
+      "ν₀ = (Z₂(k₃=0) + Z₂(k₃=1/2)) mod 2 = (1 + 0) mod 2 = 1",
+      "ν₀ = Z₂(k₃=0) × Z₂(k₃=1/2) = 1 × 0 = 1",
+      "By integrating the density of states across the Se vacancies",
+      "From the genus of the Bi₂Se₃ atomic unit cell alone",
+    ],
+    answerIndex: 0,
+    explanation:
+      "The strong invariant is the mod-2 parity sum of the 2D Z₂ invariants on the time-reversal invariant planes k₃ = 0 (Z₂ = 1, odd WCC crossings) and k₃ = 1/2 (Z₂ = 0, even WCC crossings).",
+  },
+  {
+    id: "q3",
+    question:
+      "Why is Spin-Orbit Coupling (SOC) essential to turn Bi₂Se₃ into a topological insulator in DFT?",
+    options: [
+      "SOC shrinks the lattice constant by 20%",
+      "SOC removes all Se atoms from the surface layer",
+      "SOC inverts the conduction and valence band parities near the Γ point",
+      "SOC converts Bi₂Se₃ into a ferromagnetic metal",
+    ],
+    answerIndex: 2,
+    explanation:
+      "Without SOC, Bi₂Se₃ has trivial orbital ordering. Strong SOC in heavy Bi 6p and Se 4p states flips their band parities at Γ, creating a non-trivial Z₂ = 1 bulk phase.",
+  },
+  {
+    id: "q4",
+    question:
+      "Which material challenge currently limits pure edge/surface-dominated transport in bulk-grown Bi₂Se₃?",
+    options: [
+      "Its bulk bandgap (~0.33 eV) is smaller than room-temperature thermal energy",
+      "Intrinsic Selenium (Se) vacancies act as n-type donors that populate bulk states",
+      "Its quintuple layers dissolve immediately in vacuum",
+      "Time-reversal symmetry is spontaneously broken at 300 K",
+    ],
+    answerIndex: 1,
+    explanation:
+      "While Bi₂Se₃'s ~0.33 eV gap is >10× k_B T at 300 K, naturally occurring Se vacancies push the Fermi level into the bulk conduction band unless compensated or gated.",
+  },
+];
+
 export const SITE_CONFIG = {
   meta: {
-    title: "Topological Insulators — Insulating Bulk, Conducting Edge",
+    title: "Topological Materials and Their Applications in Electronics",
     brandLabel: "Topological Insulators",
     topNav: [
       { href: "#roadmap-overview", scrollTo: "#roadmap-overview", label: "Presentations" },
@@ -40,10 +102,10 @@ export const SITE_CONFIG = {
   hero: {
     index: "COVER",
     eyebrow: "Quantum Matter & Band Topology",
-    title: "Topological Insulators:",
-    titleAccent: "Insulating Bulk, Conducting Edge",
+    title: "Topological Materials",
+    titleAccent: "and Their Applications in Electronics",
     subtitle:
-      "A phase of quantum matter where spin-orbit coupling twists electronic band topology—locking the interior into an insulator while enforcing dissipationless, spin-polarized currents along the boundary.",
+      "Topological materials are a special class of quantum materials whose electronic properties are determined by the topology of their electronic band structures. They exhibit unique electrical, magnetic and quantum properties, making them promising candidates for next-generation electronics, spintronics, photonics and quantum computing.",
     ctaLabel: "Explore Presentation Roadmap",
     canvasHint: "Drag to rotate 3D Bi₂Se₃ slab · Hover surface streams to deflect around defect",
     legend: [
@@ -63,7 +125,7 @@ export const SITE_CONFIG = {
       title: "Introduction",
       subtitle: "Understanding the basics",
       summary:
-        "Protected edge channels, band topology analogies, and Bi₂Se₃ vs. silicon limits.",
+        "Continuous deformation, five key electronic characteristics, and Bi₂Se₃, Bi₂Te₃, HgTe, Sb₂Te₃.",
       tag: "1.1 – 1.3",
     },
     {
@@ -71,40 +133,42 @@ export const SITE_CONFIG = {
       target: "#section-02",
       title: "Physics",
       subtitle: "Why topological materials behave differently",
-      summary: "Band inversion via SOC, Z₂ / WCC horizontal-line test, and spin-momentum locking.",
-      tag: "2.1 – 2.3",
+      summary:
+        "SOC, spin-momentum locking, band inversion, Z₂ / WCC horizontal-line test, and Hall effects.",
+      tag: "2.1 – 2.4",
     },
     {
       index: "03",
       target: "#section-03",
       title: "Types and Materials",
       subtitle: "Different classes and examples",
-      summary: "Bi₂Se₃ DFT + Wannier90 + Z2Pack case study, Weyl semimetals, and superconductors.",
-      tag: "3.1 – 3.3",
+      summary:
+        "Topological insulators (Bi₂Se₃ DFT study), Weyl & Dirac semimetals, superconductors, and higher-order phases.",
+      tag: "3.1 – 3.5",
     },
     {
       index: "04",
       target: "#section-04",
       title: "Applications",
       subtitle: "Electronics and beyond silicon",
-      summary: "Low-power logic (~0.33 eV gap), spintronics (SOT), sensors, and topological qubits.",
-      tag: "4.1 – 4.3",
+      summary: "Low-power electronics, spintronics, quantum computing, photonics, and sensing/catalysis.",
+      tag: "4.1 – 4.5",
     },
     {
       index: "05",
       target: "#section-05",
       title: "Challenges and Future",
-      subtitle: "Limitations and possibilities",
-      summary: "Se-vacancy doping, CMOS integration, honest DFT scope boundaries, and outlook.",
-      tag: "5.1 – 5.3",
+      subtitle: "Drawbacks and Limitations",
+      summary: "Defects, fabrication, stability, phase control, commercialisation, and DFT scope limits.",
+      tag: "5.1 – 5.2",
     },
     {
       index: "06",
       target: "#section-06",
-      title: "Summary",
-      subtitle: "Key takeaways & synthesis",
-      summary: "Core synthesis of topological band physics, Bi₂Se₃ DFT/Z2Pack results, and outlook.",
-      tag: "6.1",
+      title: "Summary and Quiz",
+      subtitle: "Conclusion & Interaction",
+      summary: "Core synthesis of topological electronics and interactive audience quiz.",
+      tag: "6.1 – 6.2",
     },
   ],
 

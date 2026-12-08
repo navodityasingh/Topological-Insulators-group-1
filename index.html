@@ -30,7 +30,7 @@
     crossorigin="anonymous"
   ></script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261207e" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261208a" />
 </head>
 <body>
   <!-- ========================================================================
@@ -144,7 +144,7 @@
           <h2 id="roadmap-heading" class="display-title">Presentation Overview</h2>
           <p class="section-lead">
             Select any chapter below to jump directly to its interactive physics demonstrations,
-            Bi₂Se₃ DFT &amp; Z2Pack calculations, or key takeaways.
+            Bi₂Se₃ DFT &amp; Z2Pack calculations, or audience quiz.
           </p>
         </header>
 
@@ -180,59 +180,51 @@
           </div>
 
           <nav class="subnav-pills" aria-label="Section 01 subsections">
-            <a href="#sub-1-1" class="subnav-pill" data-scroll-to="#sub-1-1">1.1 What Are Topological Materials?</a>
-            <a href="#sub-1-2" class="subnav-pill" data-scroll-to="#sub-1-2">1.2 The Topology Analogy</a>
-            <a href="#sub-1-3" class="subnav-pill" data-scroll-to="#sub-1-3">1.3 Why They Matter Now</a>
+            <a href="#sub-1-1" class="subnav-pill" data-scroll-to="#sub-1-1">1.1 What are Topological Materials?</a>
+            <a href="#sub-1-2" class="subnav-pill" data-scroll-to="#sub-1-2">1.2 Key Characteristics</a>
+            <a href="#sub-1-3" class="subnav-pill" data-scroll-to="#sub-1-3">1.3 Examples</a>
           </nav>
         </header>
 
-        <!-- 1.1 What Are Topological Materials? -->
+        <!-- 1.1 What are Topological Materials? -->
         <!-- CONTENT SLOT: 1.1_WHAT_ARE_TI -->
-        <div id="sub-1-1" class="subsection-block" data-subsection="01 · Introduction › 1.1 What Are Topological Materials?">
+        <div id="sub-1-1" class="subsection-block" data-subsection="01 · Introduction › 1.1 What are Topological Materials?">
           <div class="subsection-head">
             <span class="sub-index">1.1</span>
-            <h3 class="subsection-title">What Are Topological Materials?</h3>
+            <h3 class="subsection-title">What are Topological Materials?</h3>
           </div>
-          <div class="split-grid">
+
+          <div class="split-grid" style="margin-bottom: 1.5rem;">
             <article class="concept-card">
               <div class="card-top">
-                <span class="phase-badge">Interior Bulk</span>
-                <span class="mono-code">E_gap &gt; 0 · Insulator</span>
+                <span class="phase-badge">Mathematics &amp; Electronics</span>
+                <span class="mono-code">Continuous Deformation</span>
               </div>
-              <h4 class="card-subtitle">An Insulating Crystal Core</h4>
+              <h4 class="card-subtitle">Topology in Electronic Matter</h4>
               <p class="card-body">
-                Inside the bulk crystal, electrons occupy filled valence bands separated from empty
-                conduction bands by an energy gap—behaving just like an ordinary electrical
-                insulator.
+                Topology is a branch of mathematics that studies properties of shapes that remain
+                unchanged under continuous deformation. In electronics, this concept helps explain
+                the unusual behaviour of electrons in certain materials.
               </p>
             </article>
             <article class="concept-card concept-card--highlighted">
               <div class="card-top">
-                <span class="phase-badge phase-badge--cyan">Surface / Boundary</span>
-                <span class="mono-code">Helical Dirac Modes</span>
+                <span class="phase-badge phase-badge--cyan">Surface vs. Interior</span>
+                <span class="mono-code">Insulating Bulk · Conducting Edge</span>
               </div>
-              <h4 class="card-subtitle">Mandatory Metallic Boundaries</h4>
+              <h4 class="card-subtitle">Distinguished From Conventional Matter</h4>
               <p class="card-body">
-                Because the bulk electronic wavefunctions carry a twisted
-                <a class="concept-term-link" href="./concepts.html?from=sub-1-1#berry-z2">topological invariant</a>,
-                <a class="concept-term-link" href="./concepts.html?from=sub-1-1#bulk-boundary">bulk–boundary correspondence</a>
-                forces gapless, spin-polarized conducting channels exclusively along the edges or
-                surfaces (as in the
-                <a class="concept-term-link" href="./concepts.html?from=sub-1-1#hall-effects">QSHE &amp; QAHE</a>).
+                Topological materials have special electronic properties that distinguish them from
+                conventional conductors and insulators. One of their most interesting characteristics
+                is their ability to conduct electricity along their surfaces or edges while remaining
+                insulating in their interior.
               </p>
             </article>
           </div>
-        </div>
-        <!-- /CONTENT SLOT: 1.1_WHAT_ARE_TI -->
 
-        <!-- 1.2 The Topology Analogy -->
-        <!-- CONTENT SLOT: 1.2_TOPOLOGY_ANALOGY -->
-        <div id="sub-1-2" class="subsection-block" data-subsection="01 · Introduction › 1.2 The Topology Analogy">
-          <div class="subsection-head-row">
-            <div class="subsection-head">
-              <span class="sub-index">1.2</span>
-              <h3 class="subsection-title">The Topology Analogy: Continuous Deformation</h3>
-            </div>
+          <!-- Interactive Topology Analogy (Continuous Deformation Visual) -->
+          <div class="subsection-head-row" style="margin-top: 1.25rem;">
+            <span class="mono-label">INTERACTIVE ANALOGY · CONTINUOUS DEFORMATION</span>
             <div class="stage-pills" role="tablist" aria-label="Topology deformation stages">
               <button type="button" class="stage-pill is-active" data-stage="0">I · Sphere g=0</button>
               <button type="button" class="stage-pill" data-stage="1">II · Mug ↔ Donut</button>
@@ -276,25 +268,163 @@
                 <span class="mono-label">III · Electronic Band Topology</span>
                 <p class="card-body">
                   In crystals,
-                  <a class="concept-term-link" href="./concepts.html?from=sub-1-2#berry-z2">Berry curvature</a>
+                  <a class="concept-term-link" href="./concepts.html?from=sub-1-1#berry-z2">Berry curvature</a>
                   over the periodic Brillouin zone replaces real-space curvature, locking an integer
-                  topological index (<a class="concept-term-link" href="./concepts.html?from=sub-1-2#berry-z2">\(\mathbb{Z}_2 = 0\) or \(1\)</a>).
+                  topological index (<a class="concept-term-link" href="./concepts.html?from=sub-1-1#berry-z2">\(\mathbb{Z}_2 = 0\) or \(1\)</a>).
                 </p>
               </article>
             </div>
           </div>
         </div>
-        <!-- /CONTENT SLOT: 1.2_TOPOLOGY_ANALOGY -->
+        <!-- /CONTENT SLOT: 1.1_WHAT_ARE_TI -->
 
-        <!-- 1.3 Why They Matter Now -->
+        <!-- 1.2 Key Characteristics -->
+        <!-- CONTENT SLOT: 1.2_KEY_CHARACTERISTICS -->
+        <div id="sub-1-2" class="subsection-block" data-subsection="01 · Introduction › 1.2 Key Characteristics">
+          <div class="subsection-head-row">
+            <div class="subsection-head">
+              <span class="sub-index">1.2</span>
+              <h3 class="subsection-title">Key Characteristics</h3>
+            </div>
+            <button type="button" class="z2-output-toggle" id="toggle-all-characteristics" aria-pressed="false">
+              Expand Full Text
+            </button>
+          </div>
+
+          <div class="characteristics-bento" id="characteristics-bento">
+            <article class="characteristic-card">
+              <div class="card-top">
+                <span class="phase-badge">01 · Interior</span>
+                <span class="mono-code">Bulk Gap</span>
+              </div>
+              <h4 class="card-subtitle">Insulating Bulk</h4>
+              <p class="characteristic-lead">
+                Certain topological materials do not conduct electricity through their interior.
+              </p>
+              <details class="characteristic-more">
+                <summary>Full explanation ▾</summary>
+                <p class="characteristic-more-body">
+                  The interior, also known as the bulk, behaves as an electrical insulator. This
+                  means that electrical conduction mainly takes place through the surface or edge
+                  states rather than through the entire material.
+                </p>
+              </details>
+            </article>
+
+            <article class="characteristic-card">
+              <div class="card-top">
+                <span class="phase-badge phase-badge--cyan">02 · Boundary</span>
+                <span class="mono-code">Edge Channels</span>
+              </div>
+              <h4 class="card-subtitle">Conducting Surfaces</h4>
+              <p class="characteristic-lead">
+                Electric current can flow along their surfaces or edges.
+              </p>
+              <details class="characteristic-more">
+                <summary>Full explanation ▾</summary>
+                <p class="characteristic-more-body">
+                  Unlike ordinary insulators, topological materials can support conducting states
+                  along their boundaries. These states allow electrons to move along the surface
+                  even when the interior remains insulating.
+                </p>
+              </details>
+            </article>
+
+            <article class="characteristic-card">
+              <div class="card-top">
+                <span class="phase-badge">03 · Robustness</span>
+                <span class="mono-code">Protected States</span>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-1-2#backscattering-trs">Topological Protection</a>
+              </h4>
+              <p class="characteristic-lead">
+                Surface and edge states are relatively resistant to certain impurities and defects.
+              </p>
+              <details class="characteristic-more">
+                <summary>Full explanation ▾</summary>
+                <p class="characteristic-more-body">
+                  Their conducting states are protected by the topology of the electronic band
+                  structure. This helps suppress certain types of electron scattering and makes
+                  their electrical conduction more stable against disturbances.
+                </p>
+              </details>
+            </article>
+
+            <article class="characteristic-card characteristic-card--wide">
+              <div class="card-top">
+                <span class="phase-badge">04 · Transport</span>
+                <span class="mono-code">Fast Carriers</span>
+              </div>
+              <h4 class="card-subtitle">High Carrier Mobility</h4>
+              <p class="characteristic-lead">
+                Some topological materials support efficient electron transport.
+              </p>
+              <details class="characteristic-more">
+                <summary>Full explanation ▾</summary>
+                <p class="characteristic-more-body">
+                  Electrons in these materials can exhibit favourable transport properties, allowing
+                  them to move efficiently under suitable conditions. This makes them interesting
+                  candidates for future high-speed and low-power electronic devices.
+                </p>
+              </details>
+            </article>
+
+            <article class="characteristic-card characteristic-card--wide">
+              <div class="card-top">
+                <span class="phase-badge phase-badge--cyan">05 · Spintronics</span>
+                <span class="mono-code">Spin ⟂ k</span>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-1-2#spin-momentum-locking">Unique Spin Properties</a>
+              </h4>
+              <p class="characteristic-lead">
+                Their electronic states can exhibit spin-momentum locking.
+              </p>
+              <details class="characteristic-more">
+                <summary>Full explanation ▾</summary>
+                <p class="characteristic-more-body">
+                  The direction of an electron's spin is related to its direction of movement. This
+                  special relationship is particularly useful for studying spin-dependent
+                  electrical behaviour and developing spintronic devices.
+                </p>
+              </details>
+            </article>
+          </div>
+        </div>
+        <!-- /CONTENT SLOT: 1.2_KEY_CHARACTERISTICS -->
+
+        <!-- 1.3 Examples of Topological Materials -->
         <!-- CONTENT SLOT: 1.3_WHY_MATTER -->
-        <div id="sub-1-3" class="subsection-block" data-subsection="01 · Introduction › 1.3 Why They Matter Now">
+        <div id="sub-1-3" class="subsection-block" data-subsection="01 · Introduction › 1.3 Examples of Topological Materials">
           <div class="subsection-head">
             <span class="sub-index">1.3</span>
-            <h3 class="subsection-title">Why They Matter Now</h3>
+            <h3 class="subsection-title">Examples of Topological Materials</h3>
           </div>
-          <div class="split-grid" id="why-matter-grid">
-            <!-- Populated from SITE_CONFIG.intro.whyMatterCards -->
+          <div class="material-examples-shell">
+            <div class="material-examples-pills">
+              <span class="material-example-pill">
+                <span>Bismuth Selenide</span>
+                <span class="material-example-formula">\(\text{Bi}_2\text{Se}_3\)</span>
+              </span>
+              <span class="material-example-pill">
+                <span>Bismuth Telluride</span>
+                <span class="material-example-formula">\(\text{Bi}_2\text{Te}_3\)</span>
+              </span>
+              <span class="material-example-pill">
+                <span>Mercury Telluride</span>
+                <span class="material-example-formula">\(\text{HgTe}\)</span>
+              </span>
+              <span class="material-example-pill">
+                <span>Antimony Telluride</span>
+                <span class="material-example-formula">\(\text{Sb}_2\text{Te}_3\)</span>
+              </span>
+            </div>
+            <p class="card-body" style="margin: 0;">
+              These materials are widely studied for their unusual electronic band structures and
+              surface properties. They provide important examples for understanding topological
+              insulating behaviour and exploring potential electronic applications.
+            </p>
           </div>
         </div>
         <!-- /CONTENT SLOT: 1.3_WHY_MATTER -->
@@ -324,11 +454,18 @@
               <h2 id="sec02-heading" class="display-title">Physics &amp; Concept Diagrams</h2>
             </div>
           </div>
+          <p class="section-lead">
+            The unusual properties of topological materials are explained through several concepts in
+            quantum mechanics and solid-state physics. These concepts help us understand how their
+            electronic structures develop and why they behave differently from conventional
+            materials.
+          </p>
 
           <nav class="subnav-pills" aria-label="Section 02 subsections">
             <a href="#sub-2-1" class="subnav-pill" data-scroll-to="#sub-2-1">2.1 Band Structure &amp; SOC</a>
             <a href="#sub-2-2" class="subnav-pill" data-scroll-to="#sub-2-2">2.2 Z₂ Invariants &amp; WCC Flow</a>
-            <a href="#sub-2-3" class="subnav-pill" data-scroll-to="#sub-2-3">2.3 Spin-Momentum Locking</a>
+            <a href="#sub-2-3" class="subnav-pill" data-scroll-to="#sub-2-3">2.3 Quantum Mechanisms</a>
+            <a href="#sub-2-4" class="subnav-pill" data-scroll-to="#sub-2-4">2.4 Quantum Phenomena</a>
           </nav>
         </header>
 
@@ -510,21 +647,201 @@
         </div>
         <!-- /CONTENT SLOT: 2.2_Z2_WCC_FLOW -->
 
-        <!-- 2.3 Spin-Momentum Locking & Backscattering Immunity -->
+        <!-- 2.3 Core Quantum Mechanisms & Diagrams -->
         <!-- CONTENT SLOT: 2.3_SPIN_MOMENTUM -->
-        <div id="sub-2-3" class="subsection-block" data-subsection="02 · Physics › 2.3 Spin-Momentum Locking">
+        <div id="sub-2-3" class="subsection-block" data-subsection="02 · Physics › 2.3 Core Quantum Mechanisms">
           <div class="subsection-head">
             <span class="sub-index">2.3</span>
             <h3 class="subsection-title">
               <a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a> &amp;
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Backscattering Immunity</a>
+              <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Core Quantum Mechanisms</a>
             </h3>
           </div>
-          <div class="bento-grid" id="properties-bento-grid">
+          <div class="bento-grid" id="properties-bento-grid" style="margin-bottom: 1.75rem;">
             <!-- 3 Bento Cards populated from SITE_CONFIG.properties.cards -->
+          </div>
+
+          <div class="physics-concepts-grid">
+            <article class="concept-card">
+              <div class="card-top">
+                <span class="phase-badge">Relativistic Mechanism</span>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#soc-dirac">Concepts →</a>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#soc-dirac">Spin-Orbit Coupling (SOC)</a>
+              </h4>
+              <p class="card-body">
+                Spin-orbit coupling is the interaction between an electron's spin and its orbital
+                motion. It is particularly strong in materials containing heavy elements such as
+                Bismuth. This interaction plays an important role in the formation of topological
+                phases. Strong spin-orbit coupling can influence the arrangement of electronic
+                energy bands and contribute to the formation of unusual electronic states. It is one
+                of the important mechanisms behind the properties of several topological insulators.
+              </p>
+            </article>
+
+            <article class="concept-card">
+              <div class="card-top">
+                <span class="phase-badge phase-badge--cyan">Helical Texture</span>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Concepts →</a>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a>
+              </h4>
+              <p class="card-body">
+                The spin orientation of an electron is related to its direction of movement.
+                Electrons travelling in opposite directions generally have opposite spin
+                orientations. This property is important for spintronic applications and the
+                suppression of certain scattering processes. Because the spin is linked to the
+                direction of movement, spin-momentum locking allows electrical currents to be
+                associated with specific spin orientations. This makes it useful for studying spin
+                currents and developing spintronic devices.
+              </p>
+            </article>
+
+            <article class="concept-card">
+              <div class="card-top">
+                <span class="phase-badge">Parity Flip</span>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#band-inversion">Concepts →</a>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#band-inversion">Band Inversion</a>
+              </h4>
+              <p class="card-body">
+                Band inversion occurs when the normal ordering of electronic energy bands is
+                reversed. Strong spin-orbit coupling can cause this change in certain materials,
+                contributing to the formation of topological insulating states. This change in the
+                electronic band structure is important because it can distinguish a topological
+                insulator from an ordinary insulating material. It plays a major role in producing
+                the unusual conducting states found at material boundaries.
+              </p>
+            </article>
+
+            <article class="concept-card">
+              <div class="card-top">
+                <span class="phase-badge phase-badge--cyan">Classification Indices</span>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#berry-z2">Concepts →</a>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#berry-z2">Topological Invariants</a>
+              </h4>
+              <p class="card-body" style="margin-bottom: 0.5rem;">
+                These are mathematical quantities used to distinguish different topological phases of
+                matter.
+              </p>
+              <ul class="physics-sublist">
+                <li>
+                  <strong>Chern Number:</strong> The Chern number is a mathematical quantity used to
+                  describe the topology of electronic band structures. It is particularly important
+                  in understanding topological phases associated with quantised Hall conductance.
+                </li>
+                <li>
+                  <strong>\(\mathbb{Z}_2\) Invariant:</strong> The \(\mathbb{Z}_2\) invariant is
+                  used to distinguish certain topological insulating phases from ordinary insulating
+                  phases. It helps identify whether a material possesses non-trivial topological
+                  properties.
+                </li>
+              </ul>
+            </article>
+
+            <article class="concept-card">
+              <div class="card-top">
+                <span class="phase-badge">Interface Principle</span>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#bulk-boundary">Concepts →</a>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#bulk-boundary">Bulk-Boundary Correspondence</a>
+              </h4>
+              <p class="card-body">
+                This principle explains why conducting states can appear at the boundary between
+                materials with different topological properties. It helps explain how a material can
+                have an insulating interior and conducting surfaces. The bulk properties determine
+                the presence of special boundary states. This relationship is one of the fundamental
+                ideas behind topological insulators and other topological materials.
+              </p>
+            </article>
+
+            <article class="concept-card">
+              <div class="card-top">
+                <span class="phase-badge">TRS Protection</span>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Concepts →</a>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Suppression of Backscattering</a>
+              </h4>
+              <p class="card-body">
+                Backscattering occurs when electrons are scattered into states travelling in the
+                opposite direction. In time-reversal-symmetric topological insulators,
+                spin-momentum locking and Kramers' theorem suppress certain types of elastic
+                backscattering. This helps protect the conducting surface states against specific
+                disturbances. As a result, electrons can maintain their direction of movement more
+                effectively than in conventional conducting materials under suitable conditions.
+              </p>
+            </article>
           </div>
         </div>
         <!-- /CONTENT SLOT: 2.3_SPIN_MOMENTUM -->
+
+        <!-- 2.4 Important Quantum Phenomena -->
+        <!-- CONTENT SLOT: 2.4_QUANTUM_PHENOMENA -->
+        <div id="sub-2-4" class="subsection-block" data-subsection="02 · Physics › 2.4 Important Quantum Phenomena">
+          <div class="subsection-head">
+            <span class="sub-index">2.4</span>
+            <h3 class="subsection-title">
+              <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Important Quantum Phenomena</a>
+            </h3>
+          </div>
+          <div class="outlook-grid" style="margin-bottom: 0;">
+            <article class="outlook-card">
+              <div class="outlook-card-top">
+                <span class="mono-index">QHE</span>
+                <span class="status-pill">Strong B-Field</span>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Quantum Hall Effect</a>
+              </h4>
+              <p class="card-body">
+                Produces quantised Hall conductance under a strong external magnetic field. In this
+                phenomenon, a two-dimensional electron system experiences a strong magnetic field,
+                resulting in quantised Hall conductance. It is an important example of the
+                relationship between quantum mechanics and topological properties.
+              </p>
+            </article>
+
+            <article class="outlook-card">
+              <div class="outlook-card-top">
+                <span class="mono-index">QSHE</span>
+                <span class="status-pill">Zero B-Field · Z₂</span>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Quantum Spin Hall Effect</a>
+              </h4>
+              <p class="card-body">
+                Supports conducting edge states with opposite spins travelling in opposite
+                directions without requiring an external magnetic field. This phenomenon allows
+                electrons with opposite spin orientations to travel along the edges in opposite
+                directions. It is an important feature of two-dimensional topological insulators.
+              </p>
+            </article>
+
+            <article class="outlook-card">
+              <div class="outlook-card-top">
+                <span class="mono-index">QAHE</span>
+                <span class="status-pill">Intrinsic Magnetism</span>
+              </div>
+              <h4 class="card-subtitle">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Quantum Anomalous Hall Effect</a>
+              </h4>
+              <p class="card-body">
+                Produces quantised Hall resistance without requiring an external magnetic field, due
+                to the material's magnetic and topological properties. This effect demonstrates that
+                quantised Hall behaviour can occur through the intrinsic magnetic and topological
+                properties of a material, without an externally applied magnetic field.
+              </p>
+            </article>
+          </div>
+        </div>
+        <!-- /CONTENT SLOT: 2.4_QUANTUM_PHENOMENA -->
       </div>
     </section>
 
@@ -551,166 +868,397 @@
               <h2 id="sec03-heading" class="display-title">Types &amp; Materials</h2>
             </div>
           </div>
+          <p class="section-lead">
+            Topological materials are classified according to their electronic band structures and
+            quantum properties. Each type exhibits different characteristics and has its own potential
+            applications.
+          </p>
 
           <nav class="subnav-pills" aria-label="Section 03 subsections">
-            <a href="#sub-3-1" class="subnav-pill" data-scroll-to="#sub-3-1">3.1 Bi₂Se₃ Case Study</a>
-            <a href="#sub-3-2" class="subnav-pill" data-scroll-to="#sub-3-2">3.2 Weyl &amp; Dirac Semimetals</a>
-            <a href="#sub-3-3" class="subnav-pill" data-scroll-to="#sub-3-3">3.3 Topological Superconductors</a>
+            <a href="#sub-3-types" class="subnav-pill" data-scroll-to="#sub-3-types">3.1–3.5 Material Classes</a>
+            <a href="#bi2se3-explorer" class="subnav-pill" data-scroll-to="#bi2se3-explorer">Bi₂Se₃ DFT Explorer</a>
           </nav>
         </header>
 
-        <!-- 3.1 Topological Insulators (Bi2Se3 Case Study) -->
+        <!-- 3.1 – 3.5 Topological Material Classes (5-Tab Selector + Embedded Bi2Se3 Explorer) -->
         <!-- CONTENT SLOT: 3.1_BI2SE3_CASE_STUDY -->
-        <div id="sub-3-1" class="subsection-block" data-subsection="03 · Types &amp; Materials › 3.1 Bi₂Se₃ Case Study">
-          <div class="subsection-head">
-            <span class="sub-index">3.1</span>
-            <h3 class="subsection-title">Topological Insulators — Bi₂Se₃ DFT &amp; Wannier90 Case Study</h3>
-          </div>
-
-          <!-- 5-Step Computational Pipeline Bar -->
-          <div class="pipeline-bar" id="pipeline-bar" aria-label="5-step QE to Z2Pack computational workflow">
-            <!-- Populated from SITE_CONFIG.pipeline -->
-          </div>
-
-          <!-- Bi2Se3 DFT Band Structure Figure (with SOC vs. without SOC) -->
-          <div class="bands-explorer-card">
-            <div class="bands-toolbar">
-              <div>
-                <span class="mono-label">QUANTUM ESPRESSO DFT BAND STRUCTURE · Γ–Z–F–Γ–L</span>
-                <div class="mono-readout">with SOC (black · inverted, ~0.33 eV gap) vs. without SOC (red)</div>
-              </div>
-              <span class="status-pill">PBE · Bulk Bi₂Se₃</span>
+        <div id="sub-3-types" class="subsection-block" data-subsection="03 · Types &amp; Materials › Classes &amp; Bi₂Se₃">
+          <div class="subsection-head-row types-tabs-bar">
+            <div class="subsection-head">
+              <span class="sub-index">03</span>
+              <h3 class="subsection-title">Classes of Topological Materials</h3>
             </div>
-
-            <figure class="bands-figure-frame">
-              <img
-                src="./assets/bi2se3_bands.jpg"
-                alt="Bi2Se3 DFT electronic band structure along Gamma-Z-F-Gamma-L comparing with SOC (black) and without SOC (red)"
-                class="bands-figure-img"
-              />
-              <figcaption class="z2-caption">
-                Turning on Spin-Orbit Coupling (black) opens the characteristic inverted camel-back
-                band structure near Γ compared to the un-inverted scalar-relativistic bands (red).
-              </figcaption>
-            </figure>
+            <div class="stage-pills" role="tablist" aria-label="Topological material classes">
+              <button type="button" class="stage-pill is-active" data-type-tab="ti" aria-pressed="true">
+                1. Topological Insulators
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="weyl" aria-pressed="false">
+                2. Weyl Semimetals
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="dirac" aria-pressed="false">
+                3. Dirac Semimetals
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="super" aria-pressed="false">
+                4. Topological Superconductors
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="hoti" aria-pressed="false">
+                5. Higher-Order
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="all" aria-pressed="false">
+                View All 5
+              </button>
+            </div>
           </div>
 
-          <!-- Interactive 3D Bi2Se3 Quintuple Layer + Bulk/Surface Switch -->
-          <div class="z2-grid">
-            <div class="z2-stage-frame">
-              <div class="z2-stage-hud">
-                <span class="mono-label">3D QUINTUPLE LAYER (Se–Bi–Se–Bi–Se)</span>
-                <span class="mono-code">DRAG TO ROTATE · c-AXIS ↑</span>
-              </div>
-              <div
-                id="bi2se3-three-container"
-                class="z2-three-canvas"
-                aria-label="Interactive 3D Bi2Se3 quintuple layer ball-and-stick crystal model"
-              ></div>
-              <div class="z2-stage-legend">
-                <span class="legend-chip"><span class="dot dot--amber"></span> Bi (Amber)</span>
-                <span class="legend-chip"><span class="dot dot--cyan"></span> Se Surface</span>
-                <span class="legend-chip"><span class="dot dot--muted"></span> Se Interior</span>
-              </div>
-            </div>
-
-            <div class="z2-info-panel">
-              <div class="z2-toggle-group" role="group" aria-label="Crystal phase view">
-                <button type="button" class="z2-mode-btn is-active" id="btn-bulk-mode" data-crystal-mode="bulk">
-                  Show Bulk Insulator
-                </button>
-                <button type="button" class="z2-mode-btn" id="btn-surface-mode" data-crystal-mode="surface">
-                  Show Surface Conduction (ν₀ = 1)
-                </button>
-              </div>
-
-              <div class="z2-mode-copy" id="z2-copy-bulk">
-                <div class="z2-badge-row">
-                  <span class="phase-badge phase-badge--active">Bulk Gap ≈ 0.33 eV (QE + SOC)</span>
+          <!-- 1. Topological Insulators -->
+          <div class="types-panel" data-type-panel="ti">
+            <div class="type-points-grid">
+              <article class="concept-card concept-card--highlighted">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--active">1.1 · Bulk vs. Boundary</span>
+                  <span class="mono-code">3D / 2D TI</span>
                 </div>
+                <h4 class="card-subtitle">Insulating Bulk, Conducting Edges</h4>
                 <p class="card-body">
-                  Bi₂Se₃ forms quintuple layers (Se–Bi–Se–Bi–Se) bound by weak van der Waals forces.
-                  Strong spin-orbit coupling inverts Bi 6p and Se 4p states at Γ while keeping the
-                  interior insulating.
+                  Insulating in their bulk but conducting along their surfaces or edges. Topological
+                  insulators prevent electrical conduction through their interior while allowing
+                  electrons to travel along their boundaries. This unusual combination is one of
+                  their most important characteristics.
                 </p>
-              </div>
+              </article>
 
-              <div class="z2-mode-copy" id="z2-copy-surface" hidden>
-                <div class="z2-badge-row">
-                  <span class="phase-badge phase-badge--cyan">Helical Surface States · ν₀ = 1</span>
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">1.2 · Symmetry</span>
+                  <span class="mono-code">TRS Protection</span>
                 </div>
+                <h4 class="card-subtitle">
+                  <a class="concept-term-link" href="./concepts.html?from=sub-3-types#backscattering-trs">Protected Surface States</a>
+                </h4>
                 <p class="card-body">
-                  At the top and bottom terminations,
-                  <a class="concept-term-link" href="./concepts.html?from=sub-3-1#bulk-boundary">bulk-boundary correspondence</a>
-                  mandates Dirac surface states with locked opposite spin-momentum helicities.
+                  Surface states are protected by topology and, in many cases, time-reversal
+                  symmetry. Their surface states are relatively resistant to certain types of
+                  scattering. This protection helps maintain conducting behaviour even in the
+                  presence of some impurities and defects.
                 </p>
-                <p class="z2-caption">
-                  <em>
-                    Schematic of surface states protected by bulk ν₀ = 1 (surface states cited from
-                    literature; bulk invariant computed via Z2Pack).
-                  </em>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">1.3 · Examples</span>
+                  <span class="mono-code">Bi₂Se₃ · HgTe</span>
+                </div>
+                <h4 class="card-subtitle">Bismuth Selenide &amp; Mercury Telluride</h4>
+                <p class="card-body">
+                  Examples: Bismuth Selenide and Mercury Telluride. These materials are important
+                  examples used to study topological insulating properties and the behaviour of
+                  conducting surface states.
                 </p>
+              </article>
+            </div>
+
+            <!-- Embedded Interactive Bi2Se3 Band Structure Explorer & 3D Quintuple Layer -->
+            <div id="bi2se3-explorer" style="padding-top: 0.75rem;">
+              <div class="subsection-head">
+                <span class="sub-index">3.1</span>
+                <h4 class="subsection-title">Bi₂Se₃ DFT &amp; Wannier90 Band Structure Explorer</h4>
               </div>
 
-              <div class="z2-profile-box">
-                <canvas
-                  id="bi2se3-profile-canvas"
-                  width="540"
-                  height="190"
-                  aria-label="2D quintuple layer bulk vs surface conduction schematic"
-                ></canvas>
+              <!-- 5-Step Computational Pipeline Bar -->
+              <div class="pipeline-bar" id="pipeline-bar" aria-label="5-step QE to Z2Pack computational workflow">
+                <!-- Populated from SITE_CONFIG.pipeline -->
+              </div>
+
+              <!-- Bi2Se3 DFT Band Structure Figure (with SOC vs. without SOC) -->
+              <div class="bands-explorer-card">
+                <div class="bands-toolbar">
+                  <div>
+                    <span class="mono-label">QUANTUM ESPRESSO DFT BAND STRUCTURE · Γ–Z–F–Γ–L</span>
+                    <div class="mono-readout">with SOC (black · inverted, ~0.33 eV gap) vs. without SOC (red)</div>
+                  </div>
+                  <span class="status-pill">PBE · Bulk Bi₂Se₃</span>
+                </div>
+
+                <figure class="bands-figure-frame">
+                  <img
+                    src="./assets/bi2se3_bands.jpg"
+                    alt="Bi2Se3 DFT electronic band structure along Gamma-Z-F-Gamma-L comparing with SOC (black) and without SOC (red)"
+                    class="bands-figure-img"
+                  />
+                  <figcaption class="z2-caption">
+                    Turning on Spin-Orbit Coupling (black) opens the characteristic inverted camel-back
+                    band structure near Γ compared to the un-inverted scalar-relativistic bands (red).
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Interactive 3D Bi2Se3 Quintuple Layer + Bulk/Surface Switch -->
+              <div class="z2-grid">
+                <div class="z2-stage-frame">
+                  <div class="z2-stage-hud">
+                    <span class="mono-label">3D QUINTUPLE LAYER (Se–Bi–Se–Bi–Se)</span>
+                    <span class="mono-code">DRAG TO ROTATE · c-AXIS ↑</span>
+                  </div>
+                  <div
+                    id="bi2se3-three-container"
+                    class="z2-three-canvas"
+                    aria-label="Interactive 3D Bi2Se3 quintuple layer ball-and-stick crystal model"
+                  ></div>
+                  <div class="z2-stage-legend">
+                    <span class="legend-chip"><span class="dot dot--amber"></span> Bi (Amber)</span>
+                    <span class="legend-chip"><span class="dot dot--cyan"></span> Se Surface</span>
+                    <span class="legend-chip"><span class="dot dot--muted"></span> Se Interior</span>
+                  </div>
+                </div>
+
+                <div class="z2-info-panel">
+                  <div class="z2-toggle-group" role="group" aria-label="Crystal phase view">
+                    <button type="button" class="z2-mode-btn is-active" id="btn-bulk-mode" data-crystal-mode="bulk">
+                      Show Bulk Insulator
+                    </button>
+                    <button type="button" class="z2-mode-btn" id="btn-surface-mode" data-crystal-mode="surface">
+                      Show Surface Conduction (ν₀ = 1)
+                    </button>
+                  </div>
+
+                  <div class="z2-mode-copy" id="z2-copy-bulk">
+                    <div class="z2-badge-row">
+                      <span class="phase-badge phase-badge--active">Bulk Gap ≈ 0.33 eV (QE + SOC)</span>
+                    </div>
+                    <p class="card-body">
+                      Bi₂Se₃ forms quintuple layers (Se–Bi–Se–Bi–Se) bound by weak van der Waals forces.
+                      Strong spin-orbit coupling inverts Bi 6p and Se 4p states at Γ while keeping the
+                      interior insulating.
+                    </p>
+                  </div>
+
+                  <div class="z2-mode-copy" id="z2-copy-surface" hidden>
+                    <div class="z2-badge-row">
+                      <span class="phase-badge phase-badge--cyan">Helical Surface States · ν₀ = 1</span>
+                    </div>
+                    <p class="card-body">
+                      At the top and bottom terminations,
+                      <a class="concept-term-link" href="./concepts.html?from=sub-3-types#bulk-boundary">bulk-boundary correspondence</a>
+                      mandates Dirac surface states with locked opposite spin-momentum helicities.
+                    </p>
+                    <p class="z2-caption">
+                      <em>
+                        Schematic of surface states protected by bulk ν₀ = 1 (surface states cited from
+                        literature; bulk invariant computed via Z2Pack).
+                      </em>
+                    </p>
+                  </div>
+
+                  <div class="z2-profile-box">
+                    <canvas
+                      id="bi2se3-profile-canvas"
+                      width="540"
+                      height="190"
+                      aria-label="2D quintuple layer bulk vs surface conduction schematic"
+                    ></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Benchmark Materials Table -->
+              <div class="table-shell">
+                <table class="materials-table">
+                  <thead id="materials-thead"></thead>
+                  <tbody id="materials-tbody"></tbody>
+                </table>
               </div>
             </div>
           </div>
 
-          <!-- Benchmark Materials Table -->
-          <div class="table-shell">
-            <table class="materials-table">
-              <thead id="materials-thead"></thead>
-              <tbody id="materials-tbody"></tbody>
-            </table>
+          <!-- 2. Weyl Semimetals -->
+          <div class="types-panel" data-type-panel="weyl" hidden>
+            <div class="subsection-head">
+              <span class="sub-index">3.2</span>
+              <h4 class="subsection-title">
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-types#weyl-semimetals">Weyl Semimetals</a>
+              </h4>
+            </div>
+            <div class="type-points-grid">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">2.1 · Momentum Nodes</span>
+                  <span class="mono-code">Opposite Chiralities</span>
+                </div>
+                <h5 class="card-subtitle">Weyl Points</h5>
+                <p class="card-body">
+                  Contain special band-crossing points called Weyl points. Weyl semimetals have
+                  electronic energy bands that meet at specific points in momentum space. These
+                  points are known as Weyl points and are associated with opposite chiralities.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">2.2 · Dispersion</span>
+                  <span class="mono-code">Massless Fermions</span>
+                </div>
+                <h5 class="card-subtitle">Cone-Like Dispersion</h5>
+                <p class="card-body">
+                  Electrons near these points behave like massless particles in the ideal Weyl
+                  description. Near a Weyl point, the energy bands form a cone-like structure. The
+                  electrons behave as massless Weyl fermions, meaning they have zero effective mass
+                  in the ideal description near these points.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">2.3 · Surface States</span>
+                  <span class="mono-code">Open Arcs</span>
+                </div>
+                <h5 class="card-subtitle">
+                  <a class="concept-term-link" href="./concepts.html?from=sub-3-types#weyl-semimetals">Fermi Arcs</a>
+                </h5>
+                <p class="card-body">
+                  Exhibit special surface states called Fermi arcs. Fermi arcs are unusual surface
+                  states that connect the surface projections of Weyl points with opposite
+                  chirality. They are an important feature that distinguishes Weyl semimetals from
+                  ordinary electronic materials.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 3. Dirac Semimetals -->
+          <div class="types-panel" data-type-panel="dirac" hidden>
+            <div class="subsection-head">
+              <span class="sub-index">3.3</span>
+              <h4 class="subsection-title">Dirac Semimetals</h4>
+            </div>
+            <div class="type-points-grid">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">3.1 · Band Crossings</span>
+                  <span class="mono-code">Dirac Points</span>
+                </div>
+                <h5 class="card-subtitle">Protected Dirac Crossings</h5>
+                <p class="card-body">
+                  Possess electronic band crossings known as Dirac points. In Dirac semimetals,
+                  electronic energy bands meet at specific points called Dirac points. These points
+                  produce unusual electronic structures that are different from those of conventional
+                  semiconductors.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">3.2 · Transport</span>
+                  <span class="mono-code">Quantum Transport</span>
+                </div>
+                <h5 class="card-subtitle">Distinctive Charge Transport</h5>
+                <p class="card-body">
+                  Exhibit unusual electronic transport properties. Their electronic structure can
+                  lead to distinctive charge transport behaviour, making them interesting materials
+                  for studying quantum electronic phenomena.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">3.3 · Research Platform</span>
+                  <span class="mono-code">Future Electronics</span>
+                </div>
+                <h5 class="card-subtitle">Quantum Electronic Candidates</h5>
+                <p class="card-body">
+                  Important candidates for studying advanced quantum electronic behaviour. Dirac
+                  semimetals provide a platform for investigating the relationship between
+                  electronic band structures and quantum properties, with potential relevance to
+                  future electronic technologies.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 4. Topological Superconductors -->
+          <div class="types-panel" data-type-panel="super" hidden>
+            <div class="subsection-head">
+              <span class="sub-index">3.4</span>
+              <h4 class="subsection-title">Topological Superconductors</h4>
+            </div>
+            <div class="type-points-grid">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">4.1 · Hybrid Phase</span>
+                  <span class="mono-code">SC + Topology</span>
+                </div>
+                <h5 class="card-subtitle">Topological Superconductivity</h5>
+                <p class="card-body">
+                  Combine superconductivity with non-trivial topological properties. These materials
+                  exhibit superconducting behaviour along with special topological characteristics.
+                  This combination makes them an important area of research in quantum materials.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">4.2 · Boundary Modes</span>
+                  <span class="mono-code">Majorana Modes</span>
+                </div>
+                <h5 class="card-subtitle">Majorana Fermions</h5>
+                <p class="card-body">
+                  May support Majorana fermions. Certain topological superconductors are predicted to
+                  support Majorana fermions at their boundaries or defects. These particles have
+                  attracted considerable interest because of their unusual quantum properties.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">4.3 · Qubits</span>
+                  <span class="mono-code">Fault Tolerance</span>
+                </div>
+                <h5 class="card-subtitle">Quantum Computing Applications</h5>
+                <p class="card-body">
+                  Being investigated for quantum computing applications. Their potential ability to
+                  support more stable quantum information makes them promising candidates for future
+                  quantum computing technologies.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 5. Higher-Order Topological Materials -->
+          <div class="types-panel" data-type-panel="hoti" hidden>
+            <div class="subsection-head">
+              <span class="sub-index">3.5</span>
+              <h4 class="subsection-title">Higher-Order Topological Materials</h4>
+            </div>
+            <div class="type-points-grid type-points-grid--two">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">5.1 · Boundaries</span>
+                  <span class="mono-code">Hinges &amp; Corners</span>
+                </div>
+                <h5 class="card-subtitle">Lower-Dimensional Boundary States</h5>
+                <p class="card-body">
+                  Support conducting states at lower-dimensional boundaries, such as corners and
+                  hinges. Unlike conventional topological materials, where conducting states are
+                  generally found along surfaces or edges, higher-order topological materials can
+                  support conducting states at corners or hinges.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">5.2 · Extension</span>
+                  <span class="mono-code">d − 2 / d − 3 Modes</span>
+                </div>
+                <h5 class="card-subtitle">Extending Surface &amp; Edge Conduction</h5>
+                <p class="card-body">
+                  Extend the concept of topological surface and edge conduction. They demonstrate
+                  that topological conduction is not limited to ordinary surfaces and edges.
+                  Instead, it can also appear at boundaries of even lower dimensions.
+                </p>
+              </article>
+            </div>
           </div>
         </div>
         <!-- /CONTENT SLOT: 3.1_BI2SE3_CASE_STUDY -->
-
-        <!-- 3.2 & 3.3 Other Topological Classes (Literature Coverage Slots) -->
-        <div class="split-grid">
-          <!-- CONTENT SLOT: 3.2_WEYL -->
-          <article id="sub-3-2" class="concept-card" data-subsection="03 · Types &amp; Materials › 3.2 Weyl &amp; Dirac Semimetals">
-            <div class="card-top">
-              <span class="phase-badge">3.2 · Literature Coverage</span>
-              <span class="mono-code">Weyl Nodes · Fermi Arcs</span>
-            </div>
-            <h3 class="card-title">
-              <a class="concept-term-link" href="./concepts.html?from=sub-3-2#weyl-semimetals">Weyl &amp; Dirac Semimetals</a>
-            </h3>
-            <p class="card-body">
-              In gapless 3D topological semimetals (e.g., TaAs, Cd₃As₂), conduction and valence bands
-              touch at isolated 3D Weyl or Dirac nodes. Breaking inversion or time-reversal symmetry
-              splits Dirac points into chiral Weyl pairs connected by open
-              <a class="concept-term-link" href="./concepts.html?from=sub-3-2#weyl-semimetals"><strong>Fermi arcs</strong></a>
-              on the surface.
-            </p>
-            <p class="stage-note">Placeholder Slot: Drop TaAs / Cd₃As₂ literature diagrams or Fermi-arc schematics here.</p>
-          </article>
-          <!-- /CONTENT SLOT: 3.2_WEYL -->
-
-          <!-- CONTENT SLOT: 3.3_SUPERCONDUCTORS -->
-          <article id="sub-3-3" class="concept-card" data-subsection="03 · Types &amp; Materials › 3.3 Topological Superconductors">
-            <div class="card-top">
-              <span class="phase-badge">3.3 · Literature Coverage</span>
-              <span class="mono-code">Majorana Zero Modes</span>
-            </div>
-            <h3 class="card-title">Topological Superconductors</h3>
-            <p class="card-body">
-              Pairing a topological insulator surface with a conventional s-wave superconductor
-              induces effective chiral p-wave superconductivity—hosting zero-energy
-              <strong>Majorana bound states</strong> inside vortex cores and at nanowire ends.
-            </p>
-            <p class="stage-note">Placeholder Slot: Drop proximity-effect or Majorana braiding schematics here.</p>
-          </article>
-          <!-- /CONTENT SLOT: 3.3_SUPERCONDUCTORS -->
-        </div>
       </div>
     </section>
 
@@ -737,235 +1285,293 @@
               <h2 id="sec04-heading" class="display-title">Applications</h2>
             </div>
           </div>
+          <p class="section-lead">
+            Topological materials have the potential to improve the performance and efficiency of
+            several modern technologies. Their unusual electrical, magnetic and quantum properties
+            make them promising for future electronic and energy-related applications.
+          </p>
 
           <nav class="subnav-pills" aria-label="Section 04 subsections">
-            <a href="#sub-4-advantages" class="subnav-pill" data-scroll-to="#sub-4-advantages">4.0 Key Advantages</a>
             <a href="#sub-4-1" class="subnav-pill" data-scroll-to="#sub-4-1">4.1 Low-Power Electronics</a>
             <a href="#sub-4-2" class="subnav-pill" data-scroll-to="#sub-4-2">4.2 Spintronics</a>
-            <a href="#sub-4-3" class="subnav-pill" data-scroll-to="#sub-4-3">4.3 Sensors &amp; Quantum Computing</a>
+            <a href="#sub-4-3" class="subnav-pill" data-scroll-to="#sub-4-3">4.3 Quantum Computing</a>
+            <a href="#sub-4-4" class="subnav-pill" data-scroll-to="#sub-4-4">4.4 Photonic Technology</a>
+            <a href="#sub-4-5" class="subnav-pill" data-scroll-to="#sub-4-5">4.5 Other Applications</a>
           </nav>
         </header>
 
-        <!-- 4.0 Advantages of Topological Materials -->
-        <!-- CONTENT SLOT: 4.0_KEY_ADVANTAGES -->
-        <div
-          id="sub-4-advantages"
-          class="subsection-block advantages-block"
-          data-subsection="04 · Applications › Advantages of Topological Materials"
-        >
-          <div class="subsection-head">
-            <span class="sub-index">ADV</span>
-            <h3 class="subsection-title">Advantages of Topological Materials</h3>
+        <div class="subsection-head-row apps-tabs-bar">
+          <span class="mono-label">5 APPLICATION DOMAINS</span>
+          <div class="stage-pills" role="tablist" aria-label="Filter application domains">
+            <button type="button" class="stage-pill is-active" data-app-tab="all" aria-pressed="true">
+              All Applications
+            </button>
+            <button type="button" class="stage-pill" data-app-tab="low-power" aria-pressed="false">
+              Low-Power Electronics
+            </button>
+            <button type="button" class="stage-pill" data-app-tab="spintronics" aria-pressed="false">
+              Spintronics
+            </button>
+            <button type="button" class="stage-pill" data-app-tab="quantum" aria-pressed="false">
+              Quantum Computing
+            </button>
+            <button type="button" class="stage-pill" data-app-tab="photonics" aria-pressed="false">
+              Photonic Technology
+            </button>
+            <button type="button" class="stage-pill" data-app-tab="other" aria-pressed="false">
+              Other Applications
+            </button>
           </div>
+        </div>
 
-          <div class="advantages-bento" id="advantages-bento-grid">
-            <article
-              class="advantage-card advantage-card--featured"
-              tabindex="0"
-              aria-pressed="false"
-            >
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-                  </svg>
-                </span>
-                <span class="mono-index">01 · FEATURED</span>
-              </div>
-              <h4 class="advantage-title">Topologically Protected Surface States</h4>
-              <p class="advantage-desc">
-                Topological materials possess special conducting states along their surfaces or edges
-                while their bulk may remain electrically insulating. These surface states are
-                protected by the material's topological properties, making them relatively resistant
-                to defects, impurities and small disturbances. This allows electrical current to
-                flow along the boundaries even when imperfections are present in the material.
+        <!-- 4.1 Low-Power Electronics -->
+        <article
+          id="sub-4-1"
+          class="applications-panel"
+          data-app-panel="low-power"
+          data-subsection="04 · Applications › 4.1 Low-Power Electronics"
+        >
+          <div class="applications-panel-head">
+            <div class="subsection-head" style="margin-bottom: 0;">
+              <span class="sub-index">4.1</span>
+              <h3 class="subsection-title">Low-Power Electronics</h3>
+            </div>
+            <span class="status-pill">Interconnects &amp; Logic</span>
+          </div>
+          <div class="app-points-grid">
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Development of topological transistors with reduced switching energy</em>
+              </h4>
+              <p class="app-subcard-body">
+                Topological transistors use the conducting properties of surface or edge states to
+                control electrical current. Researchers are exploring how these devices could switch
+                between conducting and non-conducting states while consuming less energy.
               </p>
-            </article>
-
-            <article class="advantage-card" tabindex="0" aria-pressed="false">
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="mono-index">02</span>
-              </div>
-              <h4 class="advantage-title">High Electrical Conductivity</h4>
-              <p class="advantage-desc">
-                Topological materials can exhibit high electrical conductivity along their surfaces
-                due to their unique electronic band structures. In topological insulators, electrons
-                can move along the conducting surface states while the bulk remains insulating. This
-                property makes them promising for developing efficient electronic devices and
-                reducing unwanted electrical losses.
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Potential use in low-resistance nanoscale interconnections</em>
+              </h4>
+              <p class="app-subcard-body">
+                Topological materials are being investigated as possible interconnection materials in
+                nanoscale electronic circuits. Their favourable transport properties could help reduce
+                resistance-related losses and improve signal transmission.
               </p>
-            </article>
-
-            <article class="advantage-card" tabindex="0" aria-pressed="false">
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M5 17c3.5-8 10.5-8 14 0M7 7h10" stroke-linecap="round" />
-                  </svg>
-                </span>
-                <span class="mono-index">03</span>
-              </div>
-              <h4 class="advantage-title">Unique Quantum Transport Properties</h4>
-              <p class="advantage-desc">
-                Topological materials exhibit unusual electron transport behaviour due to their
-                special electronic structures. Phenomena such as quantum Hall effects and chiral
-                transport can occur in these materials. These properties provide opportunities for
-                developing advanced electronic devices and studying quantum mechanical behaviour.
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>More efficient charge transport for future logic and memory circuits</em>
+              </h4>
+              <p class="app-subcard-body">
+                Their protected conducting states can suppress certain types of scattering,
+                potentially allowing more efficient charge transport. This could be useful in
+                developing future logic and memory devices with improved energy efficiency.
               </p>
-            </article>
+            </div>
+          </div>
+        </article>
 
-            <article class="advantage-card" tabindex="0" aria-pressed="false">
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M4 12h15m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="mono-index">04</span>
-              </div>
-              <h4 class="advantage-title">High Carrier Mobility and Efficient Charge Transport</h4>
-              <p class="advantage-desc">
-                Certain topological materials possess high carrier mobility, allowing electrons and
-                holes to move efficiently through the material. Their unique electronic band
-                structures can support rapid charge transport. This makes them useful candidates for
-                high-speed electronic applications and devices that require efficient movement of
-                electrical charges.
+        <!-- 4.2 Spintronics -->
+        <article
+          id="sub-4-2"
+          class="applications-panel"
+          data-app-panel="spintronics"
+          data-subsection="04 · Applications › 4.2 Spintronics"
+        >
+          <div class="applications-panel-head">
+            <div class="subsection-head" style="margin-bottom: 0;">
+              <span class="sub-index">4.2</span>
+              <h3 class="subsection-title">Spintronics</h3>
+            </div>
+            <span class="status-pill">Spin Currents · SOT-MRAM</span>
+          </div>
+          <div class="app-points-grid">
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Efficient conversion of electrical currents into spin currents</em>
+              </h4>
+              <p class="app-subcard-body">
+                Spin-momentum locking allows the movement of electrons to be associated with their
+                spin orientation. This property can help convert electrical currents into spin
+                currents, which are important for spin-based electronic technologies.
               </p>
-            </article>
-
-            <article class="advantage-card" tabindex="0" aria-pressed="false">
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 4v10m0 0a3 3 0 100 6 3 3 0 000-6zm5-7l2-2m-14 0l2 2" stroke-linecap="round" />
-                  </svg>
-                </span>
-                <span class="mono-index">05</span>
-              </div>
-              <h4 class="advantage-title">Thermoelectric Properties</h4>
-              <p class="advantage-desc">
-                Topological materials exhibit interesting thermoelectric transport properties,
-                allowing them to convert temperature differences into electrical energy. Their
-                electronic structure can influence thermopower and other thermoelectric parameters.
-                This makes them potential candidates for energy harvesting, waste-heat recovery and
-                thermoelectric devices.
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Development of energy-efficient magnetic memory</em>
+              </h4>
+              <p class="app-subcard-body">
+                Topological materials are being studied for their ability to generate spin currents
+                efficiently. These currents can be used to control magnetic states while potentially
+                reducing the energy required for memory operations.
               </p>
-            </article>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Potential applications in Spin-Orbit Torque Magnetic RAM (SOT-MRAM)</em>
+              </h4>
+              <p class="app-subcard-body">
+                SOT-MRAM uses spin-orbit torque to switch the magnetic state of a memory device.
+                Topological materials could act as efficient sources of spin currents, making them
+                promising candidates for future magnetic memory technologies.
+              </p>
+            </div>
+          </div>
+        </article>
 
-            <article class="advantage-card advantage-card--wide" tabindex="0" aria-pressed="false">
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="12" r="3" />
-                    <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)" />
-                    <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)" />
-                  </svg>
-                </span>
-                <span class="mono-index">06</span>
-              </div>
-              <h4 class="advantage-title">Potential for Quantum Computing</h4>
-              <p class="advantage-desc">
-                Topological materials provide a platform for studying unusual quantum states and
-                protected electronic behaviour. Higher-order topological materials can support special
-                conducting states at corners and edges. These properties are being explored for
-                quantum information processing and the development of more stable quantum
+        <!-- 4.3 Quantum Computing -->
+        <article
+          id="sub-4-3"
+          class="applications-panel"
+          data-app-panel="quantum"
+          data-subsection="04 · Applications › 4.3 Quantum Computing"
+        >
+          <div class="applications-panel-head">
+            <div class="subsection-head" style="margin-bottom: 0;">
+              <span class="sub-index">4.3</span>
+              <h3 class="subsection-title">Quantum Computing</h3>
+            </div>
+            <span class="status-pill">Majorana Qubits</span>
+          </div>
+          <div class="app-points-grid">
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Topological superconductors may support Majorana fermions</em>
+              </h4>
+              <p class="app-subcard-body">
+                Certain topological superconductors are predicted to support special particles called
+                Majorana fermions. These particles are particularly interesting because of their
+                unusual quantum properties.
+              </p>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Majorana fermions are being investigated for their potential use in more stable quantum bits (qubits)</em>
+              </h4>
+              <p class="app-subcard-body">
+                Majorana fermions could potentially be used to encode quantum information in a way
+                that is less sensitive to certain external disturbances. This makes them an
+                important research direction for improving quantum information stability.
+              </p>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Potential contribution to more reliable quantum information processing</em>
+              </h4>
+              <p class="app-subcard-body">
+                By exploring topological states, researchers hope to develop quantum computing systems
+                that can preserve information more reliably and reduce the effects of unwanted
+                disturbances.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4.4 Photonic Technology -->
+        <article
+          id="sub-4-4"
+          class="applications-panel"
+          data-app-panel="photonics"
+          data-subsection="04 · Applications › 4.4 Photonic Technology"
+        >
+          <div class="applications-panel-head">
+            <div class="subsection-head" style="margin-bottom: 0;">
+              <span class="sub-index">4.4</span>
+              <h3 class="subsection-title">Photonic Technology</h3>
+            </div>
+            <span class="status-pill">Optical Circuits &amp; Lasers</span>
+          </div>
+          <div class="app-points-grid">
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Development of optical circuits and photonic chips</em>
+              </h4>
+              <p class="app-subcard-body">
+                Topological properties can also be applied to the movement of light. Topological
+                photonic structures are being explored for developing optical circuits and compact
+                photonic devices.
+              </p>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Transmission of light around sharp corners and imperfections with reduced scattering</em>
+              </h4>
+              <p class="app-subcard-body">
+                Certain topological photonic structures allow light to travel along specific paths,
+                even when the structures contain bends or imperfections. This can help maintain
+                more reliable light transmission.
+              </p>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Potential applications in optical communication and laser technology</em>
+              </h4>
+              <p class="app-subcard-body">
+                These properties could be useful in optical communication systems, photonic chips and
+                laser devices, where reliable transmission of light is important.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4.5 Other Applications -->
+        <article
+          id="sub-4-5"
+          class="applications-panel"
+          data-app-panel="other"
+          data-subsection="04 · Applications › 4.5 Other Applications"
+        >
+          <div class="applications-panel-head">
+            <div class="subsection-head" style="margin-bottom: 0;">
+              <span class="sub-index">4.5</span>
+              <h3 class="subsection-title">Other Applications</h3>
+            </div>
+            <span class="status-pill">THz · Thermoelectrics · Sensors · Catalysis</span>
+          </div>
+          <div class="app-points-grid app-points-grid--four">
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Terahertz communication and sensing</em>
+              </h4>
+              <p class="app-subcard-body">
+                Topological structures are being explored for terahertz technologies. Their ability
+                to guide electromagnetic waves along specific paths could be useful in communication
+                and sensing applications.
+              </p>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Thermoelectric energy conversion and waste-heat recovery</em>
+              </h4>
+              <p class="app-subcard-body">
+                Certain topological materials exhibit interesting thermoelectric properties, allowing
+                temperature differences to be converted into electrical energy. This creates
+                opportunities for recovering useful energy from waste heat.
+              </p>
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Advanced magnetic-field sensors</em>
+              </h4>
+              <p class="app-subcard-body">
+                Their unusual electronic and magnetic properties make topological materials
+                interesting candidates for developing sensitive magnetic-field detection
                 technologies.
               </p>
-            </article>
-
-            <article class="advantage-card advantage-card--wide" tabindex="0" aria-pressed="false">
-              <div class="advantage-card-top">
-                <span class="advantage-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M9 3h6m-4 0v5l-4.5 7.5A2 2 0 008.2 19h7.6a2 2 0 001.7-3.5L13 8V3" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="mono-index">07</span>
-              </div>
-              <h4 class="advantage-title">Improved Catalytic Performance</h4>
-              <p class="advantage-desc">
-                Certain topological materials can improve catalytic reactions because of their
-                electrical conductivity, surface electronic states and efficient electron transfer.
-                They have been investigated for hydrogen production, oxygen production and carbon
-                dioxide reduction. Their electronic properties can help improve the interaction
-                between catalyst surfaces and reacting molecules.
+            </div>
+            <div class="app-subcard">
+              <h4 class="app-subcard-title">
+                <em>Catalysis for hydrogen production and carbon dioxide reduction</em>
+              </h4>
+              <p class="app-subcard-body">
+                Topological materials are being investigated for their potential role in catalytic
+                processes. Their electronic properties may help improve electron transfer during
+                chemical reactions involved in hydrogen production and carbon dioxide reduction.
               </p>
-            </article>
+            </div>
           </div>
-
-          <details class="references-drawer advantages-references" id="sec04-references">
-            <summary class="references-summary">
-              <span>[References] · Section 04 Advantages</span>
-              <span class="mono-code">Expand ▾</span>
-            </summary>
-            <ol class="references-list">
-              <li>
-                <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202100106" target="_blank" rel="noopener noreferrer">
-                  https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202100106
-                </a>
-              </li>
-              <li>
-                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9565853/#B3-nanomaterials-12-03522" target="_blank" rel="noopener noreferrer">
-                  https://pmc.ncbi.nlm.nih.gov/articles/PMC9565853/#B3-nanomaterials-12-03522
-                </a>
-              </li>
-            </ol>
-          </details>
-        </div>
-        <!-- /CONTENT SLOT: 4.0_KEY_ADVANTAGES -->
-
-        <div class="outlook-grid">
-          <!-- CONTENT SLOT: 4.1_LOW_POWER -->
-          <article id="sub-4-1" class="outlook-card" data-subsection="04 · Applications › 4.1 Low-Power Electronics">
-            <div class="outlook-card-top">
-              <span class="mono-index">4.1</span>
-              <span class="status-pill">E_gap &gt; 10 k_B T</span>
-            </div>
-            <h3 class="card-title">Low-Power Electronics</h3>
-            <p class="card-body">
-              Bi₂Se₃'s ~0.33 eV bulk gap exceeds room-temperature thermal energy
-              (\(k_B T \approx 26\text{ meV}\)) by more than 10×, keeping the interior insulating
-              while suppressed 180° backscattering cuts interconnect Joule heating.
-            </p>
-          </article>
-          <!-- /CONTENT SLOT: 4.1_LOW_POWER -->
-
-          <!-- CONTENT SLOT: 4.2_SPINTRONICS -->
-          <article id="sub-4-2" class="outlook-card" data-subsection="04 · Applications › 4.2 Spintronics">
-            <div class="outlook-card-top">
-              <span class="mono-index">4.2</span>
-              <span class="status-pill">Edelstein · SOT</span>
-            </div>
-            <h3 class="card-title">Spintronics</h3>
-            <p class="card-body">
-              Because spin is locked perpendicular to momentum, passing an unpolarized charge current
-              along a TI surface generates massive net spin accumulation (Edelstein effect) for
-              low-energy spin-orbit torque (SOT) MRAM switching.
-            </p>
-          </article>
-          <!-- /CONTENT SLOT: 4.2_SPINTRONICS -->
-
-          <!-- CONTENT SLOT: 4.3_QUANTUM_SENSORS -->
-          <article id="sub-4-3" class="outlook-card" data-subsection="04 · Applications › 4.3 Sensors &amp; Quantum Computing">
-            <div class="outlook-card-top">
-              <span class="mono-index">4.3</span>
-              <span class="status-pill">Next-Gen Qubits</span>
-            </div>
-            <h3 class="card-title">Sensors &amp; Quantum Computing</h3>
-            <p class="card-body">
-              Topological surface states offer high sensitivity for THz/infrared photodetection and
-              magnetic sensing, while TI–superconductor hybrids provide a platform for
-              fault-tolerant Majorana qubits.
-            </p>
-            <p class="stage-note">Placeholder Slot: Add target device benchmarks or qubit schematics.</p>
-          </article>
-          <!-- /CONTENT SLOT: 4.3_QUANTUM_SENSORS -->
-        </div>
+        </article>
       </div>
     </section>
 
@@ -987,314 +1593,176 @@
               <div class="section-meta">
                 <span class="mono-index">SECTION 05 / 06</span>
                 <span class="meta-divider">/</span>
-                <span class="mono-tag">Limitations and possibilities</span>
+                <span class="mono-tag">Drawbacks and Limitations</span>
               </div>
               <h2 id="sec05-heading" class="display-title">Challenges &amp; Future</h2>
             </div>
           </div>
+          <p class="section-lead">
+            Despite their promising properties, topological materials face several challenges that
+            must be addressed before widespread commercial use. These limitations mainly involve
+            material quality, fabrication, stability and practical device development.
+          </p>
 
           <nav class="subnav-pills" aria-label="Section 05 subsections">
-            <a href="#sub-5-1" class="subnav-pill" data-scroll-to="#sub-5-1">5.1 Material Challenges</a>
+            <a href="#sub-5-1" class="subnav-pill" data-scroll-to="#sub-5-1">5.1 Drawbacks &amp; Challenges</a>
             <a href="#sub-5-2" class="subnav-pill" data-scroll-to="#sub-5-2">5.2 Computational Scope</a>
-            <a href="#sub-5-3" class="subnav-pill" data-scroll-to="#sub-5-3">5.3 Future Outlook</a>
           </nav>
         </header>
 
-        <!-- 5.1 Challenges -->
+        <!-- 5.1 Drawbacks & Limitations -->
         <!-- CONTENT SLOT: 5.1_FABRICATION_CHALLENGES -->
-        <div id="sub-5-1" class="subsection-block" data-subsection="05 · Challenges &amp; Future › 5.1 Challenges">
-          <div class="subsection-head-row">
-            <div class="subsection-head">
-              <span class="sub-index">5.1</span>
-              <h3 class="subsection-title">Challenges</h3>
-            </div>
-
-            <div class="stage-pills" role="tablist" aria-label="Challenge categories">
-              <button type="button" class="stage-pill is-active" data-challenge-filter="all" aria-pressed="true">
-                All Challenges
-              </button>
-              <button type="button" class="stage-pill" data-challenge-filter="part-a" aria-pressed="false">
-                Part A · General &amp; Device (8)
-              </button>
-              <button type="button" class="stage-pill" data-challenge-filter="part-b" aria-pressed="false">
-                Part B · Bi₂Se₃ / Bi₂Te₃ (4)
-              </button>
-            </div>
+        <div id="sub-5-1" class="subsection-block" data-subsection="05 · Challenges &amp; Future › 5.1 Drawbacks &amp; Limitations">
+          <div class="subsection-head">
+            <span class="sub-index">5.1</span>
+            <h3 class="subsection-title">Drawbacks &amp; Material Challenges</h3>
           </div>
 
-          <!-- Part A — General & Device Challenges -->
-          <div class="challenges-subpart" data-challenge-part="part-a">
-            <div class="challenges-subhead">
-              <h4 class="challenges-subhead-title">Part A — General &amp; Device Challenges</h4>
-              <span class="mono-code">8 Core Challenges</span>
-            </div>
-
-            <div class="challenges-grid">
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <circle cx="12" cy="12" r="8" />
-                        <circle cx="9.5" cy="10" r="1.4" fill="currentColor" />
-                        <circle cx="14.5" cy="14" r="1.4" fill="currentColor" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">01</span>
-                  </div>
+          <div class="challenges-grid challenges-grid--seven">
+            <article class="challenge-card">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="12" r="8" />
+                      <circle cx="9.5" cy="10" r="1.4" fill="currentColor" />
+                      <circle cx="14.5" cy="14" r="1.4" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">01</span>
                 </div>
-                <h5 class="challenge-title">Defects and Impurities</h5>
-                <p class="challenge-desc">
-                  Structural defects and impurities can increase unwanted electrical conduction
-                  through the bulk, reducing the contribution of the desired surface states.
-                </p>
-              </article>
+              </div>
+              <h4 class="challenge-title">Defects and Impurities</h4>
+              <p class="challenge-desc">
+                Structural defects can cause unwanted electrical conduction through the bulk,
+                reducing the effectiveness of surface states. Although topological surface states are
+                protected against certain disturbances, this protection is not absolute. Defects and
+                impurities can introduce additional conducting paths through the bulk, making it
+                difficult to maintain the desired surface-dominated electrical behaviour.
+              </p>
+            </article>
 
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M4 16h16M4 12h16M4 8h16" stroke-linecap="round" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">02</span>
-                  </div>
+            <article class="challenge-card">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 16h16M4 12h16M4 8h16" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">02</span>
                 </div>
-                <h5 class="challenge-title">Difficulty in Fabrication</h5>
-                <p class="challenge-desc">
-                  Producing high-quality topological thin films requires precise control over growth
-                  conditions, substrate materials and material composition.
-                </p>
-              </article>
+              </div>
+              <h4 class="challenge-title">Fabrication Difficulties</h4>
+              <p class="challenge-desc">
+                Producing high-quality thin films requires precise control over growth conditions
+                and material composition. Even small changes during the fabrication process can
+                affect the electronic properties of the material. Producing thin films with the
+                required structure and quality therefore remains a major challenge.
+              </p>
+            </article>
 
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M5 12h14M12 5v14" stroke-linecap="round" />
-                        <circle cx="12" cy="12" r="5" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">03</span>
-                  </div>
+            <article class="challenge-card">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M5 12h14M12 5v14" stroke-linecap="round" />
+                      <circle cx="12" cy="12" r="5" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">03</span>
                 </div>
-                <h5 class="challenge-title">Maintaining Surface States</h5>
-                <p class="challenge-desc">
-                  Preserving topologically protected surface states while controlling the material's
-                  magnetic and electronic properties remains challenging.
-                </p>
-              </article>
+              </div>
+              <h4 class="challenge-title">Surface-State Maintenance</h4>
+              <p class="challenge-desc">
+                Preserving clean and stable conducting surface states remains challenging. The
+                conducting surface states are one of the main advantages of topological materials.
+                However, unwanted bulk conductivity and surface imperfections can interfere with
+                their performance.
+              </p>
+            </article>
 
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <circle cx="9" cy="12" r="4" />
-                        <circle cx="15" cy="12" r="4" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">04</span>
-                  </div>
+            <article class="challenge-card challenge-card--wide">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 4v10m0 0a3 3 0 100 6 3 3 0 000-6z" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">04</span>
                 </div>
-                <h5 class="challenge-title">Limited Understanding</h5>
-                <p class="challenge-desc">
-                  The exact mechanisms behind certain properties, such as enhanced catalytic activity
-                  and interactions between surface and bulk electrons, are not fully understood.
-                </p>
-              </article>
+              </div>
+              <h4 class="challenge-title">Temperature Sensitivity</h4>
+              <p class="challenge-desc">
+                Certain topological and magnetic properties depend on temperature. Changes in
+                temperature can influence the stability of certain electronic and magnetic
+                properties. This can affect how reliably a material performs under different operating
+                conditions.
+              </p>
+            </article>
 
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 4v10m0 0a3 3 0 100 6 3 3 0 000-6z" stroke-linecap="round" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">05</span>
-                  </div>
+            <article class="challenge-card challenge-card--wide">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">05</span>
                 </div>
-                <h5 class="challenge-title">Temperature Sensitivity</h5>
-                <p class="challenge-desc">
-                  Some topological and magnetic properties depend on temperature, which can limit
-                  their operation under practical conditions.
-                </p>
-              </article>
+              </div>
+              <h4 class="challenge-title">Material Stability</h4>
+              <p class="challenge-desc">
+                Environmental and chemical conditions can affect surface properties and performance.
+                Maintaining the required material properties over time is important for practical
+                applications. Changes in the surrounding environment can affect the quality and
+                stability of the material.
+              </p>
+            </article>
 
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M4 17l5-5 4 4 7-9" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">06</span>
-                  </div>
+            <article class="challenge-card challenge-card--wide">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 17l5-5 4 4 7-9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">06</span>
                 </div>
-                <h5 class="challenge-title">Controlling Topological Phase Transitions</h5>
-                <p class="challenge-desc">
-                  Changing the electronic properties using external electric fields, magnetic fields
-                  or doping requires careful control to achieve the desired phase.
-                </p>
-              </article>
+              </div>
+              <h4 class="challenge-title">Phase Transition Control</h4>
+              <p class="challenge-desc">
+                Controlling electronic properties through electric fields, magnetic fields and doping
+                requires careful experimentation. Topological phases can depend on the material's
+                electronic structure and external conditions. Achieving the desired phase therefore
+                requires precise control over these factors.
+              </p>
+            </article>
 
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <rect x="4" y="6" width="16" height="12" rx="2" />
-                        <path d="M9 12h6" stroke-linecap="round" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">07</span>
-                  </div>
+            <article class="challenge-card challenge-card--wide">
+              <div class="challenge-card-top">
+                <div class="challenge-icon-wrap">
+                  <span class="challenge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="4" y="6" width="16" height="12" rx="2" />
+                      <path d="M9 12h6" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="mono-index">07</span>
                 </div>
-                <h5 class="challenge-title">Practical Applications</h5>
-                <p class="challenge-desc">
-                  More experimental research is required to develop reliable, efficient and
-                  commercially viable electronic devices using topological materials.
-                </p>
-              </article>
-
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">08</span>
-                  </div>
-                </div>
-                <h5 class="challenge-title">Material Stability</h5>
-                <p class="challenge-desc">
-                  Some materials may experience changes in their surface properties under harsh
-                  chemical or environmental conditions, affecting their performance.
-                </p>
-              </article>
-            </div>
-
-            <details class="references-drawer" id="sec05-part-a-refs">
-              <summary class="references-summary">
-                <span>[References] · Part A General &amp; Device Challenges</span>
-                <span class="mono-code">Expand ▾</span>
-              </summary>
-              <ol class="references-list">
-                <li>
-                  <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202100106" target="_blank" rel="noopener noreferrer">
-                    https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202100106
-                  </a>
-                </li>
-                <li>
-                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9565853/#B3-nanomaterials-12-03522" target="_blank" rel="noopener noreferrer">
-                    https://pmc.ncbi.nlm.nih.gov/articles/PMC9565853/#B3-nanomaterials-12-03522
-                  </a>
-                </li>
-              </ol>
-            </details>
-          </div>
-
-          <!-- Part B — Material-Specific Challenges (Bi2Se3 / Bi2Te3) -->
-          <div class="challenges-subpart" data-challenge-part="part-b">
-            <div class="challenges-subhead">
-              <h4 class="challenges-subhead-title">
-                Part B — Material-Specific Challenges (\(\text{Bi}_2\text{Se}_3\) / \(\text{Bi}_2\text{Te}_3\))
-              </h4>
-              <span class="mono-code">4 Material Bottlenecks</span>
-            </div>
-
-            <div class="challenges-grid challenges-grid--two-col">
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linejoin="round" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">B1</span>
-                  </div>
-                </div>
-                <h5 class="challenge-title">Bulk conductivity</h5>
-                <p class="challenge-desc">
-                  Defects in Bi2Se3 and Bi2Te3 can cause unwanted electrical conduction through the
-                  bulk, making it difficult to isolate surface-state conduction.
-                </p>
-              </article>
-
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <circle cx="12" cy="12" r="8" />
-                        <circle cx="9.5" cy="10" r="1.4" fill="currentColor" />
-                        <circle cx="14.5" cy="14" r="1.4" fill="currentColor" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">B2</span>
-                  </div>
-                </div>
-                <h5 class="challenge-title">Defect control</h5>
-                <p class="challenge-desc">
-                  Vacancies and antisite defects affect carrier concentration and the electronic
-                  properties of topological materials.
-                </p>
-              </article>
-
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">B3</span>
-                  </div>
-                </div>
-                <h5 class="challenge-title">Surface quality</h5>
-                <p class="challenge-desc">
-                  Contamination and imperfections can affect surface-state measurements, making
-                  clean sample preparation essential.
-                </p>
-              </article>
-
-              <article class="challenge-card">
-                <div class="challenge-card-top">
-                  <div class="challenge-icon-wrap">
-                    <span class="challenge-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M4 16h16M4 12h16M4 8h16" stroke-linecap="round" />
-                      </svg>
-                    </span>
-                    <span class="mono-index">B4</span>
-                  </div>
-                </div>
-                <h5 class="challenge-title">Material fabrication</h5>
-                <p class="challenge-desc">
-                  Producing thin films with consistent composition and high crystalline quality
-                  remains challenging.
-                </p>
-              </article>
-            </div>
-
-            <details class="references-drawer" id="sec05-part-b-refs">
-              <summary class="references-summary">
-                <span>[Research Papers] · Part B Material-Specific Challenges</span>
-                <span class="mono-code">Expand ▾</span>
-              </summary>
-              <ol class="references-list">
-                <li>Challenges of Topological Insulator Research: Bi2Te3 Thin Films and Magnetic Heterostructures (2020).</li>
-                <li>Progress, Advantages, and Challenges of Topological Material Catalysts (2022).</li>
-              </ol>
-            </details>
+              </div>
+              <h4 class="challenge-title">Commercialisation</h4>
+              <p class="challenge-desc">
+                Further research is needed to develop reliable, efficient and affordable devices.
+                Although topological materials have demonstrated considerable potential in research,
+                converting their properties into practical electronic devices remains challenging.
+                Improvements in fabrication, stability and device integration are still necessary.
+              </p>
+            </article>
           </div>
         </div>
         <!-- /CONTENT SLOT: 5.1_FABRICATION_CHALLENGES -->
@@ -1359,52 +1827,17 @@
           </div>
         </div>
         <!-- /CONTENT SLOT: 5.2_COMPUTATIONAL_LIMITS -->
-
-        <!-- 5.3 Future -->
-        <!-- CONTENT SLOT: 5.3_FUTURE_OUTLOOK -->
-        <div id="sub-5-3" class="subsection-block" data-subsection="05 · Challenges &amp; Future › 5.3 Future">
-          <div class="subsection-head">
-            <span class="sub-index">5.3</span>
-            <h3 class="subsection-title">Future</h3>
-          </div>
-
-          <aside class="bottleneck-callout" aria-labelledby="future-heading">
-            <div class="bottleneck-callout-top">
-              <span class="bottleneck-badge">Future Outlook</span>
-              <span class="mono-code">CECAM Topological Materials</span>
-            </div>
-            <h4 id="future-heading" class="bottleneck-title">Solving the Bulk Non-Insulating Problem</h4>
-            <p class="bottleneck-text">
-              The most distinguished feature of TIs is the existence of topological edge or surface
-              states in the bulk energy gap. The realization of above application proposals are all
-              based on the basic requirement that topological materials are insulating in the bulk and
-              only conducts on the surface or at the edge. However, most known TI materials have
-              much conducting bulk carriers. For example, the well-known material Bi2Se3 is heavily
-              defect-doped as n-type semiconductor. Up to now, the bulk non-insulating problem
-              remains unsolved despite extensive efforts involving chemical doping [8,9,17-19],
-              nanostructuring [20], and electric gating [21]. More sophisticated material growth and
-              processing methods and new high-quality TI materials are urgent to be explored.
-            </p>
-            <div class="bottleneck-ref">
-              <span>Reference:</span>
-              <a href="https://www.cecam.org/workshop-details/topological-materials-676" target="_blank" rel="noopener noreferrer">
-                https://www.cecam.org/workshop-details/topological-materials-676
-              </a>
-            </div>
-          </aside>
-        </div>
-        <!-- /CONTENT SLOT: 5.3_FUTURE_OUTLOOK -->
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 06 · SUMMARY — Key takeaways and synthesis
+         SECTION 06 · SUMMARY AND QUIZ — Conclusion & Interaction
          ====================================================================== -->
     <section
       id="section-06"
       class="section section--light section--tinted section--closing"
       data-section="6"
-      data-talk-label="06 · Summary"
+      data-talk-label="06 · Summary &amp; Quiz"
       aria-labelledby="sec06-heading"
     >
       <div class="container">
@@ -1415,31 +1848,73 @@
               <div class="section-meta">
                 <span class="mono-index">SECTION 06 / 06</span>
                 <span class="meta-divider">/</span>
-                <span class="mono-tag">Key takeaways and synthesis</span>
+                <span class="mono-tag">Conclusion &amp; Interaction</span>
               </div>
-              <h2 id="sec06-heading" class="display-title">Summary</h2>
+              <h2 id="sec06-heading" class="display-title">Summary &amp; Quiz</h2>
             </div>
           </div>
 
           <nav class="subnav-pills" aria-label="Section 06 subsections">
-            <a href="#sub-6-1" class="subnav-pill" data-scroll-to="#sub-6-1">6.1 Key Takeaways</a>
+            <a href="#sub-6-1" class="subnav-pill" data-scroll-to="#sub-6-1">6.1 Conclusion</a>
+            <a href="#sub-6-2" class="subnav-pill" data-scroll-to="#sub-6-2">6.2 Interactive Audience Quiz</a>
           </nav>
         </header>
 
-        <!-- 6.1 Key Takeaways -->
+        <!-- 6.1 Conclusion -->
         <!-- CONTENT SLOT: 6.1_KEY_TAKEAWAYS -->
-        <div id="sub-6-1" class="subsection-block" data-subsection="06 · Summary › 6.1 Key Takeaways">
+        <div id="sub-6-1" class="subsection-block" data-subsection="06 · Summary &amp; Quiz › 6.1 Conclusion">
           <div class="subsection-head">
             <span class="sub-index">6.1</span>
-            <h3 class="subsection-title">Key Takeaways</h3>
+            <h3 class="subsection-title">Conclusion</h3>
           </div>
           <div class="takeaways-panel">
-            <ul class="takeaways-list" id="takeaways-list">
-              <!-- Populated from SITE_CONFIG.summary.takeaways -->
-            </ul>
+            <blockquote class="conclusion-quote">
+              Topological materials represent an exciting development in modern materials science and
+              electronics. Their unique electronic structures, protected surface states and
+              spin-dependent properties offer opportunities for low-power electronics, spintronics,
+              photonics and quantum computing. Although challenges in fabrication, material
+              stability and bulk conductivity remain, continued research may help unlock their
+              potential in future technologies.
+            </blockquote>
           </div>
         </div>
         <!-- /CONTENT SLOT: 6.1_KEY_TAKEAWAYS -->
+
+        <!-- 6.2 Interactive Audience Quiz -->
+        <!-- CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
+        <div id="sub-6-2" class="subsection-block" data-subsection="06 · Summary &amp; Quiz › 6.2 Interactive Quiz">
+          <div class="subsection-head">
+            <span class="sub-index">6.2</span>
+            <h3 class="subsection-title">Interactive Audience Quiz</h3>
+          </div>
+
+          <div class="quiz-shell" id="quiz-shell">
+            <div class="quiz-top-bar">
+              <span class="mono-label" id="quiz-progress-label">QUESTION 1 OF 4</span>
+              <div class="quiz-score-pill" id="quiz-score-pill">Score: 0 / 4</div>
+            </div>
+
+            <h4 class="quiz-question" id="quiz-question"></h4>
+
+            <div class="quiz-options" id="quiz-options" role="radiogroup" aria-label="Quiz answer choices"></div>
+
+            <div class="quiz-feedback" id="quiz-feedback" hidden>
+              <div class="quiz-feedback-status" id="quiz-feedback-status"></div>
+              <p class="quiz-feedback-text" id="quiz-feedback-text"></p>
+            </div>
+
+            <div class="quiz-nav-bar">
+              <button type="button" class="z2-output-toggle" id="quiz-prev-btn">← Previous</button>
+              <div class="quiz-nav-right">
+                <button type="button" class="z2-output-toggle" id="quiz-reset-btn">Reset Quiz</button>
+                <button type="button" class="btn-editorial btn-editorial--dark" id="quiz-next-btn">
+                  Next Question →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
 
         <footer class="site-footer">
           <p class="mono-label" data-bind="summary.footerNote"></p>
@@ -1501,6 +1976,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 
   <!-- Modular Application Scripts -->
-  <script type="module" src="./js/main.js?v=20261207e"></script>
+  <script type="module" src="./js/main.js?v=20261208a"></script>
 </body>
 </html>

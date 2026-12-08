@@ -1,9 +1,9 @@
-import { SITE_CONFIG, SLIDE_TINTS } from "./content.config.js?v=20261207e";
+import { SITE_CONFIG, SLIDE_TINTS, QUIZ_QUESTIONS } from "./content.config.js?v=20261208a";
 import {
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
   getPropertyDiagramSVG,
-} from "./visuals.js?v=20261207e";
+} from "./visuals.js?v=20261208a";
 
 /* ============================================================================
  * 1. HYDRATE MODULAR CONTENT FROM SITE_CONFIG
@@ -626,47 +626,184 @@ async function setupBi2Se3Visualizers() {
 }
 
 /* ============================================================================
- * 7. SECTION 04 ADVANTAGE & SECTION 05.1 CHALLENGE INTERACTIVE CARDS
+ * 7. INTERACTIVE AUDIENCE QUIZ (SECTION 06 · 6.2)
  * ============================================================================ */
-function setupAdvantageCards() {
-  const cards = document.querySelectorAll("#advantages-bento-grid .advantage-card");
-  if (!cards.length) return;
+function setupQuiz() {
+  const progressLabel = document.getElementById("quiz-progress-label");
+  const scorePill = document.getElementById("quiz-score-pill");
+  const questionEl = document.getElementById("quiz-question");
+  const optionsEl = document.getElementById("quiz-options");
+  const feedbackEl = document.getElementById("quiz-feedback");
+  const feedbackStatus = document.getElementById("quiz-feedback-status");
+  const feedbackText = document.getElementById("quiz-feedback-text");
+  const prevBtn = document.getElementById("quiz-prev-btn");
+  const nextBtn = document.getElementById("quiz-next-btn");
+  const resetBtn = document.getElementById("quiz-reset-btn");
 
-  const toggleHighlight = (card) => {
-    const nextState = !card.classList.contains("is-highlighted");
-    card.classList.toggle("is-highlighted", nextState);
-    card.setAttribute("aria-pressed", String(nextState));
-  };
+  if (!questionEl || !optionsEl || !QUIZ_QUESTIONS.length) return;
 
-  cards.forEach((card) => {
-    card.addEventListener("click", () => toggleHighlight(card));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleHighlight(card);
-      }
+  let qIndex = 0;
+  const selections = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+  function getScore() {
+    return selections.reduce(
+      (sum, sel, idx) => sum + (sel === QUIZ_QUESTIONS[idx].answerIndex ? 1 : 0),
+      0
+    );
+  }
+
+  function renderQuiz() {
+    const q = QUIZ_QUESTIONS[qIndex];
+    const selected = selections[qIndex];
+    const answered = selected !== null;
+
+    if (progressLabel) {
+      progressLabel.textContent = `QUESTION ${qIndex + 1} OF ${QUIZ_QUESTIONS.length}`;
+    }
+    if (scorePill) {
+      scorePill.textContent = `Score: ${getScore()} / ${QUIZ_QUESTIONS.length}`;
+    }
+    questionEl.textContent = q.question;
+
+    optionsEl.innerHTML = q.options
+      .map((opt, idx) => {
+        let cls = "quiz-option";
+        if (answered) {
+          if (idx === q.answerIndex) cls += " is-correct";
+          else if (idx === selected) cls += " is-wrong";
+        }
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-quiz-option="${idx}"
+            ${answered ? "disabled" : ""}
+          >
+            <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+          </button>`;
+      })
+      .join("");
+
+    optionsEl.querySelectorAll("[data-quiz-option]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (selections[qIndex] !== null) return;
+        selections[qIndex] = Number(btn.dataset.quizOption);
+        renderQuiz();
+      });
     });
+
+    if (feedbackEl && feedbackStatus && feedbackText) {
+      feedbackEl.hidden = !answered;
+      if (answered) {
+        const correct = selected === q.answerIndex;
+        feedbackStatus.textContent = correct ? "✓ CORRECT" : "✕ NOT QUITE";
+        feedbackStatus.classList.toggle("is-wrong", !correct);
+        feedbackText.textContent = q.explanation;
+      }
+    }
+
+    if (prevBtn) prevBtn.disabled = qIndex === 0;
+    if (nextBtn) {
+      nextBtn.textContent =
+        qIndex === QUIZ_QUESTIONS.length - 1 ? "Review First →" : "Next Question →";
+    }
+  }
+
+  prevBtn?.addEventListener("click", () => {
+    if (qIndex > 0) {
+      qIndex -= 1;
+      renderQuiz();
+    }
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    qIndex = (qIndex + 1) % QUIZ_QUESTIONS.length;
+    renderQuiz();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    selections.fill(null);
+    qIndex = 0;
+    renderQuiz();
+  });
+
+  renderQuiz();
+}
+
+/* ============================================================================
+ * 8. INTERACTIVE EXPANDERS & SECTION 03 / 04 TAB CONTROLLERS
+ * ============================================================================ */
+function setupCharacteristicExpandAll() {
+  const toggleBtn = document.getElementById("toggle-all-characteristics");
+  const detailsList = document.querySelectorAll("#characteristics-bento .characteristic-more");
+  if (!toggleBtn || !detailsList.length) return;
+
+  toggleBtn.addEventListener("click", () => {
+    const nextOpen = toggleBtn.getAttribute("aria-pressed") !== "true";
+    detailsList.forEach((d) => {
+      d.open = nextOpen;
+    });
+    toggleBtn.setAttribute("aria-pressed", String(nextOpen));
+    toggleBtn.textContent = nextOpen ? "Collapse Full Text" : "Expand Full Text";
   });
 }
 
-function setupChallengeSubtabs() {
-  const filterBtns = document.querySelectorAll("[data-challenge-filter]");
-  const parts = document.querySelectorAll("[data-challenge-part]");
-  if (!filterBtns.length || !parts.length) return;
+function setupTypeTabs() {
+  const tabBtns = document.querySelectorAll("[data-type-tab]");
+  const panels = document.querySelectorAll("[data-type-panel]");
+  if (!tabBtns.length || !panels.length) return;
 
-  function applyFilter(filter) {
-    filterBtns.forEach((btn) => {
-      const active = btn.dataset.challengeFilter === filter;
+  function applyTypeTab(tabKey) {
+    tabBtns.forEach((btn) => {
+      const active = btn.dataset.typeTab === tabKey;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-    parts.forEach((part) => {
-      part.hidden = filter !== "all" && part.dataset.challengePart !== filter;
+    panels.forEach((panel) => {
+      panel.hidden = tabKey !== "all" && panel.dataset.typePanel !== tabKey;
     });
+    window.ScrollTrigger?.refresh?.();
   }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => applyFilter(btn.dataset.challengeFilter));
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyTypeTab(btn.dataset.typeTab));
+  });
+
+  // Ensure clicking "Bi2Se3 DFT Explorer" subnav pill activates Topological Insulators tab if hidden
+  document.querySelector('[data-scroll-to="#bi2se3-explorer"]')?.addEventListener("click", () => {
+    const tiPanel = document.querySelector('[data-type-panel="ti"]');
+    if (tiPanel?.hidden) applyTypeTab("ti");
+  });
+}
+
+function setupApplicationTabs() {
+  const tabBtns = document.querySelectorAll("[data-app-tab]");
+  const panels = document.querySelectorAll("[data-app-panel]");
+  if (!tabBtns.length || !panels.length) return;
+
+  function applyAppTab(tabKey) {
+    tabBtns.forEach((btn) => {
+      const active = btn.dataset.appTab === tabKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    panels.forEach((panel) => {
+      panel.hidden = tabKey !== "all" && panel.dataset.appPanel !== tabKey;
+    });
+    window.ScrollTrigger?.refresh?.();
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyAppTab(btn.dataset.appTab));
+  });
+
+  // If user clicks a Section 04 subnav pill while filtered, switch to All so target is visible
+  document.querySelectorAll('#section-04 .subnav-pill').forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const targetId = pill.getAttribute("href")?.slice(1);
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl?.hidden) applyAppTab("all");
+    });
   });
 }
 
@@ -680,8 +817,10 @@ function boot() {
   const { scrollToTarget } = setupScrollChoreography();
   setupPresentationAndTints(scrollToTarget);
   setupBi2Se3Visualizers();
-  setupAdvantageCards();
-  setupChallengeSubtabs();
+  setupQuiz();
+  setupCharacteristicExpandAll();
+  setupTypeTabs();
+  setupApplicationTabs();
 }
 
 if (document.readyState === "loading") {

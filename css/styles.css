@@ -2000,6 +2000,237 @@ body.is-at-hero .scroll-progress-bar {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.challenges-grid--seven {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.challenges-grid--seven .challenge-card {
+  grid-column: span 2;
+}
+
+.challenges-grid--seven .challenge-card--wide {
+  grid-column: span 3;
+}
+
+.challenges-grid--seven .challenge-card--full {
+  grid-column: span 6;
+}
+
+/* Section 01.2 Key Characteristics 5-Card Bento + 1.3 Material Examples */
+.characteristics-bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.characteristic-card {
+  grid-column: span 2;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.characteristic-card--wide {
+  grid-column: span 3;
+}
+
+.characteristic-lead {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.characteristic-more {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.characteristic-more summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.characteristic-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.characteristic-more-body {
+  margin: 0.55rem 0 0 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.material-examples-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-editorial);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.material-examples-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.material-example-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-light);
+  border: 1px solid var(--border-strong);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.material-example-formula {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: var(--ink-on-dark);
+}
+
+/* Section 02 Core Quantum Mechanisms Grid */
+.physics-concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.physics-sublist {
+  margin: 0.5rem 0 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Section 03 5-Tab Classes & Section 04 5-Panel Applications */
+.types-tabs-bar,
+.apps-tabs-bar {
+  margin-bottom: 1.5rem;
+}
+
+.types-panel[hidden],
+.applications-panel[hidden] {
+  display: none;
+}
+
+.types-panel {
+  margin-bottom: 2rem;
+}
+
+.types-panel:last-child {
+  margin-bottom: 0;
+}
+
+.type-points-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.type-points-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.applications-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1.65rem;
+  box-shadow: var(--shadow-editorial);
+  margin-bottom: 1.35rem;
+}
+
+.applications-panel:last-child {
+  margin-bottom: 0;
+}
+
+.applications-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-points-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.app-points-grid--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-subcard {
+  background: var(--bg-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.app-subcard-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.app-subcard-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.conclusion-quote {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--ink-primary);
+  border-left: 4px solid var(--ink-primary);
+  padding-left: 1.35rem;
+}
+
 .challenge-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -2923,7 +3154,34 @@ body.is-at-hero .talk-breadcrumb {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .challenges-grid {
+  .challenges-grid,
+  .challenges-grid--seven {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .challenges-grid--seven .challenge-card,
+  .challenges-grid--seven .challenge-card--wide {
+    grid-column: span 1;
+  }
+
+  .challenges-grid--seven .challenge-card--full {
+    grid-column: span 2;
+  }
+
+  .characteristics-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .characteristic-card {
+    grid-column: span 1;
+  }
+
+  .characteristic-card--wide {
+    grid-column: span 2;
+  }
+
+  .type-points-grid,
+  .app-points-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2961,6 +3219,13 @@ body.is-at-hero .talk-breadcrumb {
   .outlook-grid,
   .challenges-grid,
   .challenges-grid--two-col,
+  .challenges-grid--seven,
+  .characteristics-bento,
+  .physics-concepts-grid,
+  .type-points-grid,
+  .type-points-grid--two,
+  .app-points-grid,
+  .app-points-grid--four,
   .advantages-bento,
   .concept-flow-map,
   .slot-grid-preview,
@@ -2969,6 +3234,11 @@ body.is-at-hero .talk-breadcrumb {
     grid-template-columns: 1fr;
   }
 
+  .characteristic-card,
+  .characteristic-card--wide,
+  .challenges-grid--seven .challenge-card,
+  .challenges-grid--seven .challenge-card--wide,
+  .challenges-grid--seven .challenge-card--full,
   .advantage-card,
   .advantage-card--featured,
   .advantage-card--wide {
