@@ -92,7 +92,6 @@ export const SITE_CONFIG = {
     topNav: [
       { href: "#roadmap-overview", scrollTo: "#roadmap-overview", label: "Presentations" },
       { href: "./concepts.html", label: "Concepts" },
-      { href: "./concept-diagram.html", label: "Concept Diagram" },
     ],
   },
 

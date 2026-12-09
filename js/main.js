@@ -1,4 +1,4 @@
-import { SITE_CONFIG, SLIDE_TINTS, QUIZ_QUESTIONS } from "./content.config.js?v=20261208a";
+import { SITE_CONFIG, SLIDE_TINTS, QUIZ_QUESTIONS } from "./content.config.js?v=20261209a";
 import {
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
