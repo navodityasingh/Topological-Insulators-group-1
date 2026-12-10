@@ -25,7 +25,7 @@
   --spin-amber: #c7b48a;
 
   /* Typography */
-  --font-hero: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hero: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -315,18 +315,18 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .display-title--hero {
-  font-family: var(--font-hero);
-  font-weight: 600;
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 5vw, 4.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: var(--ink-on-dark);
   margin-bottom: 1.25rem;
 }
 
 .title-italic {
   display: block;
-  font-style: normal;
+  font-style: italic;
   font-weight: 400;
   color: var(--bg-light);
 }
@@ -1860,36 +1860,7 @@ body.is-at-hero .scroll-progress-bar {
   font-size: 0.92rem;
 }
 
-/* Section 03.1 Pipeline & Bi2Se3 Band Structure Explorer */
-.pipeline-bar {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.pipeline-step {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 0.95rem 1rem;
-  position: relative;
-}
-
-.pipeline-step-title {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  margin: 0.3rem 0 0.25rem 0;
-  color: var(--ink-primary);
-}
-
-.pipeline-step-detail {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--ink-muted);
-}
+/* Section 03.1 Bi2Se3 Band Structure Explorer */
 
 .bands-explorer-card {
   background: var(--bg-surface);
@@ -2119,7 +2090,7 @@ body.is-at-hero .scroll-progress-bar {
   color: var(--ink-on-dark);
 }
 
-/* Section 02 Core Quantum Mechanisms Grid */
+/* Section 02 Core Quantum Mechanics Grid */
 .physics-concepts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2165,6 +2136,100 @@ body.is-at-hero .scroll-progress-bar {
 
 .type-points-grid--two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Section 03.2 Weyl Semimetals 2-Column Layout & Dedicated Figure Slots */
+.weyl-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.weyl-text-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.weyl-media-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.weyl-figure-card {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-editorial);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.weyl-figure-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.weyl-figure-frame {
+  position: relative;
+  background: var(--bg-light);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+.weyl-figure-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.weyl-figure-placeholder {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.weyl-figure-placeholder[hidden] {
+  display: none;
+}
+
+.weyl-diagram-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+.weyl-slot-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.weyl-figure-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
 .applications-panel {
@@ -2611,7 +2676,7 @@ body.is-at-hero .scroll-progress-bar {
   padding-top: 1.25rem;
 }
 
-/* Section 06 Summary Takeaways & Interactive Quiz */
+/* Section 06 Summary Takeaways */
 .takeaways-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -2628,118 +2693,6 @@ body.is-at-hero .scroll-progress-bar {
   gap: 0.75rem;
   font-size: 1rem;
   color: var(--ink-secondary);
-}
-
-.quiz-shell {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  padding: clamp(1.35rem, 2.5vw, 2rem);
-  box-shadow: var(--shadow-editorial);
-}
-
-.quiz-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.quiz-score-pill {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-pill);
-  background: var(--ink-primary);
-  color: var(--ink-on-dark);
-}
-
-.quiz-question {
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  font-weight: 400;
-  line-height: 1.25;
-  margin: 0 0 1.25rem 0;
-}
-
-.quiz-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-.quiz-option {
-  text-align: left;
-  padding: 0.9rem 1.05rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-light);
-  color: var(--ink-primary);
-  font-size: 0.92rem;
-  line-height: 1.45;
-  transition: all 0.18s ease;
-}
-
-.quiz-option:hover:not(:disabled) {
-  border-color: var(--ink-primary);
-  background: var(--bg-surface);
-}
-
-.quiz-option.is-correct {
-  border-color: var(--spin-cyan);
-  background: rgba(126, 140, 105, 0.2);
-}
-
-.quiz-option.is-wrong {
-  border-color: var(--spin-amber);
-  background: rgba(199, 180, 138, 0.22);
-}
-
-.quiz-feedback {
-  background: var(--bg-dark-panel);
-  color: var(--ink-on-dark);
-  border-radius: 12px;
-  padding: 1rem 1.2rem;
-  margin-bottom: 1.2rem;
-}
-
-.quiz-feedback[hidden] {
-  display: none;
-}
-
-.quiz-feedback-status {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-  color: #a3b38b;
-}
-
-.quiz-feedback-status.is-wrong {
-  color: var(--spin-amber);
-}
-
-.quiz-feedback-text {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--bg-light);
-}
-
-.quiz-nav-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.quiz-nav-right {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
 }
 
 .btn-editorial--dark {
@@ -3372,8 +3325,8 @@ body.is-at-hero .talk-breadcrumb {
     grid-column: span 2;
   }
 
-  .pipeline-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .weyl-split-layout {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3393,9 +3346,7 @@ body.is-at-hero .talk-breadcrumb {
   .app-points-grid--four,
   .advantages-bento,
   .concept-flow-map,
-  .slot-grid-preview,
-  .quiz-options,
-  .pipeline-bar {
+  .slot-grid-preview {
     grid-template-columns: 1fr;
   }
 

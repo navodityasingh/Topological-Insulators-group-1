@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -30,7 +30,7 @@
     crossorigin="anonymous"
   ></script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261210b" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261210c" />
 </head>
 <body>
   <!-- ========================================================================
@@ -144,7 +144,7 @@
           <h2 id="roadmap-heading" class="display-title">Presentation Overview</h2>
           <p class="section-lead">
             Select any chapter below to jump directly to its interactive physics demonstrations,
-            Bi₂Se₃ DFT &amp; Z2Pack calculations, or audience quiz.
+            Bi₂Se₃ DFT &amp; Z2Pack calculations, or closing summary.
           </p>
         </header>
 
@@ -408,14 +408,6 @@
                 <span class="material-example-formula">\(\text{Bi}_2\text{Se}_3\)</span>
               </span>
               <span class="material-example-pill">
-                <span>Bismuth Telluride</span>
-                <span class="material-example-formula">\(\text{Bi}_2\text{Te}_3\)</span>
-              </span>
-              <span class="material-example-pill">
-                <span>Mercury Telluride</span>
-                <span class="material-example-formula">\(\text{HgTe}\)</span>
-              </span>
-              <span class="material-example-pill">
                 <span>Antimony Telluride</span>
                 <span class="material-example-formula">\(\text{Sb}_2\text{Te}_3\)</span>
               </span>
@@ -464,7 +456,7 @@
           <nav class="subnav-pills" aria-label="Section 02 subsections">
             <a href="#sub-2-1" class="subnav-pill" data-scroll-to="#sub-2-1">2.1 Band Structure &amp; SOC</a>
             <a href="#sub-2-2" class="subnav-pill" data-scroll-to="#sub-2-2">2.2 Z₂ Invariants &amp; WCC Flow</a>
-            <a href="#sub-2-3" class="subnav-pill" data-scroll-to="#sub-2-3">2.3 Quantum Mechanisms</a>
+            <a href="#sub-2-3" class="subnav-pill" data-scroll-to="#sub-2-3">2.3 Core Quantum Mechanics</a>
             <a href="#sub-2-4" class="subnav-pill" data-scroll-to="#sub-2-4">2.4 Quantum Phenomena</a>
           </nav>
         </header>
@@ -647,15 +639,12 @@
         </div>
         <!-- /CONTENT SLOT: 2.2_Z2_WCC_FLOW -->
 
-        <!-- 2.3 Core Quantum Mechanisms & Diagrams -->
+        <!-- 2.3 Core Quantum Mechanics & Diagrams -->
         <!-- CONTENT SLOT: 2.3_SPIN_MOMENTUM -->
-        <div id="sub-2-3" class="subsection-block" data-subsection="02 · Physics › 2.3 Core Quantum Mechanisms">
+        <div id="sub-2-3" class="subsection-block" data-subsection="02 · Physics › 2.3 Core Quantum Mechanics">
           <div class="subsection-head">
             <span class="sub-index">2.3</span>
-            <h3 class="subsection-title">
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a> &amp;
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Core Quantum Mechanisms</a>
-            </h3>
+            <h3 class="subsection-title">Core Quantum Mechanics</h3>
           </div>
           <div class="bento-grid" id="properties-bento-grid" style="margin-bottom: 1.75rem;">
             <!-- 3 Bento Cards populated from SITE_CONFIG.properties.cards -->
@@ -890,19 +879,19 @@
             </div>
             <div class="stage-pills" role="tablist" aria-label="Topological material classes">
               <button type="button" class="stage-pill is-active" data-type-tab="ti" aria-pressed="true">
-                1. Topological Insulators
+                3.1 Topological Insulators
               </button>
               <button type="button" class="stage-pill" data-type-tab="weyl" aria-pressed="false">
-                2. Weyl Semimetals
+                3.2 Weyl Semimetals
               </button>
               <button type="button" class="stage-pill" data-type-tab="dirac" aria-pressed="false">
-                3. Dirac Semimetals
+                3.3 Dirac Semimetals
               </button>
               <button type="button" class="stage-pill" data-type-tab="super" aria-pressed="false">
-                4. Topological Superconductors
+                3.4 Topological Superconductors
               </button>
               <button type="button" class="stage-pill" data-type-tab="hoti" aria-pressed="false">
-                5. Higher-Order
+                3.5 Higher-Order Topological Materials
               </button>
               <button type="button" class="stage-pill" data-type-tab="all" aria-pressed="false">
                 View All 5
@@ -910,15 +899,19 @@
             </div>
           </div>
 
-          <!-- 1. Topological Insulators -->
+          <!-- 3.1 Topological Insulators -->
           <div class="types-panel" data-type-panel="ti">
+            <div class="subsection-head" id="sub-3-1">
+              <span class="sub-index">3.1</span>
+              <h4 class="subsection-title">Topological Insulators</h4>
+            </div>
             <div class="type-points-grid">
               <article class="concept-card concept-card--highlighted">
                 <div class="card-top">
-                  <span class="phase-badge phase-badge--active">1.1 · Bulk vs. Boundary</span>
+                  <span class="phase-badge phase-badge--active">Bulk vs. Boundary</span>
                   <span class="mono-code">3D / 2D TI</span>
                 </div>
-                <h4 class="card-subtitle">Insulating Bulk, Conducting Edges</h4>
+                <h5 class="card-subtitle">Insulating Bulk, Conducting Edges</h5>
                 <p class="card-body">
                   Insulating in their bulk but conducting along their surfaces or edges. Topological
                   insulators prevent electrical conduction through their interior while allowing
@@ -929,12 +922,12 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge phase-badge--cyan">1.2 · Symmetry</span>
+                  <span class="phase-badge phase-badge--cyan">Symmetry</span>
                   <span class="mono-code">TRS Protection</span>
                 </div>
-                <h4 class="card-subtitle">
+                <h5 class="card-subtitle">
                   <a class="concept-term-link" href="./concepts.html?from=sub-3-types#backscattering-trs">Protected Surface States</a>
-                </h4>
+                </h5>
                 <p class="card-body">
                   Surface states are protected by topology and, in many cases, time-reversal
                   symmetry. Their surface states are relatively resistant to certain types of
@@ -945,14 +938,14 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge">1.3 · Examples</span>
-                  <span class="mono-code">Bi₂Se₃ · HgTe</span>
+                  <span class="phase-badge">Example Material</span>
+                  <span class="mono-code">Bi₂Se₃</span>
                 </div>
-                <h4 class="card-subtitle">Bismuth Selenide &amp; Mercury Telluride</h4>
+                <h5 class="card-subtitle">Bismuth Selenide (\(\text{Bi}_2\text{Se}_3\))</h5>
                 <p class="card-body">
-                  Examples: Bismuth Selenide and Mercury Telluride. These materials are important
-                  examples used to study topological insulating properties and the behaviour of
-                  conducting surface states.
+                  Example: Bismuth Selenide (\(\text{Bi}_2\text{Se}_3\)). This layered crystal is a
+                  prototypical 3D topological insulator used to study band inversion, bulk–boundary
+                  correspondence, and conducting surface states.
                 </p>
               </article>
             </div>
@@ -960,13 +953,8 @@
             <!-- Embedded Interactive Bi2Se3 Band Structure Explorer & 3D Quintuple Layer -->
             <div id="bi2se3-explorer" style="padding-top: 0.75rem;">
               <div class="subsection-head">
-                <span class="sub-index">3.1</span>
+                <span class="sub-index">3.1a</span>
                 <h4 class="subsection-title">Bi₂Se₃ DFT &amp; Wannier90 Band Structure Explorer</h4>
-              </div>
-
-              <!-- 5-Step Computational Pipeline Bar -->
-              <div class="pipeline-bar" id="pipeline-bar" aria-label="5-step QE to Z2Pack computational workflow">
-                <!-- Populated from SITE_CONFIG.pipeline -->
               </div>
 
               <!-- Bi2Se3 DFT Band Structure Figure (with SOC vs. without SOC) -->
@@ -1070,70 +1058,165 @@
             </div>
           </div>
 
-          <!-- 2. Weyl Semimetals -->
+          <!-- 3.2 Weyl Semimetals -->
           <div class="types-panel" data-type-panel="weyl" hidden>
-            <div class="subsection-head">
+            <div class="subsection-head" id="sub-3-2">
               <span class="sub-index">3.2</span>
               <h4 class="subsection-title">
                 <a class="concept-term-link" href="./concepts.html?from=sub-3-types#weyl-semimetals">Weyl Semimetals</a>
               </h4>
             </div>
-            <div class="type-points-grid">
-              <article class="concept-card">
-                <div class="card-top">
-                  <span class="phase-badge">2.1 · Momentum Nodes</span>
-                  <span class="mono-code">Opposite Chiralities</span>
-                </div>
-                <h5 class="card-subtitle">Weyl Points</h5>
-                <p class="card-body">
-                  Contain special band-crossing points called Weyl points. Weyl semimetals have
-                  electronic energy bands that meet at specific points in momentum space. These
-                  points are known as Weyl points and are associated with opposite chiralities.
-                </p>
-              </article>
+            <div class="weyl-split-layout">
+              <!-- Left Column: Core Physics & Properties -->
+              <div class="weyl-text-column">
+                <article class="concept-card">
+                  <div class="card-top">
+                    <span class="phase-badge">Momentum Nodes</span>
+                    <span class="mono-code">Opposite Chiralities</span>
+                  </div>
+                  <h5 class="card-subtitle">Weyl Points</h5>
+                  <p class="card-body">
+                    Contain special band-crossing points called Weyl points. Weyl semimetals have
+                    electronic energy bands that meet at specific points in momentum space. These
+                    points are known as Weyl points and are associated with opposite chiralities.
+                  </p>
+                </article>
 
-              <article class="concept-card">
-                <div class="card-top">
-                  <span class="phase-badge phase-badge--cyan">2.2 · Dispersion</span>
-                  <span class="mono-code">Massless Fermions</span>
-                </div>
-                <h5 class="card-subtitle">Cone-Like Dispersion</h5>
-                <p class="card-body">
-                  Electrons near these points behave like massless particles in the ideal Weyl
-                  description. Near a Weyl point, the energy bands form a cone-like structure. The
-                  electrons behave as massless Weyl fermions, meaning they have zero effective mass
-                  in the ideal description near these points.
-                </p>
-              </article>
+                <article class="concept-card">
+                  <div class="card-top">
+                    <span class="phase-badge phase-badge--cyan">Dispersion</span>
+                    <span class="mono-code">Massless Fermions</span>
+                  </div>
+                  <h5 class="card-subtitle">Cone-Like Dispersion</h5>
+                  <p class="card-body">
+                    Electrons near these points behave like massless particles in the ideal Weyl
+                    description. Near a Weyl point, the energy bands form a cone-like structure. The
+                    electrons behave as massless Weyl fermions, meaning they have zero effective mass
+                    in the ideal description near these points.
+                  </p>
+                </article>
 
-              <article class="concept-card">
-                <div class="card-top">
-                  <span class="phase-badge">2.3 · Surface States</span>
-                  <span class="mono-code">Open Arcs</span>
-                </div>
-                <h5 class="card-subtitle">
-                  <a class="concept-term-link" href="./concepts.html?from=sub-3-types#weyl-semimetals">Fermi Arcs</a>
-                </h5>
-                <p class="card-body">
-                  Exhibit special surface states called Fermi arcs. Fermi arcs are unusual surface
-                  states that connect the surface projections of Weyl points with opposite
-                  chirality. They are an important feature that distinguishes Weyl semimetals from
-                  ordinary electronic materials.
-                </p>
-              </article>
+                <article class="concept-card">
+                  <div class="card-top">
+                    <span class="phase-badge">Surface States</span>
+                    <span class="mono-code">Open Arcs</span>
+                  </div>
+                  <h5 class="card-subtitle">
+                    <a class="concept-term-link" href="./concepts.html?from=sub-3-types#weyl-semimetals">Fermi Arcs</a>
+                  </h5>
+                  <p class="card-body">
+                    Exhibit special surface states called Fermi arcs. Fermi arcs are unusual surface
+                    states that connect the surface projections of Weyl points with opposite
+                    chirality. They are an important feature that distinguishes Weyl semimetals from
+                    ordinary electronic materials.
+                  </p>
+                </article>
+              </div>
+
+              <!-- Right Column: Dedicated Visual Frames for Weyl Semimetal Figures -->
+              <div class="weyl-media-column">
+                <!-- Figure 1: Weyl Cones & Chirality -->
+                <figure class="weyl-figure-card">
+                  <div class="weyl-figure-header">
+                    <span class="mono-label">FIGURE 3.2A · BULK WEYL CONES</span>
+                    <span class="mono-code">./assets/weyl_semimetal.png</span>
+                  </div>
+                  <div class="weyl-figure-frame" data-media-slot="3.2_WEYL_IMAGE">
+                    <!-- IMAGE SLOT: 3.2_WEYL_IMAGE -->
+                    <img
+                      src="./assets/weyl_semimetal.png"
+                      alt="Weyl semimetal linear cone dispersion showing paired Weyl points of opposite chirality"
+                      class="weyl-figure-img"
+                      data-slot-img
+                      hidden
+                    />
+                    <div class="weyl-figure-placeholder" data-slot-placeholder>
+                      <svg
+                        class="weyl-diagram-svg"
+                        viewBox="0 0 420 200"
+                        role="img"
+                        aria-label="Schematic diagram of paired Weyl cones with opposite chirality (+1 and -1) in momentum space"
+                      >
+                        <line x1="28" y1="100" x2="392" y2="100" stroke="#5c6b58" stroke-width="1" stroke-dasharray="4 4" />
+                        <text x="372" y="92" fill="#5c6b58" font-family="JetBrains Mono, monospace" font-size="10">E_F</text>
+                        <!-- Left Weyl Cone (+1) -->
+                        <polygon points="120,100 66,34 174,34" fill="rgba(126,140,105,0.22)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <polygon points="120,100 66,166 174,166" fill="rgba(126,140,105,0.14)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <circle cx="120" cy="100" r="5" fill="#7e8c69" stroke="#1d3b2f" stroke-width="1.5" />
+                        <text x="92" y="24" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">W⁺ (+1)</text>
+                        <!-- Right Weyl Cone (-1) -->
+                        <polygon points="300,100 246,34 354,34" fill="rgba(199,180,138,0.28)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <polygon points="300,100 246,166 354,166" fill="rgba(199,180,138,0.18)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <circle cx="300" cy="100" r="5" fill="#c7b48a" stroke="#1d3b2f" stroke-width="1.5" />
+                        <text x="272" y="24" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">W⁻ (−1)</text>
+                        <!-- Momentum axis -->
+                        <text x="176" y="190" fill="#364f44" font-family="JetBrains Mono, monospace" font-size="10">Momentum k →</text>
+                      </svg>
+                      <span class="weyl-slot-hint">Drop <code>weyl_semimetal.png</code> in <code>assets/</code> to replace schematic</span>
+                    </div>
+                  </div>
+                  <figcaption class="weyl-figure-caption">
+                    Linear 3D Weyl cones meeting at isolated momentum-space nodes \(W^+\) and \(W^-\)
+                    of opposite chirality (Berry-curvature source and sink).
+                  </figcaption>
+                </figure>
+
+                <!-- Figure 2: Second Captionable Figure Slot (Fermi Arcs / Material Plot) -->
+                <figure class="weyl-figure-card">
+                  <div class="weyl-figure-header">
+                    <span class="mono-label">FIGURE 3.2B · SURFACE FERMI ARCS</span>
+                    <span class="mono-code">./assets/weyl_fermi_arcs.png</span>
+                  </div>
+                  <div class="weyl-figure-frame" data-media-slot="3.2_WEYL_IMAGE_2">
+                    <!-- IMAGE SLOT: 3.2_WEYL_IMAGE_2 -->
+                    <img
+                      src="./assets/weyl_fermi_arcs.png"
+                      alt="Surface Fermi arcs connecting projections of opposite-chirality Weyl points on the surface Brillouin zone"
+                      class="weyl-figure-img"
+                      data-slot-img
+                      hidden
+                    />
+                    <div class="weyl-figure-placeholder" data-slot-placeholder>
+                      <svg
+                        class="weyl-diagram-svg"
+                        viewBox="0 0 420 180"
+                        role="img"
+                        aria-label="Schematic diagram of open surface Fermi arcs bridging surface projections of Weyl points"
+                      >
+                        <rect x="65" y="22" width="290" height="126" rx="10" fill="#fbf9f3" stroke="#364f44" stroke-width="1.5" />
+                        <text x="78" y="42" fill="#5c6b58" font-family="JetBrains Mono, monospace" font-size="10">Surface Brillouin Zone (kₓ, kᵧ)</text>
+                        <!-- Fermi arcs -->
+                        <path d="M 140 88 Q 210 52 280 88" fill="none" stroke="#1d3b2f" stroke-width="2.5" />
+                        <path d="M 140 88 Q 210 124 280 88" fill="none" stroke="#7e8c69" stroke-width="2.2" stroke-dasharray="6 4" />
+                        <circle cx="140" cy="88" r="6" fill="#7e8c69" stroke="#1d3b2f" stroke-width="1.6" />
+                        <circle cx="280" cy="88" r="6" fill="#c7b48a" stroke="#1d3b2f" stroke-width="1.6" />
+                        <text x="128" y="114" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">W⁺</text>
+                        <text x="270" y="114" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">W⁻</text>
+                        <text x="176" y="56" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="10">Top Fermi Arc</text>
+                        <text x="168" y="132" fill="#5c6b58" font-family="JetBrains Mono, monospace" font-size="10">Bottom Fermi Arc</text>
+                      </svg>
+                      <span class="weyl-slot-hint">Drop <code>weyl_fermi_arcs.png</code> in <code>assets/</code> for Figure 2</span>
+                    </div>
+                  </div>
+                  <figcaption class="weyl-figure-caption">
+                    Open surface Fermi arcs linking the surface projections of opposite-chirality Weyl
+                    nodes across the surface Brillouin zone.
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </div>
 
-          <!-- 3. Dirac Semimetals -->
+          <!-- 3.3 Dirac Semimetals -->
           <div class="types-panel" data-type-panel="dirac" hidden>
-            <div class="subsection-head">
+            <div class="subsection-head" id="sub-3-3">
               <span class="sub-index">3.3</span>
               <h4 class="subsection-title">Dirac Semimetals</h4>
             </div>
             <div class="type-points-grid">
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge">3.1 · Band Crossings</span>
+                  <span class="phase-badge">Band Crossings</span>
                   <span class="mono-code">Dirac Points</span>
                 </div>
                 <h5 class="card-subtitle">Protected Dirac Crossings</h5>
@@ -1147,7 +1230,7 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge phase-badge--cyan">3.2 · Transport</span>
+                  <span class="phase-badge phase-badge--cyan">Transport</span>
                   <span class="mono-code">Quantum Transport</span>
                 </div>
                 <h5 class="card-subtitle">Distinctive Charge Transport</h5>
@@ -1160,7 +1243,7 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge">3.3 · Research Platform</span>
+                  <span class="phase-badge">Research Platform</span>
                   <span class="mono-code">Future Electronics</span>
                 </div>
                 <h5 class="card-subtitle">Quantum Electronic Candidates</h5>
@@ -1174,16 +1257,16 @@
             </div>
           </div>
 
-          <!-- 4. Topological Superconductors -->
+          <!-- 3.4 Topological Superconductors -->
           <div class="types-panel" data-type-panel="super" hidden>
-            <div class="subsection-head">
+            <div class="subsection-head" id="sub-3-4">
               <span class="sub-index">3.4</span>
               <h4 class="subsection-title">Topological Superconductors</h4>
             </div>
             <div class="type-points-grid">
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge">4.1 · Hybrid Phase</span>
+                  <span class="phase-badge">Hybrid Phase</span>
                   <span class="mono-code">SC + Topology</span>
                 </div>
                 <h5 class="card-subtitle">Topological Superconductivity</h5>
@@ -1196,7 +1279,7 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge phase-badge--cyan">4.2 · Boundary Modes</span>
+                  <span class="phase-badge phase-badge--cyan">Boundary Modes</span>
                   <span class="mono-code">Majorana Modes</span>
                 </div>
                 <h5 class="card-subtitle">Majorana Fermions</h5>
@@ -1209,7 +1292,7 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge">4.3 · Qubits</span>
+                  <span class="phase-badge">Qubits</span>
                   <span class="mono-code">Fault Tolerance</span>
                 </div>
                 <h5 class="card-subtitle">Quantum Computing Applications</h5>
@@ -1222,16 +1305,16 @@
             </div>
           </div>
 
-          <!-- 5. Higher-Order Topological Materials -->
+          <!-- 3.5 Higher-Order Topological Materials -->
           <div class="types-panel" data-type-panel="hoti" hidden>
-            <div class="subsection-head">
+            <div class="subsection-head" id="sub-3-5">
               <span class="sub-index">3.5</span>
               <h4 class="subsection-title">Higher-Order Topological Materials</h4>
             </div>
             <div class="type-points-grid type-points-grid--two">
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge phase-badge--cyan">5.1 · Boundaries</span>
+                  <span class="phase-badge phase-badge--cyan">Boundaries</span>
                   <span class="mono-code">Hinges &amp; Corners</span>
                 </div>
                 <h5 class="card-subtitle">Lower-Dimensional Boundary States</h5>
@@ -1245,7 +1328,7 @@
 
               <article class="concept-card">
                 <div class="card-top">
-                  <span class="phase-badge">5.2 · Extension</span>
+                  <span class="phase-badge">Extension</span>
                   <span class="mono-code">d − 2 / d − 3 Modes</span>
                 </div>
                 <h5 class="card-subtitle">Extending Surface &amp; Edge Conduction</h5>
@@ -1769,13 +1852,13 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 06 · SUMMARY AND QUIZ — Conclusion & Interaction
+         SECTION 06 · SUMMARY — Key takeaways and conclusion
          ====================================================================== -->
     <section
       id="section-06"
       class="section section--light section--tinted section--closing"
       data-section="6"
-      data-talk-label="06 · Summary &amp; Quiz"
+      data-talk-label="06 · Summary"
       aria-labelledby="sec06-heading"
     >
       <div class="container">
@@ -1786,21 +1869,20 @@
               <div class="section-meta">
                 <span class="mono-index">SECTION 06 / 06</span>
                 <span class="meta-divider">/</span>
-                <span class="mono-tag">Conclusion &amp; Interaction</span>
+                <span class="mono-tag">Key takeaways and conclusion</span>
               </div>
-              <h2 id="sec06-heading" class="display-title">Summary &amp; Quiz</h2>
+              <h2 id="sec06-heading" class="display-title">Summary</h2>
             </div>
           </div>
 
           <nav class="subnav-pills" aria-label="Section 06 subsections">
             <a href="#sub-6-1" class="subnav-pill" data-scroll-to="#sub-6-1">6.1 Conclusion</a>
-            <a href="#sub-6-2" class="subnav-pill" data-scroll-to="#sub-6-2">6.2 Interactive Audience Quiz</a>
           </nav>
         </header>
 
         <!-- 6.1 Conclusion -->
         <!-- CONTENT SLOT: 6.1_KEY_TAKEAWAYS -->
-        <div id="sub-6-1" class="subsection-block" data-subsection="06 · Summary &amp; Quiz › 6.1 Conclusion">
+        <div id="sub-6-1" class="subsection-block" data-subsection="06 · Summary › 6.1 Conclusion">
           <div class="subsection-head">
             <span class="sub-index">6.1</span>
             <h3 class="subsection-title">Conclusion</h3>
@@ -1817,42 +1899,6 @@
           </div>
         </div>
         <!-- /CONTENT SLOT: 6.1_KEY_TAKEAWAYS -->
-
-        <!-- 6.2 Interactive Audience Quiz -->
-        <!-- CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
-        <div id="sub-6-2" class="subsection-block" data-subsection="06 · Summary &amp; Quiz › 6.2 Interactive Quiz">
-          <div class="subsection-head">
-            <span class="sub-index">6.2</span>
-            <h3 class="subsection-title">Interactive Audience Quiz</h3>
-          </div>
-
-          <div class="quiz-shell" id="quiz-shell">
-            <div class="quiz-top-bar">
-              <span class="mono-label" id="quiz-progress-label">QUESTION 1 OF 4</span>
-              <div class="quiz-score-pill" id="quiz-score-pill">Score: 0 / 4</div>
-            </div>
-
-            <h4 class="quiz-question" id="quiz-question"></h4>
-
-            <div class="quiz-options" id="quiz-options" role="radiogroup" aria-label="Quiz answer choices"></div>
-
-            <div class="quiz-feedback" id="quiz-feedback" hidden>
-              <div class="quiz-feedback-status" id="quiz-feedback-status"></div>
-              <p class="quiz-feedback-text" id="quiz-feedback-text"></p>
-            </div>
-
-            <div class="quiz-nav-bar">
-              <button type="button" class="z2-output-toggle" id="quiz-prev-btn">← Previous</button>
-              <div class="quiz-nav-right">
-                <button type="button" class="z2-output-toggle" id="quiz-reset-btn">Reset Quiz</button>
-                <button type="button" class="btn-editorial btn-editorial--dark" id="quiz-next-btn">
-                  Next Question →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- /CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
       </div>
     </section>
 
@@ -1947,6 +1993,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 
   <!-- Modular Application Scripts -->
-  <script type="module" src="./js/main.js?v=20261210a"></script>
+  <script type="module" src="./js/main.js?v=20261210b"></script>
 </body>
 </html>

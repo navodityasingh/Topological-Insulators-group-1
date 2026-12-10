@@ -2,8 +2,8 @@
  * ============================================================================
  * CONTENT CONFIGURATION — TOPOLOGICAL INSULATORS PRESENTATION WEBSITE
  * ============================================================================
- * Edit this file to update copy, equations, material parameters, slide tints,
- * and audience quiz questions without touching layout or animation logic.
+ * Edit this file to update copy, equations, material parameters, and slide tints
+ * without touching layout or animation logic.
  *
  * Inline math uses KaTeX delimiters: \( ... \) for inline, \[ ... \] for display.
  */
@@ -20,70 +20,8 @@ export const SLIDE_TINTS = {
   3: "rgba(126, 140, 105, 0.24)",       // Section 03 · Types & Materials: Sage moss
   4: "rgba(29, 59, 47, 0.14)",          // Section 04 · Applications: Forest tint
   5: "rgba(199, 180, 138, 0.22)",       // Section 05 · Challenges & Future: Warm sand
-  6: "rgba(126, 140, 105, 0.22)",       // Section 06 · Summary & Quiz: Sage moss
+  6: "rgba(126, 140, 105, 0.22)",       // Section 06 · Summary: Sage moss
 };
-
-/**
- * Editable Audience Quiz Questions (Section 06 · 6.2 Interactive Audience Quiz)
- */
-export const QUIZ_QUESTIONS = [
-  {
-    id: "q1",
-    question:
-      "What prevents a 2D or 3D topological insulator surface electron from undergoing 180° backscattering off a non-magnetic impurity?",
-    options: [
-      "The bulk bandgap completely reflects impurities away from the crystal",
-      "Spin-momentum locking requires a spin flip that scalar disorder cannot supply",
-      "Electrons travel faster than the Fermi velocity of the lattice",
-      "Superconducting Cooper pairs screen all lattice defects",
-    ],
-    answerIndex: 1,
-    explanation:
-      "Under time-reversal symmetry, reversing momentum (k → -k) requires flipping spin (↑ → ↓). Non-magnetic disorder preserves time-reversal symmetry, so the backscattering matrix element vanishes.",
-  },
-  {
-    id: "q2",
-    question:
-      "In our Z2Pack calculation on Bi₂Se₃, how is the 3D strong topological invariant ν₀ = 1 obtained from the two k₃ planes?",
-    options: [
-      "ν₀ = (Z₂(k₃=0) + Z₂(k₃=1/2)) mod 2 = (1 + 0) mod 2 = 1",
-      "ν₀ = Z₂(k₃=0) × Z₂(k₃=1/2) = 1 × 0 = 1",
-      "By integrating the density of states across the Se vacancies",
-      "From the genus of the Bi₂Se₃ atomic unit cell alone",
-    ],
-    answerIndex: 0,
-    explanation:
-      "The strong invariant is the mod-2 parity sum of the 2D Z₂ invariants on the time-reversal invariant planes k₃ = 0 (Z₂ = 1, odd WCC crossings) and k₃ = 1/2 (Z₂ = 0, even WCC crossings).",
-  },
-  {
-    id: "q3",
-    question:
-      "Why is Spin-Orbit Coupling (SOC) essential to turn Bi₂Se₃ into a topological insulator in DFT?",
-    options: [
-      "SOC shrinks the lattice constant by 20%",
-      "SOC removes all Se atoms from the surface layer",
-      "SOC inverts the conduction and valence band parities near the Γ point",
-      "SOC converts Bi₂Se₃ into a ferromagnetic metal",
-    ],
-    answerIndex: 2,
-    explanation:
-      "Without SOC, Bi₂Se₃ has trivial orbital ordering. Strong SOC in heavy Bi 6p and Se 4p states flips their band parities at Γ, creating a non-trivial Z₂ = 1 bulk phase.",
-  },
-  {
-    id: "q4",
-    question:
-      "Which material challenge currently limits pure edge/surface-dominated transport in bulk-grown Bi₂Se₃?",
-    options: [
-      "Its bulk bandgap (~0.33 eV) is smaller than room-temperature thermal energy",
-      "Intrinsic Selenium (Se) vacancies act as n-type donors that populate bulk states",
-      "Its quintuple layers dissolve immediately in vacuum",
-      "Time-reversal symmetry is spontaneously broken at 300 K",
-    ],
-    answerIndex: 1,
-    explanation:
-      "While Bi₂Se₃'s ~0.33 eV gap is >10× k_B T at 300 K, naturally occurring Se vacancies push the Fermi level into the bulk conduction band unless compensated or gated.",
-  },
-];
 
 export const SITE_CONFIG = {
   meta: {
@@ -124,7 +62,7 @@ export const SITE_CONFIG = {
       title: "Introduction",
       subtitle: "Understanding the basics",
       summary:
-        "Continuous deformation, five key electronic characteristics, and Bi₂Se₃, Bi₂Te₃, HgTe, Sb₂Te₃.",
+        "Continuous deformation, five key electronic characteristics, and Bi₂Se₃, Sb₂Te₃.",
       tag: "1.1 – 1.3",
     },
     {
@@ -164,10 +102,10 @@ export const SITE_CONFIG = {
     {
       index: "06",
       target: "#section-06",
-      title: "Summary and Quiz",
-      subtitle: "Conclusion & Interaction",
-      summary: "Core synthesis of topological electronics and interactive audience quiz.",
-      tag: "6.1 – 6.2",
+      title: "Summary",
+      subtitle: "Key takeaways and conclusion",
+      summary: "Core synthesis of topological electronics and closing conclusion.",
+      tag: "6.1",
     },
   ],
 
@@ -255,16 +193,8 @@ export const SITE_CONFIG = {
   },
 
   /* --------------------------------------------------------------------------
-   * SECTION 03 · TYPES & MATERIALS (PIPELINE + TABLE + OTHER CLASSES)
+   * SECTION 03 · TYPES & MATERIALS (MATERIALS TABLE + OTHER CLASSES)
    * -------------------------------------------------------------------------- */
-  pipeline: [
-    { step: "01", title: "QE SCF", detail: "Relativistic PBE + SOC self-consistent ground state" },
-    { step: "02", title: "QE NSCF", detail: "Dense k-grid along Γ–Z–F–Γ–L path" },
-    { step: "03", title: "Wannier90", detail: "30-orbital Bi-p / Se-p tight-binding projection" },
-    { step: "04", title: "Band Match", detail: "Verify DFT vs. Wannier90 interpolation (~0.33 eV)" },
-    { step: "05", title: "Z2Pack", detail: "WCC flow on k₃=0 & k₃=1/2 → ν₀ = 1" },
-  ],
-
   materials: {
     tableHeaders: ["Material", "Class", "Bulk Gap", "Key Signature", "Reference"],
     rows: [
@@ -275,30 +205,6 @@ export const SITE_CONFIG = {
         bandgap: "~0.33 eV (QE+SOC)",
         signature: "Single isolated Dirac cone at Γ; quintuple-layer van der Waals crystal",
         status: "This Study (Z2Pack)",
-      },
-      {
-        formula: "Bi₂Te₃",
-        name: "Bismuth Telluride",
-        dimension: "3D Strong TI",
-        bandgap: "~0.15 eV",
-        signature: "Hexagonal warping of surface Dirac cone; strong spin-orbit coupling",
-        status: "ARPES Benchmark",
-      },
-      {
-        formula: "HgTe / CdTe",
-        name: "Quantum Well",
-        dimension: "2D QSH TI",
-        bandgap: "~10–30 meV",
-        signature: "Quantized 2e²/h edge conductance above critical thickness d_c ≈ 6.3 nm",
-        status: "First 2D TI (2007)",
-      },
-      {
-        formula: "1T'-WTe₂",
-        name: "Monolayer Tungstate",
-        dimension: "2D Monolayer",
-        bandgap: "~45–55 meV",
-        signature: "Quantum spin Hall edge transport surviving up to ~100 K",
-        status: "High-T 2D TI",
       },
     ],
   },

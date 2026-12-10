@@ -1,9 +1,8 @@
 import {
   SITE_CONFIG,
   SLIDE_TINTS,
-  QUIZ_QUESTIONS,
   REFERENCES_DATA,
-} from "./content.config.js?v=20261210a";
+} from "./content.config.js?v=20261210b";
 import {
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
@@ -124,21 +123,6 @@ function hydrateContent() {
           <p class="card-body">${card.description}</p>
           <div class="bento-highlight">${card.highlight}</div>
         </article>`
-      )
-      .join("");
-  }
-
-  // Section 03.1: 5-Step Computational Pipeline
-  const pipelineBar = document.getElementById("pipeline-bar");
-  if (pipelineBar) {
-    pipelineBar.innerHTML = SITE_CONFIG.pipeline
-      .map(
-        (p) => `
-        <div class="pipeline-step">
-          <span class="mono-index">STEP ${p.step}</span>
-          <h4 class="pipeline-step-title">${p.title}</h4>
-          <p class="pipeline-step-detail">${p.detail}</p>
-        </div>`
       )
       .join("");
   }
@@ -729,108 +713,30 @@ async function setupBi2Se3Visualizers() {
 }
 
 /* ============================================================================
- * 7. INTERACTIVE AUDIENCE QUIZ (SECTION 06 · 6.2)
+ * 7. OPTIONAL IMAGE SLOTS (FALLBACK DIAGRAM UNTIL USER DROPS IMAGE IN ASSETS)
  * ============================================================================ */
-function setupQuiz() {
-  const progressLabel = document.getElementById("quiz-progress-label");
-  const scorePill = document.getElementById("quiz-score-pill");
-  const questionEl = document.getElementById("quiz-question");
-  const optionsEl = document.getElementById("quiz-options");
-  const feedbackEl = document.getElementById("quiz-feedback");
-  const feedbackStatus = document.getElementById("quiz-feedback-status");
-  const feedbackText = document.getElementById("quiz-feedback-text");
-  const prevBtn = document.getElementById("quiz-prev-btn");
-  const nextBtn = document.getElementById("quiz-next-btn");
-  const resetBtn = document.getElementById("quiz-reset-btn");
+function setupMediaImageSlots() {
+  document.querySelectorAll("[data-media-slot]").forEach((frame) => {
+    const img = frame.querySelector("[data-slot-img]");
+    const placeholder = frame.querySelector("[data-slot-placeholder]");
+    if (!img || !placeholder) return;
 
-  if (!questionEl || !optionsEl || !QUIZ_QUESTIONS.length) return;
+    const showFallback = () => {
+      img.hidden = true;
+      placeholder.hidden = false;
+    };
+    const showImage = () => {
+      img.hidden = false;
+      placeholder.hidden = true;
+    };
 
-  let qIndex = 0;
-  const selections = new Array(QUIZ_QUESTIONS.length).fill(null);
-
-  function getScore() {
-    return selections.reduce(
-      (sum, sel, idx) => sum + (sel === QUIZ_QUESTIONS[idx].answerIndex ? 1 : 0),
-      0
-    );
-  }
-
-  function renderQuiz() {
-    const q = QUIZ_QUESTIONS[qIndex];
-    const selected = selections[qIndex];
-    const answered = selected !== null;
-
-    if (progressLabel) {
-      progressLabel.textContent = `QUESTION ${qIndex + 1} OF ${QUIZ_QUESTIONS.length}`;
-    }
-    if (scorePill) {
-      scorePill.textContent = `Score: ${getScore()} / ${QUIZ_QUESTIONS.length}`;
-    }
-    questionEl.textContent = q.question;
-
-    optionsEl.innerHTML = q.options
-      .map((opt, idx) => {
-        let cls = "quiz-option";
-        if (answered) {
-          if (idx === q.answerIndex) cls += " is-correct";
-          else if (idx === selected) cls += " is-wrong";
-        }
-        return `
-          <button
-            type="button"
-            class="${cls}"
-            data-quiz-option="${idx}"
-            ${answered ? "disabled" : ""}
-          >
-            <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
-          </button>`;
-      })
-      .join("");
-
-    optionsEl.querySelectorAll("[data-quiz-option]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (selections[qIndex] !== null) return;
-        selections[qIndex] = Number(btn.dataset.quizOption);
-        renderQuiz();
-      });
-    });
-
-    if (feedbackEl && feedbackStatus && feedbackText) {
-      feedbackEl.hidden = !answered;
-      if (answered) {
-        const correct = selected === q.answerIndex;
-        feedbackStatus.textContent = correct ? "✓ CORRECT" : "✕ NOT QUITE";
-        feedbackStatus.classList.toggle("is-wrong", !correct);
-        feedbackText.textContent = q.explanation;
-      }
-    }
-
-    if (prevBtn) prevBtn.disabled = qIndex === 0;
-    if (nextBtn) {
-      nextBtn.textContent =
-        qIndex === QUIZ_QUESTIONS.length - 1 ? "Review First →" : "Next Question →";
-    }
-  }
-
-  prevBtn?.addEventListener("click", () => {
-    if (qIndex > 0) {
-      qIndex -= 1;
-      renderQuiz();
+    img.addEventListener("error", showFallback);
+    img.addEventListener("load", showImage);
+    if (img.complete) {
+      if (img.naturalWidth === 0) showFallback();
+      else showImage();
     }
   });
-
-  nextBtn?.addEventListener("click", () => {
-    qIndex = (qIndex + 1) % QUIZ_QUESTIONS.length;
-    renderQuiz();
-  });
-
-  resetBtn?.addEventListener("click", () => {
-    selections.fill(null);
-    qIndex = 0;
-    renderQuiz();
-  });
-
-  renderQuiz();
 }
 
 /* ============================================================================
@@ -920,7 +826,7 @@ function boot() {
   const { scrollToTarget } = setupScrollChoreography();
   setupPresentationAndTints(scrollToTarget);
   setupBi2Se3Visualizers();
-  setupQuiz();
+  setupMediaImageSlots();
   setupCharacteristicExpandAll();
   setupTypeTabs();
   setupApplicationTabs();
