@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -30,7 +30,7 @@
     crossorigin="anonymous"
   ></script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261210b" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261210c" />
 </head>
 <body>
   <!-- ========================================================================
@@ -144,7 +144,7 @@
           <h2 id="roadmap-heading" class="display-title">Presentation Overview</h2>
           <p class="section-lead">
             Select any chapter below to jump directly to its interactive physics demonstrations,
-            Bi₂Se₃ DFT &amp; Z2Pack calculations, or audience quiz.
+            Bi₂Se₃ DFT &amp; Z2Pack calculations, or closing summary.
           </p>
         </header>
 
@@ -408,14 +408,6 @@
                 <span class="material-example-formula">\(\text{Bi}_2\text{Se}_3\)</span>
               </span>
               <span class="material-example-pill">
-                <span>Bismuth Telluride</span>
-                <span class="material-example-formula">\(\text{Bi}_2\text{Te}_3\)</span>
-              </span>
-              <span class="material-example-pill">
-                <span>Mercury Telluride</span>
-                <span class="material-example-formula">\(\text{HgTe}\)</span>
-              </span>
-              <span class="material-example-pill">
                 <span>Antimony Telluride</span>
                 <span class="material-example-formula">\(\text{Sb}_2\text{Te}_3\)</span>
               </span>
@@ -432,13 +424,13 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 02 · PHYSICS — Why topological materials behave differently
+         SECTION 02 · TYPES AND MATERIALS — Different classes and examples
          ====================================================================== -->
     <section
       id="section-02"
       class="section section--light section--tinted"
       data-section="2"
-      data-talk-label="02 · Physics"
+      data-talk-label="02 · Types and Materials"
       aria-labelledby="sec02-heading"
     >
       <div class="container">
@@ -449,9 +441,520 @@
               <div class="section-meta">
                 <span class="mono-index">SECTION 02 / 06</span>
                 <span class="meta-divider">/</span>
+                <span class="mono-tag">Different classes and examples</span>
+              </div>
+              <h2 id="sec02-heading" class="display-title">Types &amp; Materials</h2>
+            </div>
+          </div>
+          <p class="section-lead">
+            Topological materials are classified according to their electronic band structures and
+            quantum properties. Each type exhibits different characteristics and has its own potential
+            applications.
+          </p>
+
+          <nav class="subnav-pills" aria-label="Section 02 subsections">
+            <a href="#sub-2-types" class="subnav-pill" data-scroll-to="#sub-2-types">2.1–2.5 Material Classes</a>
+            <a href="#bi2se3-explorer" class="subnav-pill" data-scroll-to="#bi2se3-explorer">Bi₂Se₃ DFT Explorer</a>
+          </nav>
+        </header>
+
+        <!-- 2.1 – 2.5 Topological Material Classes (5-Tab Selector + Embedded Bi2Se3 Explorer) -->
+        <!-- CONTENT SLOT: 2.1_BI2SE3_CASE_STUDY -->
+        <div id="sub-2-types" class="subsection-block" data-subsection="02 · Types &amp; Materials › Classes &amp; Bi₂Se₃">
+          <div class="subsection-head-row types-tabs-bar">
+            <div class="subsection-head">
+              <span class="sub-index">02</span>
+              <h3 class="subsection-title">Classes of Topological Materials</h3>
+            </div>
+            <div class="stage-pills" role="tablist" aria-label="Topological material classes">
+              <button type="button" class="stage-pill is-active" data-type-tab="ti" aria-pressed="true">
+                2.1 Topological Insulators
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="weyl" aria-pressed="false">
+                2.2 Weyl Semimetals
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="dirac" aria-pressed="false">
+                2.3 Dirac Semimetals
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="super" aria-pressed="false">
+                2.4 Topological Superconductors
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="hoti" aria-pressed="false">
+                2.5 Higher-Order Topological Materials
+              </button>
+              <button type="button" class="stage-pill" data-type-tab="all" aria-pressed="false">
+                View All 5
+              </button>
+            </div>
+          </div>
+
+          <!-- 2.1 Topological Insulators -->
+          <div class="types-panel" data-type-panel="ti">
+            <div class="subsection-head" id="sub-2-1">
+              <span class="sub-index">2.1</span>
+              <h4 class="subsection-title">Topological Insulators</h4>
+            </div>
+            <div class="type-points-grid">
+              <article class="concept-card concept-card--highlighted">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--active">Bulk vs. Boundary</span>
+                  <span class="mono-code">3D / 2D TI</span>
+                </div>
+                <h5 class="card-subtitle">Insulating Bulk, Conducting Edges</h5>
+                <p class="card-body">
+                  Insulating in their bulk but conducting along their surfaces or edges. Topological
+                  insulators prevent electrical conduction through their interior while allowing
+                  electrons to travel along their boundaries. This unusual combination is one of
+                  their most important characteristics.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">Symmetry</span>
+                  <span class="mono-code">TRS Protection</span>
+                </div>
+                <h5 class="card-subtitle">
+                  <a class="concept-term-link" href="./concepts.html?from=sub-2-types#backscattering-trs">Protected Surface States</a>
+                </h5>
+                <p class="card-body">
+                  Surface states are protected by topology and, in many cases, time-reversal
+                  symmetry. Their surface states are relatively resistant to certain types of
+                  scattering. This protection helps maintain conducting behaviour even in the
+                  presence of some impurities and defects.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">Example Material</span>
+                  <span class="mono-code">Bi₂Se₃</span>
+                </div>
+                <h5 class="card-subtitle">Bismuth Selenide (\(\text{Bi}_2\text{Se}_3\))</h5>
+                <p class="card-body">
+                  Example: Bismuth Selenide (\(\text{Bi}_2\text{Se}_3\)). This layered crystal is a
+                  prototypical 3D topological insulator used to study band inversion, bulk–boundary
+                  correspondence, and conducting surface states.
+                </p>
+              </article>
+            </div>
+
+            <!-- Embedded Interactive Bi2Se3 Band Structure Explorer & 3D Quintuple Layer -->
+            <div id="bi2se3-explorer" style="padding-top: 0.75rem;">
+              <div class="subsection-head">
+                <span class="sub-index">2.1a</span>
+                <h4 class="subsection-title">Bi₂Se₃ DFT &amp; Wannier90 Band Structure Explorer</h4>
+              </div>
+
+              <!-- Bi2Se3 DFT Band Structure Figure (with SOC vs. without SOC) -->
+              <div class="bands-explorer-card">
+                <div class="bands-toolbar">
+                  <div>
+                    <span class="mono-label">QUANTUM ESPRESSO DFT BAND STRUCTURE · Γ–Z–F–Γ–L</span>
+                    <div class="mono-readout">with SOC (black · inverted, ~0.33 eV gap) vs. without SOC (red)</div>
+                  </div>
+                  <span class="status-pill">PBE · Bulk Bi₂Se₃</span>
+                </div>
+
+                <figure class="bands-figure-frame">
+                  <img
+                    src="./assets/bi2se3_bands.jpg"
+                    alt="Bi2Se3 DFT electronic band structure along Gamma-Z-F-Gamma-L comparing with SOC (black) and without SOC (red)"
+                    class="bands-figure-img"
+                  />
+                  <figcaption class="z2-caption">
+                    Turning on Spin-Orbit Coupling (black) opens the characteristic inverted camel-back
+                    band structure near Γ compared to the un-inverted scalar-relativistic bands (red).
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Interactive 3D Bi2Se3 Quintuple Layer + Bulk/Surface Switch -->
+              <div class="z2-grid">
+                <div class="z2-stage-frame">
+                  <div class="z2-stage-hud">
+                    <span class="mono-label">3D QUINTUPLE LAYER (Se–Bi–Se–Bi–Se)</span>
+                    <span class="mono-code">DRAG TO ROTATE · c-AXIS ↑</span>
+                  </div>
+                  <div
+                    id="bi2se3-three-container"
+                    class="z2-three-canvas"
+                    aria-label="Interactive 3D Bi2Se3 quintuple layer ball-and-stick crystal model"
+                  ></div>
+                  <div class="z2-stage-legend">
+                    <span class="legend-chip"><span class="dot dot--amber"></span> Bi (Amber)</span>
+                    <span class="legend-chip"><span class="dot dot--cyan"></span> Se Surface</span>
+                    <span class="legend-chip"><span class="dot dot--muted"></span> Se Interior</span>
+                  </div>
+                </div>
+
+                <div class="z2-info-panel">
+                  <div class="z2-toggle-group" role="group" aria-label="Crystal phase view">
+                    <button type="button" class="z2-mode-btn is-active" id="btn-bulk-mode" data-crystal-mode="bulk">
+                      Show Bulk Insulator
+                    </button>
+                    <button type="button" class="z2-mode-btn" id="btn-surface-mode" data-crystal-mode="surface">
+                      Show Surface Conduction (ν₀ = 1)
+                    </button>
+                  </div>
+
+                  <div class="z2-mode-copy" id="z2-copy-bulk">
+                    <div class="z2-badge-row">
+                      <span class="phase-badge phase-badge--active">Bulk Gap ≈ 0.33 eV (QE + SOC)</span>
+                    </div>
+                    <p class="card-body">
+                      Bi₂Se₃ forms quintuple layers (Se–Bi–Se–Bi–Se) bound by weak van der Waals forces.
+                      Strong spin-orbit coupling inverts Bi 6p and Se 4p states at Γ while keeping the
+                      interior insulating.
+                    </p>
+                  </div>
+
+                  <div class="z2-mode-copy" id="z2-copy-surface" hidden>
+                    <div class="z2-badge-row">
+                      <span class="phase-badge phase-badge--cyan">Helical Surface States · ν₀ = 1</span>
+                    </div>
+                    <p class="card-body">
+                      At the top and bottom terminations,
+                      <a class="concept-term-link" href="./concepts.html?from=sub-2-types#bulk-boundary">bulk-boundary correspondence</a>
+                      mandates Dirac surface states with locked opposite spin-momentum helicities.
+                    </p>
+                    <p class="z2-caption">
+                      <em>
+                        Schematic of surface states protected by bulk ν₀ = 1 (surface states cited from
+                        literature; bulk invariant computed via Z2Pack).
+                      </em>
+                    </p>
+                  </div>
+
+                  <div class="z2-profile-box">
+                    <canvas
+                      id="bi2se3-profile-canvas"
+                      width="540"
+                      height="190"
+                      aria-label="2D quintuple layer bulk vs surface conduction schematic"
+                    ></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Benchmark Materials Table -->
+              <div class="table-shell">
+                <table class="materials-table">
+                  <thead id="materials-thead"></thead>
+                  <tbody id="materials-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.2 Weyl Semimetals -->
+          <div class="types-panel" data-type-panel="weyl" hidden>
+            <div class="subsection-head" id="sub-2-2">
+              <span class="sub-index">2.2</span>
+              <h4 class="subsection-title">
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-types#weyl-semimetals">Weyl Semimetals</a>
+              </h4>
+            </div>
+            <div class="weyl-split-layout">
+              <!-- Left Column: Core Physics & Properties -->
+              <div class="weyl-text-column">
+                <article class="concept-card">
+                  <div class="card-top">
+                    <span class="phase-badge">Momentum Nodes</span>
+                    <span class="mono-code">Opposite Chiralities</span>
+                  </div>
+                  <h5 class="card-subtitle">Weyl Points</h5>
+                  <p class="card-body">
+                    Contain special band-crossing points called Weyl points. Weyl semimetals have
+                    electronic energy bands that meet at specific points in momentum space. These
+                    points are known as Weyl points and are associated with opposite chiralities.
+                  </p>
+                </article>
+
+                <article class="concept-card">
+                  <div class="card-top">
+                    <span class="phase-badge phase-badge--cyan">Dispersion</span>
+                    <span class="mono-code">Massless Fermions</span>
+                  </div>
+                  <h5 class="card-subtitle">Cone-Like Dispersion</h5>
+                  <p class="card-body">
+                    Electrons near these points behave like massless particles in the ideal Weyl
+                    description. Near a Weyl point, the energy bands form a cone-like structure. The
+                    electrons behave as massless Weyl fermions, meaning they have zero effective mass
+                    in the ideal description near these points.
+                  </p>
+                </article>
+
+                <article class="concept-card">
+                  <div class="card-top">
+                    <span class="phase-badge">Surface States</span>
+                    <span class="mono-code">Open Arcs</span>
+                  </div>
+                  <h5 class="card-subtitle">
+                    <a class="concept-term-link" href="./concepts.html?from=sub-2-types#weyl-semimetals">Fermi Arcs</a>
+                  </h5>
+                  <p class="card-body">
+                    Exhibit special surface states called Fermi arcs. Fermi arcs are unusual surface
+                    states that connect the surface projections of Weyl points with opposite
+                    chirality. They are an important feature that distinguishes Weyl semimetals from
+                    ordinary electronic materials.
+                  </p>
+                </article>
+              </div>
+
+              <!-- Right Column: Dedicated Visual Frames for Weyl Semimetal Figures -->
+              <div class="weyl-media-column">
+                <!-- Figure 1: Weyl Cones & Chirality -->
+                <figure class="weyl-figure-card">
+                  <div class="weyl-figure-header">
+                    <span class="mono-label">FIGURE 2.2A · BULK WEYL CONES</span>
+                    <span class="mono-code">./assets/weyl_semimetal.png</span>
+                  </div>
+                  <div class="weyl-figure-frame" data-media-slot="2.2_WEYL_IMAGE">
+                    <!-- IMAGE SLOT: 2.2_WEYL_IMAGE -->
+                    <img
+                      src="./assets/weyl_semimetal.png"
+                      alt="Weyl semimetal linear cone dispersion showing paired Weyl points of opposite chirality"
+                      class="weyl-figure-img"
+                      data-slot-img
+                      hidden
+                    />
+                    <div class="weyl-figure-placeholder" data-slot-placeholder>
+                      <svg
+                        class="weyl-diagram-svg"
+                        viewBox="0 0 420 200"
+                        role="img"
+                        aria-label="Schematic diagram of paired Weyl cones with opposite chirality (+1 and -1) in momentum space"
+                      >
+                        <line x1="28" y1="100" x2="392" y2="100" stroke="#5c6b58" stroke-width="1" stroke-dasharray="4 4" />
+                        <text x="372" y="92" fill="#5c6b58" font-family="JetBrains Mono, monospace" font-size="10">E_F</text>
+                        <!-- Left Weyl Cone (+1) -->
+                        <polygon points="120,100 66,34 174,34" fill="rgba(126,140,105,0.22)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <polygon points="120,100 66,166 174,166" fill="rgba(126,140,105,0.14)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <circle cx="120" cy="100" r="5" fill="#7e8c69" stroke="#1d3b2f" stroke-width="1.5" />
+                        <text x="92" y="24" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">W⁺ (+1)</text>
+                        <!-- Right Weyl Cone (-1) -->
+                        <polygon points="300,100 246,34 354,34" fill="rgba(199,180,138,0.28)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <polygon points="300,100 246,166 354,166" fill="rgba(199,180,138,0.18)" stroke="#1d3b2f" stroke-width="1.8" />
+                        <circle cx="300" cy="100" r="5" fill="#c7b48a" stroke="#1d3b2f" stroke-width="1.5" />
+                        <text x="272" y="24" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">W⁻ (−1)</text>
+                        <!-- Momentum axis -->
+                        <text x="176" y="190" fill="#364f44" font-family="JetBrains Mono, monospace" font-size="10">Momentum k →</text>
+                      </svg>
+                      <span class="weyl-slot-hint">Drop <code>weyl_semimetal.png</code> in <code>assets/</code> to replace schematic</span>
+                    </div>
+                  </div>
+                  <figcaption class="weyl-figure-caption">
+                    Linear 3D Weyl cones meeting at isolated momentum-space nodes \(W^+\) and \(W^-\)
+                    of opposite chirality (Berry-curvature source and sink).
+                  </figcaption>
+                </figure>
+
+                <!-- Figure 2: Second Captionable Figure Slot (Fermi Arcs / Material Plot) -->
+                <figure class="weyl-figure-card">
+                  <div class="weyl-figure-header">
+                    <span class="mono-label">FIGURE 2.2B · SURFACE FERMI ARCS</span>
+                    <span class="mono-code">./assets/weyl_fermi_arcs.png</span>
+                  </div>
+                  <div class="weyl-figure-frame" data-media-slot="2.2_WEYL_IMAGE_2">
+                    <!-- IMAGE SLOT: 2.2_WEYL_IMAGE_2 -->
+                    <img
+                      src="./assets/weyl_fermi_arcs.png"
+                      alt="Surface Fermi arcs connecting projections of opposite-chirality Weyl points on the surface Brillouin zone"
+                      class="weyl-figure-img"
+                      data-slot-img
+                      hidden
+                    />
+                    <div class="weyl-figure-placeholder" data-slot-placeholder>
+                      <svg
+                        class="weyl-diagram-svg"
+                        viewBox="0 0 420 180"
+                        role="img"
+                        aria-label="Schematic diagram of open surface Fermi arcs bridging surface projections of Weyl points"
+                      >
+                        <rect x="65" y="22" width="290" height="126" rx="10" fill="#fbf9f3" stroke="#364f44" stroke-width="1.5" />
+                        <text x="78" y="42" fill="#5c6b58" font-family="JetBrains Mono, monospace" font-size="10">Surface Brillouin Zone (kₓ, kᵧ)</text>
+                        <!-- Fermi arcs -->
+                        <path d="M 140 88 Q 210 52 280 88" fill="none" stroke="#1d3b2f" stroke-width="2.5" />
+                        <path d="M 140 88 Q 210 124 280 88" fill="none" stroke="#7e8c69" stroke-width="2.2" stroke-dasharray="6 4" />
+                        <circle cx="140" cy="88" r="6" fill="#7e8c69" stroke="#1d3b2f" stroke-width="1.6" />
+                        <circle cx="280" cy="88" r="6" fill="#c7b48a" stroke="#1d3b2f" stroke-width="1.6" />
+                        <text x="128" y="114" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">W⁺</text>
+                        <text x="270" y="114" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">W⁻</text>
+                        <text x="176" y="56" fill="#1d3b2f" font-family="JetBrains Mono, monospace" font-size="10">Top Fermi Arc</text>
+                        <text x="168" y="132" fill="#5c6b58" font-family="JetBrains Mono, monospace" font-size="10">Bottom Fermi Arc</text>
+                      </svg>
+                      <span class="weyl-slot-hint">Drop <code>weyl_fermi_arcs.png</code> in <code>assets/</code> for Figure 2</span>
+                    </div>
+                  </div>
+                  <figcaption class="weyl-figure-caption">
+                    Open surface Fermi arcs linking the surface projections of opposite-chirality Weyl
+                    nodes across the surface Brillouin zone.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.3 Dirac Semimetals -->
+          <div class="types-panel" data-type-panel="dirac" hidden>
+            <div class="subsection-head" id="sub-2-3">
+              <span class="sub-index">2.3</span>
+              <h4 class="subsection-title">Dirac Semimetals</h4>
+            </div>
+            <div class="type-points-grid">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">Band Crossings</span>
+                  <span class="mono-code">Dirac Points</span>
+                </div>
+                <h5 class="card-subtitle">Protected Dirac Crossings</h5>
+                <p class="card-body">
+                  Possess electronic band crossings known as Dirac points. In Dirac semimetals,
+                  electronic energy bands meet at specific points called Dirac points. These points
+                  produce unusual electronic structures that are different from those of conventional
+                  semiconductors.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">Transport</span>
+                  <span class="mono-code">Quantum Transport</span>
+                </div>
+                <h5 class="card-subtitle">Distinctive Charge Transport</h5>
+                <p class="card-body">
+                  Exhibit unusual electronic transport properties. Their electronic structure can
+                  lead to distinctive charge transport behaviour, making them interesting materials
+                  for studying quantum electronic phenomena.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">Research Platform</span>
+                  <span class="mono-code">Future Electronics</span>
+                </div>
+                <h5 class="card-subtitle">Quantum Electronic Candidates</h5>
+                <p class="card-body">
+                  Important candidates for studying advanced quantum electronic behaviour. Dirac
+                  semimetals provide a platform for investigating the relationship between
+                  electronic band structures and quantum properties, with potential relevance to
+                  future electronic technologies.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 2.4 Topological Superconductors -->
+          <div class="types-panel" data-type-panel="super" hidden>
+            <div class="subsection-head" id="sub-2-4">
+              <span class="sub-index">2.4</span>
+              <h4 class="subsection-title">Topological Superconductors</h4>
+            </div>
+            <div class="type-points-grid">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">Hybrid Phase</span>
+                  <span class="mono-code">SC + Topology</span>
+                </div>
+                <h5 class="card-subtitle">Topological Superconductivity</h5>
+                <p class="card-body">
+                  Combine superconductivity with non-trivial topological properties. These materials
+                  exhibit superconducting behaviour along with special topological characteristics.
+                  This combination makes them an important area of research in quantum materials.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">Boundary Modes</span>
+                  <span class="mono-code">Majorana Modes</span>
+                </div>
+                <h5 class="card-subtitle">Majorana Fermions</h5>
+                <p class="card-body">
+                  May support Majorana fermions. Certain topological superconductors are predicted to
+                  support Majorana fermions at their boundaries or defects. These particles have
+                  attracted considerable interest because of their unusual quantum properties.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">Qubits</span>
+                  <span class="mono-code">Fault Tolerance</span>
+                </div>
+                <h5 class="card-subtitle">Quantum Computing Applications</h5>
+                <p class="card-body">
+                  Being investigated for quantum computing applications. Their potential ability to
+                  support more stable quantum information makes them promising candidates for future
+                  quantum computing technologies.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 2.5 Higher-Order Topological Materials -->
+          <div class="types-panel" data-type-panel="hoti" hidden>
+            <div class="subsection-head" id="sub-2-5">
+              <span class="sub-index">2.5</span>
+              <h4 class="subsection-title">Higher-Order Topological Materials</h4>
+            </div>
+            <div class="type-points-grid type-points-grid--two">
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge phase-badge--cyan">Boundaries</span>
+                  <span class="mono-code">Hinges &amp; Corners</span>
+                </div>
+                <h5 class="card-subtitle">Lower-Dimensional Boundary States</h5>
+                <p class="card-body">
+                  Support conducting states at lower-dimensional boundaries, such as corners and
+                  hinges. Unlike conventional topological materials, where conducting states are
+                  generally found along surfaces or edges, higher-order topological materials can
+                  support conducting states at corners or hinges.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="card-top">
+                  <span class="phase-badge">Extension</span>
+                  <span class="mono-code">d − 2 / d − 3 Modes</span>
+                </div>
+                <h5 class="card-subtitle">Extending Surface &amp; Edge Conduction</h5>
+                <p class="card-body">
+                  Extend the concept of topological surface and edge conduction. They demonstrate
+                  that topological conduction is not limited to ordinary surfaces and edges.
+                  Instead, it can also appear at boundaries of even lower dimensions.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <!-- /CONTENT SLOT: 2.1_BI2SE3_CASE_STUDY -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03 · PHYSICS — Why topological materials behave differently
+         ====================================================================== -->
+    <section
+      id="section-03"
+      class="section section--light"
+      data-section="3"
+      data-talk-label="03 · Physics"
+      aria-labelledby="sec03-heading"
+    >
+      <div class="container">
+        <header class="section-header">
+          <div class="section-head-badge-row">
+            <span class="section-num-badge">03</span>
+            <div>
+              <div class="section-meta">
+                <span class="mono-index">SECTION 03 / 06</span>
+                <span class="meta-divider">/</span>
                 <span class="mono-tag">Why topological materials behave differently</span>
               </div>
-              <h2 id="sec02-heading" class="display-title">Physics &amp; Concept Diagrams</h2>
+              <h2 id="sec03-heading" class="display-title">Physics &amp; Concept Diagrams</h2>
             </div>
           </div>
           <p class="section-lead">
@@ -461,22 +964,22 @@
             materials.
           </p>
 
-          <nav class="subnav-pills" aria-label="Section 02 subsections">
-            <a href="#sub-2-1" class="subnav-pill" data-scroll-to="#sub-2-1">2.1 Band Structure &amp; SOC</a>
-            <a href="#sub-2-2" class="subnav-pill" data-scroll-to="#sub-2-2">2.2 Z₂ Invariants &amp; WCC Flow</a>
-            <a href="#sub-2-3" class="subnav-pill" data-scroll-to="#sub-2-3">2.3 Quantum Mechanisms</a>
-            <a href="#sub-2-4" class="subnav-pill" data-scroll-to="#sub-2-4">2.4 Quantum Phenomena</a>
+          <nav class="subnav-pills" aria-label="Section 03 subsections">
+            <a href="#sub-3-1" class="subnav-pill" data-scroll-to="#sub-3-1">3.1 Band Structure &amp; SOC</a>
+            <a href="#sub-3-2" class="subnav-pill" data-scroll-to="#sub-3-2">3.2 Z₂ Invariants &amp; WCC Flow</a>
+            <a href="#sub-3-3" class="subnav-pill" data-scroll-to="#sub-3-3">3.3 Core Quantum Mechanics</a>
+            <a href="#sub-3-4" class="subnav-pill" data-scroll-to="#sub-3-4">3.4 Quantum Phenomena</a>
           </nav>
         </header>
 
-        <!-- 2.1 Band Structure & Spin-Orbit Coupling (SOC) -->
-        <!-- CONTENT SLOT: 2.1_BAND_INVERSION -->
-        <div id="sub-2-1" class="subsection-block" data-subsection="02 · Physics › 2.1 Band Structure &amp; SOC">
+        <!-- 3.1 Band Structure & Spin-Orbit Coupling (SOC) -->
+        <!-- CONTENT SLOT: 3.1_BAND_INVERSION -->
+        <div id="sub-3-1" class="subsection-block" data-subsection="03 · Physics › 3.1 Band Structure &amp; SOC">
           <div class="subsection-head">
-            <span class="sub-index">2.1</span>
+            <span class="sub-index">3.1</span>
             <h3 class="subsection-title">
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-1#band-inversion">Band Structure</a> &amp;
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-1#soc-dirac">Spin-Orbit Coupling (SOC)</a>
+              <a class="concept-term-link" href="./concepts.html?from=sub-3-1#band-inversion">Band Structure</a> &amp;
+              <a class="concept-term-link" href="./concepts.html?from=sub-3-1#soc-dirac">Spin-Orbit Coupling (SOC)</a>
             </h3>
           </div>
 
@@ -540,15 +1043,15 @@
             </article>
           </div>
         </div>
-        <!-- /CONTENT SLOT: 2.1_BAND_INVERSION -->
+        <!-- /CONTENT SLOT: 3.1_BAND_INVERSION -->
 
-        <!-- 2.2 Topological Invariants (Z2 & WCC Flow) -->
-        <!-- CONTENT SLOT: 2.2_Z2_WCC_FLOW -->
-        <div id="sub-2-2" class="subsection-block" data-subsection="02 · Physics › 2.2 Z₂ Invariants &amp; WCC Flow">
+        <!-- 3.2 Topological Invariants (Z2 & WCC Flow) -->
+        <!-- CONTENT SLOT: 3.2_Z2_WCC_FLOW -->
+        <div id="sub-3-2" class="subsection-block" data-subsection="03 · Physics › 3.2 Z₂ Invariants &amp; WCC Flow">
           <div class="subsection-head">
-            <span class="sub-index">2.2</span>
+            <span class="sub-index">3.2</span>
             <h3 class="subsection-title">
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-2#berry-z2">Topological Invariants (Z₂ &amp; Wannier Charge Centre Flow)</a>
+              <a class="concept-term-link" href="./concepts.html?from=sub-3-2#berry-z2">Topological Invariants (Z₂ &amp; Wannier Charge Centre Flow)</a>
             </h3>
           </div>
 
@@ -645,17 +1148,14 @@
             <span class="plane-badge plane-badge--cyan">ν₀ = 1</span>
           </div>
         </div>
-        <!-- /CONTENT SLOT: 2.2_Z2_WCC_FLOW -->
+        <!-- /CONTENT SLOT: 3.2_Z2_WCC_FLOW -->
 
-        <!-- 2.3 Core Quantum Mechanisms & Diagrams -->
-        <!-- CONTENT SLOT: 2.3_SPIN_MOMENTUM -->
-        <div id="sub-2-3" class="subsection-block" data-subsection="02 · Physics › 2.3 Core Quantum Mechanisms">
+        <!-- 3.3 Core Quantum Mechanics & Diagrams -->
+        <!-- CONTENT SLOT: 3.3_SPIN_MOMENTUM -->
+        <div id="sub-3-3" class="subsection-block" data-subsection="03 · Physics › 3.3 Core Quantum Mechanics">
           <div class="subsection-head">
-            <span class="sub-index">2.3</span>
-            <h3 class="subsection-title">
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a> &amp;
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Core Quantum Mechanisms</a>
-            </h3>
+            <span class="sub-index">3.3</span>
+            <h3 class="subsection-title">Core Quantum Mechanics</h3>
           </div>
           <div class="bento-grid" id="properties-bento-grid" style="margin-bottom: 1.75rem;">
             <!-- 3 Bento Cards populated from SITE_CONFIG.properties.cards -->
@@ -665,10 +1165,10 @@
             <article class="concept-card">
               <div class="card-top">
                 <span class="phase-badge">Relativistic Mechanism</span>
-                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#soc-dirac">Concepts →</a>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-3-3#soc-dirac">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#soc-dirac">Spin-Orbit Coupling (SOC)</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-3#soc-dirac">Spin-Orbit Coupling (SOC)</a>
               </h4>
               <p class="card-body">
                 Spin-orbit coupling is the interaction between an electron's spin and its orbital
@@ -683,10 +1183,10 @@
             <article class="concept-card">
               <div class="card-top">
                 <span class="phase-badge phase-badge--cyan">Helical Texture</span>
-                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Concepts →</a>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-3-3#spin-momentum-locking">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-3#spin-momentum-locking">Spin-Momentum Locking</a>
               </h4>
               <p class="card-body">
                 The spin orientation of an electron is related to its direction of movement.
@@ -702,10 +1202,10 @@
             <article class="concept-card">
               <div class="card-top">
                 <span class="phase-badge">Parity Flip</span>
-                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#band-inversion">Concepts →</a>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-3-3#band-inversion">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#band-inversion">Band Inversion</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-3#band-inversion">Band Inversion</a>
               </h4>
               <p class="card-body">
                 Band inversion occurs when the normal ordering of electronic energy bands is
@@ -720,10 +1220,10 @@
             <article class="concept-card">
               <div class="card-top">
                 <span class="phase-badge phase-badge--cyan">Classification Indices</span>
-                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#berry-z2">Concepts →</a>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-3-3#berry-z2">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#berry-z2">Topological Invariants</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-3#berry-z2">Topological Invariants</a>
               </h4>
               <p class="card-body" style="margin-bottom: 0.5rem;">
                 These are mathematical quantities used to distinguish different topological phases of
@@ -747,10 +1247,10 @@
             <article class="concept-card">
               <div class="card-top">
                 <span class="phase-badge">Interface Principle</span>
-                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#bulk-boundary">Concepts →</a>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-3-3#bulk-boundary">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#bulk-boundary">Bulk-Boundary Correspondence</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-3#bulk-boundary">Bulk-Boundary Correspondence</a>
               </h4>
               <p class="card-body">
                 This principle explains why conducting states can appear at the boundary between
@@ -764,10 +1264,10 @@
             <article class="concept-card">
               <div class="card-top">
                 <span class="phase-badge">TRS Protection</span>
-                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Concepts →</a>
+                <a class="mono-code concept-term-link" href="./concepts.html?from=sub-3-3#backscattering-trs">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Suppression of Backscattering</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-3#backscattering-trs">Suppression of Backscattering</a>
               </h4>
               <p class="card-body">
                 Backscattering occurs when electrons are scattered into states travelling in the
@@ -780,15 +1280,15 @@
             </article>
           </div>
         </div>
-        <!-- /CONTENT SLOT: 2.3_SPIN_MOMENTUM -->
+        <!-- /CONTENT SLOT: 3.3_SPIN_MOMENTUM -->
 
-        <!-- 2.4 Important Quantum Phenomena -->
-        <!-- CONTENT SLOT: 2.4_QUANTUM_PHENOMENA -->
-        <div id="sub-2-4" class="subsection-block" data-subsection="02 · Physics › 2.4 Important Quantum Phenomena">
+        <!-- 3.4 Important Quantum Phenomena -->
+        <!-- CONTENT SLOT: 3.4_QUANTUM_PHENOMENA -->
+        <div id="sub-3-4" class="subsection-block" data-subsection="03 · Physics › 3.4 Important Quantum Phenomena">
           <div class="subsection-head">
-            <span class="sub-index">2.4</span>
+            <span class="sub-index">3.4</span>
             <h3 class="subsection-title">
-              <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Important Quantum Phenomena</a>
+              <a class="concept-term-link" href="./concepts.html?from=sub-3-4#hall-effects">Important Quantum Phenomena</a>
             </h3>
           </div>
           <div class="outlook-grid" style="margin-bottom: 0;">
@@ -798,7 +1298,7 @@
                 <span class="status-pill">Strong B-Field</span>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Quantum Hall Effect</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-4#hall-effects">Quantum Hall Effect</a>
               </h4>
               <p class="card-body">
                 Produces quantised Hall conductance under a strong external magnetic field. In this
@@ -814,7 +1314,7 @@
                 <span class="status-pill">Zero B-Field · Z₂</span>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Quantum Spin Hall Effect</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-4#hall-effects">Quantum Spin Hall Effect</a>
               </h4>
               <p class="card-body">
                 Supports conducting edge states with opposite spins travelling in opposite
@@ -830,7 +1330,7 @@
                 <span class="status-pill">Intrinsic Magnetism</span>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-4#hall-effects">Quantum Anomalous Hall Effect</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-3-4#hall-effects">Quantum Anomalous Hall Effect</a>
               </h4>
               <p class="card-body">
                 Produces quantised Hall resistance without requiring an external magnetic field, due
@@ -1790,13 +2290,13 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 06 · SUMMARY AND QUIZ — Conclusion & Interaction
+         SECTION 06 · SUMMARY — Key takeaways and conclusion
          ====================================================================== -->
     <section
       id="section-06"
       class="section section--light section--tinted section--closing"
       data-section="6"
-      data-talk-label="06 · Summary &amp; Quiz"
+      data-talk-label="06 · Summary"
       aria-labelledby="sec06-heading"
     >
       <div class="container">
@@ -1807,21 +2307,20 @@
               <div class="section-meta">
                 <span class="mono-index">SECTION 06 / 06</span>
                 <span class="meta-divider">/</span>
-                <span class="mono-tag">Conclusion &amp; Interaction</span>
+                <span class="mono-tag">Key takeaways and conclusion</span>
               </div>
-              <h2 id="sec06-heading" class="display-title">Summary &amp; Quiz</h2>
+              <h2 id="sec06-heading" class="display-title">Summary</h2>
             </div>
           </div>
 
           <nav class="subnav-pills" aria-label="Section 06 subsections">
             <a href="#sub-6-1" class="subnav-pill" data-scroll-to="#sub-6-1">6.1 Conclusion</a>
-            <a href="#sub-6-2" class="subnav-pill" data-scroll-to="#sub-6-2">6.2 Interactive Audience Quiz</a>
           </nav>
         </header>
 
         <!-- 6.1 Conclusion -->
         <!-- CONTENT SLOT: 6.1_KEY_TAKEAWAYS -->
-        <div id="sub-6-1" class="subsection-block" data-subsection="06 · Summary &amp; Quiz › 6.1 Conclusion">
+        <div id="sub-6-1" class="subsection-block" data-subsection="06 · Summary › 6.1 Conclusion">
           <div class="subsection-head">
             <span class="sub-index">6.1</span>
             <h3 class="subsection-title">Conclusion</h3>
@@ -1838,42 +2337,6 @@
           </div>
         </div>
         <!-- /CONTENT SLOT: 6.1_KEY_TAKEAWAYS -->
-
-        <!-- 6.2 Interactive Audience Quiz -->
-        <!-- CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
-        <div id="sub-6-2" class="subsection-block" data-subsection="06 · Summary &amp; Quiz › 6.2 Interactive Quiz">
-          <div class="subsection-head">
-            <span class="sub-index">6.2</span>
-            <h3 class="subsection-title">Interactive Audience Quiz</h3>
-          </div>
-
-          <div class="quiz-shell" id="quiz-shell">
-            <div class="quiz-top-bar">
-              <span class="mono-label" id="quiz-progress-label">QUESTION 1 OF 4</span>
-              <div class="quiz-score-pill" id="quiz-score-pill">Score: 0 / 4</div>
-            </div>
-
-            <h4 class="quiz-question" id="quiz-question"></h4>
-
-            <div class="quiz-options" id="quiz-options" role="radiogroup" aria-label="Quiz answer choices"></div>
-
-            <div class="quiz-feedback" id="quiz-feedback" hidden>
-              <div class="quiz-feedback-status" id="quiz-feedback-status"></div>
-              <p class="quiz-feedback-text" id="quiz-feedback-text"></p>
-            </div>
-
-            <div class="quiz-nav-bar">
-              <button type="button" class="z2-output-toggle" id="quiz-prev-btn">← Previous</button>
-              <div class="quiz-nav-right">
-                <button type="button" class="z2-output-toggle" id="quiz-reset-btn">Reset Quiz</button>
-                <button type="button" class="btn-editorial btn-editorial--dark" id="quiz-next-btn">
-                  Next Question →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- /CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
       </div>
     </section>
 
@@ -1968,6 +2431,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 
   <!-- Modular Application Scripts -->
-  <script type="module" src="./js/main.js?v=20261210a"></script>
+  <script type="module" src="./js/main.js?v=20261210d"></script>
 </body>
 </html>

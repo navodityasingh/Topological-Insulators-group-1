@@ -151,7 +151,7 @@ export const CONCEPT_NODES = [
     domain: "materials",
     icon: "TI",
     title: "Topological Insulators",
-    subtitle: "Bi₂Se₃, Bi₂Te₃, HgTe, Bismuthene",
+    subtitle: "Bi₂Se₃, Sb₂Te₃, Bismuthene",
     intro:
       "Materials with an insulating bulk gap (e.g., ~0.33 eV in Bi₂Se₃) and mandatory Dirac surface or edge conduction. First experimentally realized in 2007 and recognized by the 2016 Nobel Prize.",
     image: "",
@@ -163,7 +163,7 @@ export const CONCEPT_NODES = [
     title: "Quantum Spin Hall Effect",
     subtitle: "2D helical edge channels",
     intro:
-      "A zero-magnetic-field 2D topological phase (e.g., HgTe/CdTe quantum wells) carrying counter-propagating opposite-spin channels along sample edges with quantized 2e²/h conductance.",
+      "A zero-magnetic-field 2D topological phase carrying counter-propagating opposite-spin channels along sample edges with quantized 2e²/h conductance.",
     image: "",
   },
   {
