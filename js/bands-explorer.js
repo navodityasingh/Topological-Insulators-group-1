@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Bi2Se3 BAND STRUCTURE EXPLORER (SECTION 03 · 3.1 CASE STUDY)
+ * Bi2Se3 BAND STRUCTURE EXPLORER (SECTION 02 · 2.1 CASE STUDY)
  * ============================================================================
  * Attempts to load `./bi2se3_bands.json` and falls back to a physically faithful
  * Γ–Z–F–Γ–L dispersion preview if the JSON file is not yet in the workspace.
