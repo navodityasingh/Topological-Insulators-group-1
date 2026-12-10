@@ -25,6 +25,7 @@
   --spin-amber: #c7b48a;
 
   /* Typography */
+  --font-hero: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -314,15 +315,18 @@ body.is-at-hero .scroll-progress-bar {
 }
 
 .display-title--hero {
-  font-size: clamp(2.8rem, 5.5vw, 4.75rem);
-  line-height: 1.02;
+  font-family: var(--font-hero);
+  font-weight: 600;
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--ink-on-dark);
   margin-bottom: 1.25rem;
 }
 
 .title-italic {
   display: block;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--bg-light);
 }
