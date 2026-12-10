@@ -2,7 +2,7 @@ import {
   SITE_CONFIG,
   SLIDE_TINTS,
   REFERENCES_DATA,
-} from "./content.config.js?v=20261210d";
+} from "./content.config.js?v=20261210b";
 import {
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
@@ -95,7 +95,7 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 03.1: Conventional vs. Topological bullets
+  // Section 02.1: Conventional vs. Topological bullets
   const convList = document.getElementById("conventional-bullets");
   if (convList) {
     convList.innerHTML = SITE_CONFIG.coreConcept.cards.conventional.bulletPoints
@@ -109,7 +109,7 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 03.3: 3-Column Bento Grid
+  // Section 02.3: 3-Column Bento Grid
   const bentoGrid = document.getElementById("properties-bento-grid");
   if (bentoGrid) {
     bentoGrid.innerHTML = SITE_CONFIG.properties.cards
@@ -127,7 +127,7 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 02.1: Materials Table
+  // Section 03.1: Materials Table
   const thead = document.getElementById("materials-thead");
   const tbody = document.getElementById("materials-tbody");
   if (thead && tbody) {
@@ -330,7 +330,7 @@ function setupInteractiveWidgets() {
   });
   setAnalogyStage(0);
 
-  // Section 03.1: Band Inversion Slider & Cards
+  // Section 02.1: Band Inversion Slider & Cards
   const slider = document.getElementById("band-inversion-slider");
   const readout = document.getElementById("inversion-readout");
   const convCard = document.getElementById("card-conventional");
@@ -605,7 +605,7 @@ function setupPresentationAndTints(scrollToTarget) {
 }
 
 /* ============================================================================
- * 6. BI2SE3 Z2 & CRYSTAL INTERACTIVE VISUALIZERS (SECTIONS 02.1 & 03.2)
+ * 6. BI2SE3 Z2 & CRYSTAL INTERACTIVE VISUALIZERS (SECTIONS 02.2 & 03.1)
  * ============================================================================ */
 async function setupBi2Se3Visualizers() {
   const modeBtns = document.querySelectorAll("[data-crystal-mode]");
@@ -740,7 +740,7 @@ function setupMediaImageSlots() {
 }
 
 /* ============================================================================
- * 8. INTERACTIVE EXPANDERS & SECTION 02 / 04 TAB CONTROLLERS
+ * 8. INTERACTIVE EXPANDERS & SECTION 03 / 04 TAB CONTROLLERS
  * ============================================================================ */
 function setupCharacteristicExpandAll() {
   const toggleBtn = document.getElementById("toggle-all-characteristics");

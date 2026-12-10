@@ -16,8 +16,8 @@ export const SLIDE_TINTS = {
   cover: "rgba(29, 59, 47, 0.22)",     // Cover / Hero: Deep forest
   roadmap: "rgba(199, 180, 138, 0.22)", // Roadmap Grid: Warm sand
   1: "rgba(126, 140, 105, 0.20)",       // Section 01 · Introduction: Sage moss
-  2: "rgba(199, 180, 138, 0.24)",       // Section 02 · Types & Materials: Warm sand
-  3: "rgba(126, 140, 105, 0.24)",       // Section 03 · Physics: Sage moss
+  2: "rgba(199, 180, 138, 0.24)",       // Section 02 · Physics: Warm sand
+  3: "rgba(126, 140, 105, 0.24)",       // Section 03 · Types & Materials: Sage moss
   4: "rgba(29, 59, 47, 0.14)",          // Section 04 · Applications: Forest tint
   5: "rgba(199, 180, 138, 0.22)",       // Section 05 · Challenges & Future: Warm sand
   6: "rgba(126, 140, 105, 0.22)",       // Section 06 · Summary: Sage moss
@@ -62,26 +62,26 @@ export const SITE_CONFIG = {
       title: "Introduction",
       subtitle: "Understanding the basics",
       summary:
-        "Continuous deformation, five key electronic characteristics, and introductory concepts.",
+        "Continuous deformation, five key electronic characteristics, and Bi₂Se₃, Sb₂Te₃.",
       tag: "1.1 – 1.3",
     },
     {
       index: "02",
       target: "#section-02",
-      title: "Types and Materials",
-      subtitle: "Different classes and examples",
-      summary:
-        "Topological insulators (Bi₂Se₃ DFT study), Sb₂Te₃, Weyl & Dirac semimetals, superconductors, and higher-order topological phases.",
-      tag: "2.1 – 2.5",
-    },
-    {
-      index: "03",
-      target: "#section-03",
       title: "Physics",
       subtitle: "Why topological materials behave differently",
       summary:
         "SOC, spin-momentum locking, band inversion, Z₂ / WCC horizontal-line test, and Hall effects.",
-      tag: "3.1 – 3.4",
+      tag: "2.1 – 2.4",
+    },
+    {
+      index: "03",
+      target: "#section-03",
+      title: "Types and Materials",
+      subtitle: "Different classes and examples",
+      summary:
+        "Topological insulators (Bi₂Se₃ DFT study), Weyl & Dirac semimetals, superconductors, and higher-order phases.",
+      tag: "3.1 – 3.5",
     },
     {
       index: "04",
@@ -128,7 +128,7 @@ export const SITE_CONFIG = {
   },
 
   /* --------------------------------------------------------------------------
-   * SECTION 03 · PHYSICS
+   * SECTION 02 · PHYSICS
    * -------------------------------------------------------------------------- */
   coreConcept: {
     slider: {
@@ -150,10 +150,10 @@ export const SITE_CONFIG = {
         badge: "Topological Phase · ν = 1",
         title: "Topological Insulator",
         description:
-          'Strong <a class="concept-term-link" href="./concepts.html?from=sub-3-1#soc-dirac">spin-orbit coupling</a> inverts conduction and valence band parities (<a class="concept-term-link" href="./concepts.html?from=sub-3-1#band-inversion">band inversion</a>). To reconnect to the trivial vacuum, the gap must close right at the surface.',
+          'Strong <a class="concept-term-link" href="./concepts.html?from=sub-2-1#soc-dirac">spin-orbit coupling</a> inverts conduction and valence band parities (<a class="concept-term-link" href="./concepts.html?from=sub-2-1#band-inversion">band inversion</a>). To reconnect to the trivial vacuum, the gap must close right at the surface.',
         bulletPoints: [
           "Gapless Dirac surface/edge states span the bulk gap",
-          'Protected by bulk <a class="concept-term-link" href="./concepts.html?from=sub-3-1#berry-z2">Z₂ invariant</a> and <a class="concept-term-link" href="./concepts.html?from=sub-3-1#backscattering-trs">time-reversal symmetry</a>',
+          'Protected by bulk <a class="concept-term-link" href="./concepts.html?from=sub-2-1#berry-z2">Z₂ invariant</a> and <a class="concept-term-link" href="./concepts.html?from=sub-2-1#backscattering-trs">time-reversal symmetry</a>',
           "Spin-up and spin-down carriers counter-propagate",
         ],
       },
@@ -165,7 +165,7 @@ export const SITE_CONFIG = {
       {
         id: "trs",
         tag: "Symmetry Protection",
-        title: '<a class="concept-term-link" href="./concepts.html?from=sub-3-3#backscattering-trs">Time-Reversal Symmetry</a>',
+        title: '<a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Time-Reversal Symmetry</a>',
         equation: "\\mathcal{T}^2 = -1 \\implies E(\\mathbf{k},\\uparrow) = E(-\\mathbf{k},\\downarrow)",
         description:
           "For spin-1/2 electrons, Kramers' theorem guarantees degenerate time-reversed pairs at invariant momenta, preventing a gap from opening without breaking \\(\\mathcal{T}\\).",
@@ -174,7 +174,7 @@ export const SITE_CONFIG = {
       {
         id: "backscattering",
         tag: "Transport Robustness",
-        title: '<a class="concept-term-link" href="./concepts.html?from=sub-3-3#backscattering-trs">Backscattering Immunity</a>',
+        title: '<a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Backscattering Immunity</a>',
         equation: "\\langle -\\mathbf{k}, \\downarrow | V_{\\text{non-mag}} | \\mathbf{k}, \\uparrow \\rangle = 0",
         description:
           "Reversing momentum \\(\\mathbf{k} \\to -\\mathbf{k}\\) requires flipping spin. Non-magnetic scalar disorder cannot flip spin, so 180° reflection is forbidden.",
@@ -183,7 +183,7 @@ export const SITE_CONFIG = {
       {
         id: "dirac",
         tag: "Surface Dispersion",
-        title: '<a class="concept-term-link" href="./concepts.html?from=sub-3-3#spin-momentum-locking">Spin-Momentum Locking</a>',
+        title: '<a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a>',
         equation: "H_{\\text{surf}}(\\mathbf{k}) = \\hbar v_F (\\sigma_x k_y - \\sigma_y k_x)",
         description:
           "Boundary states form a relativistic Dirac cone inside the bulk gap where electron spin is locked perpendicular to momentum.",
@@ -193,7 +193,7 @@ export const SITE_CONFIG = {
   },
 
   /* --------------------------------------------------------------------------
-   * SECTION 02 · TYPES & MATERIALS (MATERIALS TABLE + OTHER CLASSES)
+   * SECTION 03 · TYPES & MATERIALS (MATERIALS TABLE + OTHER CLASSES)
    * -------------------------------------------------------------------------- */
   materials: {
     tableHeaders: ["Material", "Class", "Bulk Gap", "Key Signature", "Reference"],
