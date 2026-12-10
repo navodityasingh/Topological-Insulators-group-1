@@ -30,7 +30,7 @@
     crossorigin="anonymous"
   ></script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261210a" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261210b" />
 </head>
 <body>
   <!-- ========================================================================
@@ -1606,7 +1606,6 @@
 
           <nav class="subnav-pills" aria-label="Section 05 subsections">
             <a href="#sub-5-1" class="subnav-pill" data-scroll-to="#sub-5-1">5.1 Drawbacks &amp; Challenges</a>
-            <a href="#sub-5-2" class="subnav-pill" data-scroll-to="#sub-5-2">5.2 Computational Scope</a>
           </nav>
         </header>
 
@@ -1766,67 +1765,6 @@
           </div>
         </div>
         <!-- /CONTENT SLOT: 5.1_FABRICATION_CHALLENGES -->
-
-        <!-- 5.2 Scope & Computational Limitations (Interactive Accordion) -->
-        <!-- CONTENT SLOT: 5.2_COMPUTATIONAL_LIMITS -->
-        <div id="sub-5-2" class="subsection-block" data-subsection="05 · Challenges &amp; Future › 5.2 Scope &amp; Limitations">
-          <div class="subsection-head">
-            <span class="sub-index">5.2</span>
-            <h3 class="subsection-title">Scope &amp; Computational Limitations</h3>
-          </div>
-
-          <div class="accordion-stack" id="limitations-accordion">
-            <details class="limit-item" open>
-              <summary class="limit-summary">
-                <span>1. Bulk-Only DFT Setup (No Explicit Slab Supercell Run)</span>
-                <span class="mono-code">Z2Pack Bulk Invariant</span>
-              </summary>
-              <p class="limit-body">
-                Our Quantum ESPRESSO + Wannier90 + Z2Pack workflow proves the bulk topological
-                invariant \(\nu_0 = 1\) directly in 3D momentum space. Explicit surface Dirac cones
-                shown in our schematics are cited from literature rather than a multi-layer vacuum
-                slab supercell run.
-              </p>
-            </details>
-
-            <details class="limit-item">
-              <summary class="limit-summary">
-                <span>2. Unrelaxed Experimental Crystal Structure</span>
-                <span class="mono-code">Fixed Lattice Parameters</span>
-              </summary>
-              <p class="limit-body">
-                Calculations were performed using experimental rhombohedral Bi₂Se₃ lattice
-                constants without ionic or cell-volume relaxation (`vc-relax`), which can shift the
-                quantitative gap by a few tens of meV.
-              </p>
-            </details>
-
-            <details class="limit-item">
-              <summary class="limit-summary">
-                <span>3. No <code>projwfc.x</code> Orbital-Projected Fat-Band Check Yet</span>
-                <span class="mono-code">Planned Verification</span>
-              </summary>
-              <p class="limit-body">
-                While band inversion is evident in the SOC-on vs. SOC-off comparison and 30-orbital
-                Wannier90 projection, explicit atomic orbital weights (`Bi 6p` vs. `Se 4p`) via
-                `projwfc.x` are left as an immediate follow-up check.
-              </p>
-            </details>
-
-            <details class="limit-item">
-              <summary class="limit-summary">
-                <span>4. Weyl Semimetals &amp; Topological Superconductors via Literature</span>
-                <span class="mono-code">Scope Boundary</span>
-              </summary>
-              <p class="limit-body">
-                Original DFT and Wannier charge centre simulations focused solely on Bi₂Se₃; Weyl
-                semimetals (3.2) and topological superconductors (3.3) are synthesized from
-                published experimental and theoretical literature.
-              </p>
-            </details>
-          </div>
-        </div>
-        <!-- /CONTENT SLOT: 5.2_COMPUTATIONAL_LIMITS -->
       </div>
     </section>
 
@@ -1915,12 +1853,45 @@
           </div>
         </div>
         <!-- /CONTENT SLOT: 6.2_AUDIENCE_QUIZ -->
-
-        <footer class="site-footer">
-          <p class="mono-label" data-bind="summary.footerNote"></p>
-        </footer>
       </div>
     </section>
+
+    <!-- ======================================================================
+         REFERENCES & FURTHER READING (CLEAN FOOTER / COLLAPSIBLE DRAWER)
+         ====================================================================== -->
+    <!-- CONTENT SLOT: REFERENCES_FOOTER -->
+    <footer
+      id="section-references"
+      class="references-footer"
+      aria-labelledby="references-heading"
+    >
+      <div class="container">
+        <details class="references-section-drawer" id="references-drawer" open>
+          <summary class="references-drawer-summary">
+            <div class="references-drawer-title-group">
+              <span class="mono-index">REFERENCES</span>
+              <span class="meta-divider">/</span>
+              <h2 id="references-heading" class="references-heading">
+                References &amp; Sources
+              </h2>
+            </div>
+            <div class="references-drawer-meta">
+              <span class="mono-code" id="references-count-label">19 Sources</span>
+              <span class="references-chevron" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+
+          <div class="references-groups" id="references-groups">
+            <!-- Populated dynamically from REFERENCES_DATA in js/content.config.js -->
+          </div>
+        </details>
+
+        <div class="site-footer">
+          <p class="mono-label" data-bind="summary.footerNote"></p>
+        </div>
+      </div>
+    </footer>
+    <!-- /CONTENT SLOT: REFERENCES_FOOTER -->
   </main>
 
   <!-- ========================================================================
@@ -1976,6 +1947,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 
   <!-- Modular Application Scripts -->
-  <script type="module" src="./js/main.js?v=20261209a"></script>
+  <script type="module" src="./js/main.js?v=20261210a"></script>
 </body>
 </html>

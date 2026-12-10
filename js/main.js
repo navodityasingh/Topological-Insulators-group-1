@@ -1,4 +1,9 @@
-import { SITE_CONFIG, SLIDE_TINTS, QUIZ_QUESTIONS } from "./content.config.js?v=20261209a";
+import {
+  SITE_CONFIG,
+  SLIDE_TINTS,
+  QUIZ_QUESTIONS,
+  REFERENCES_DATA,
+} from "./content.config.js?v=20261210a";
 import {
   createBandInversionVisualizer,
   createTopologyMorphVisualizer,
@@ -169,6 +174,104 @@ function hydrateContent() {
       .map((item) => `<li>${item}</li>`)
       .join("");
   }
+
+  // Dedicated References Footer Section
+  renderReferences();
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderReferenceCitation(ref) {
+  if (ref.source) {
+    const sourceHtml = `<span class="reference-source">${escapeHtml(ref.source)}</span>`;
+    const titleHtml = ref.title ? ` — <em>${escapeHtml(ref.title)}</em>` : "";
+    return `${sourceHtml}${titleHtml}`;
+  }
+
+  const parts = [];
+  if (ref.authors) {
+    parts.push(`<span class="reference-authors">${escapeHtml(ref.authors)}</span>`);
+    if (ref.year) parts.push(`<span class="reference-year">(${escapeHtml(ref.year)}).</span>`);
+    if (ref.title) parts.push(`<em class="reference-title">${escapeHtml(ref.title)}</em>`);
+  } else {
+    if (ref.title) parts.push(`<em class="reference-title">${escapeHtml(ref.title)}</em>`);
+    if (ref.year) parts.push(`<span class="reference-year">(${escapeHtml(ref.year)}).</span>`);
+  }
+  if (ref.venue) parts.push(`<span class="reference-venue">${escapeHtml(ref.venue)}</span>`);
+  return parts.join(" ");
+}
+
+function renderReferences() {
+  const container = document.getElementById("references-groups");
+  const countLabel = document.getElementById("references-count-label");
+  if (!container || !Array.isArray(REFERENCES_DATA)) return;
+
+  if (countLabel) {
+    countLabel.textContent = `${REFERENCES_DATA.length} Sources`;
+  }
+
+  const groups = [];
+  const seenKeys = new Set();
+
+  REFERENCES_DATA.forEach((ref) => {
+    const dedupKey = (ref.url || `${ref.source || ref.authors || ""}|${ref.title || ""}|${ref.year || ""}`).toLowerCase();
+    if (seenKeys.has(dedupKey)) return;
+    seenKeys.add(dedupKey);
+
+    const cat = ref.category || "References";
+    let group = groups.find((g) => g.category === cat);
+    if (!group) {
+      group = { category: cat, items: [] };
+      groups.push(group);
+    }
+    group.items.push(ref);
+  });
+
+  let runningIndex = 0;
+  container.innerHTML = groups
+    .map((group) => {
+      const rowsHtml = group.items
+        .map((ref) => {
+          runningIndex += 1;
+          const numStr = String(runningIndex).padStart(2, "0");
+          const citationHtml = renderReferenceCitation(ref);
+          const linkHtml = ref.url
+            ? `<a class="reference-link" href="${escapeHtml(
+                ref.url
+              )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                ref.url
+              )} <span class="reference-ext" aria-hidden="true">↗</span></a>`
+            : "";
+
+          return `
+            <li class="reference-row">
+              <span class="reference-num">${numStr}</span>
+              <div class="reference-content">
+                <div class="reference-citation">${citationHtml}</div>
+                ${linkHtml}
+              </div>
+            </li>`;
+        })
+        .join("");
+
+      return `
+        <div class="references-group" role="region" aria-label="${escapeHtml(group.category)}">
+          <div class="references-group-head">
+            <h3 class="references-group-title">${escapeHtml(group.category)}</h3>
+            <span class="mono-code">${group.items.length}</span>
+          </div>
+          <ol class="references-ordered-list">
+            ${rowsHtml}
+          </ol>
+        </div>`;
+    })
+    .join("");
 }
 
 /* ============================================================================

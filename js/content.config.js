@@ -158,8 +158,8 @@ export const SITE_CONFIG = {
       target: "#section-05",
       title: "Challenges and Future",
       subtitle: "Drawbacks and Limitations",
-      summary: "Defects, fabrication, stability, phase control, commercialisation, and DFT scope limits.",
-      tag: "5.1 – 5.2",
+      summary: "Defects, fabrication, stability, phase control, and commercialisation.",
+      tag: "5.1",
     },
     {
       index: "06",
@@ -317,3 +317,178 @@ export const SITE_CONFIG = {
       "Topological Insulators Presentation · Press P for Presentation Focus Mode (↑ / ↓ to step slides).",
   },
 };
+
+/**
+ * Curated References & External Reading (Rendered in the bottom References section)
+ * Add, remove, or edit entries here; numbering updates automatically.
+ */
+export const REFERENCES_DATA = [
+  /* --------------------------------------------------------------------------
+   * Peer-Reviewed Papers & Reviews
+   * -------------------------------------------------------------------------- */
+  {
+    id: 1,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors:
+      "C. Grazianetti, R. Mantovan, E. Longo, H. J. W. Zandvliet, P. Bampoulis, Y. Pan, F. Li, X. Wang, P. Downey, & A. Molle",
+    year: "2026",
+    title: "Topological Materials and Related Applications.",
+    venue: "Advanced Electronic Materials, Wiley-VCH GmbH.",
+    url: "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aelm.202500832",
+  },
+  {
+    id: 2,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors:
+      "Y. Guo, X. Zhang, Z. Huang, J. Chen, Z. Luo, J. Zhang, J. Li, Z. Zhang, J. Zhao, X. Han, & H. Wu",
+    year: "2024",
+    title: "Quantum materials for spintronic applications.",
+    venue: "npj Spintronics, 2, Article 36, Springer Nature.",
+    url: "https://www.nature.com/articles/s44306-024-00038-z",
+  },
+  {
+    id: 3,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "X.-L. Qi & S.-C. Zhang",
+    year: "2011",
+    title: "Topological insulators and superconductors.",
+    venue: "Reviews of Modern Physics, 83, 1057–1110.",
+    url: "https://arxiv.org/abs/1008.2026",
+  },
+  {
+    id: 4,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "P. Roushan et al.",
+    year: "2009",
+    title: "Topological surface states protected from backscattering by chiral spin texture.",
+    venue: "Nature, 460, 1106–1109.",
+    url: "https://arxiv.org/abs/0908.1247",
+  },
+  {
+    id: 5,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "S. Kar & A. M. Jayannavar",
+    year: "2021",
+    title: "A Primer on Weyl Semimetals: Down the Discovery of Topological Phases.",
+    venue: "Asian Journal of Research and Reviews in Physics, 4(1), 34–45.",
+    url: "https://doi.org/10.9734/AJR2P/2021/v4i130136",
+  },
+  {
+    id: 6,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "M. Z. Hasan, S.-Y. Xu, I. Belopolski, & S.-M. Huang",
+    year: "2017",
+    title: "Discovery of Weyl Fermion Semimetals and Topological Fermi Arc States.",
+    venue: "Annual Review of Condensed Matter Physics, 8, 289–309.",
+    url: "https://doi.org/10.1146/annurev-conmatphys-031016-025225",
+  },
+  {
+    id: 7,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "",
+    year: "2021",
+    title: "Small Science",
+    venue: "",
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202100106",
+  },
+  {
+    id: 8,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "",
+    year: "2022",
+    title: "Progress, Advantages, and Challenges of Topological Material Catalysts",
+    venue: "Nanomaterials, 12.",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565853/#B3-nanomaterials-12-03522",
+  },
+  {
+    id: 9,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "",
+    year: "2020",
+    title:
+      "Challenges of Topological Insulator Research: Bi₂Te₃ Thin Films and Magnetic Heterostructures",
+    venue: "",
+    url: "",
+  },
+  {
+    id: 10,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "",
+    year: "2024",
+    title: "A Programmable Topological Photonic Chip",
+    venue: "",
+    url: "",
+  },
+  {
+    id: 11,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "",
+    year: "2020",
+    title: "Terahertz Topological Photonics for On-Chip Communication",
+    venue: "",
+    url: "",
+  },
+  {
+    id: 12,
+    category: "Peer-Reviewed Papers & Reviews",
+    authors: "",
+    year: "2023",
+    title:
+      "Experimental Demonstration of Position-Controllable Topological Interface States in High-Frequency Kitaev Topological Integrated Circuits",
+    venue: "",
+    url: "",
+  },
+
+  /* --------------------------------------------------------------------------
+   * Research Institutions & Educational Resources
+   * -------------------------------------------------------------------------- */
+  {
+    id: 13,
+    category: "Research Institutions & Educational Resources",
+    source: "Stanford ARPES",
+    title: "Topological Materials",
+    url: "https://arpes.stanford.edu/research/quantum-materials/topological-materials",
+  },
+  {
+    id: 14,
+    category: "Research Institutions & Educational Resources",
+    source: "University of Leeds Condensed Matter",
+    title: "Topological Materials",
+    url: "https://condensed-matter.leeds.ac.uk/research/topological-materials/",
+  },
+  {
+    id: 15,
+    category: "Research Institutions & Educational Resources",
+    source: "Max Planck Institute (CPfS)",
+    title: "Topological Materials (Shekhar Group)",
+    url: "https://www.cpfs.mpg.de/shekhar",
+  },
+  {
+    id: 16,
+    category: "Research Institutions & Educational Resources",
+    source: "Max Planck Society",
+    title: "Everything is Topological",
+    url: "https://www.mpg.de/18670318/everything-is-topological",
+  },
+  {
+    id: 17,
+    category: "Research Institutions & Educational Resources",
+    source: "NIST",
+    title: "Quantum Anomalous Hall Effect Theory",
+    url: "https://www.nist.gov/programs-projects/quantum-anomalous-hall-effect-theory",
+  },
+  {
+    id: 18,
+    category: "Research Institutions & Educational Resources",
+    source: "CECAM Workshop",
+    title: "Topological Materials",
+    url: "https://www.cecam.org/workshop-details/topological-materials-676",
+  },
+  {
+    id: 19,
+    category: "Research Institutions & Educational Resources",
+    source: "TeachUA",
+    title: "Topological Quantum Matter Explained",
+    url: "https://teachua.com/education/topological-quantum-matter-explained-what-makes-some-materials-untearab",
+  },
+];

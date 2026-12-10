@@ -2411,43 +2411,204 @@ body.is-at-hero .scroll-progress-bar {
   word-break: break-all;
 }
 
-/* Section 05.2 Scope & Computational Limitations Accordion */
-.accordion-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+/* Dedicated References Footer & Collapsible Drawer (After Section 06) */
+.references-footer {
+  background-color: var(--bg-light);
+  color: var(--ink-primary);
+  border-top: 1px solid var(--border-subtle);
+  padding: clamp(3rem, 5vh, 4.25rem) 0 4.5rem;
 }
 
-.limit-item {
+.references-section-drawer {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.5rem;
   box-shadow: var(--shadow-editorial);
 }
 
-.limit-summary {
+.references-drawer-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  font-weight: 600;
-  font-size: 0.98rem;
+  gap: 0.75rem 1.25rem;
   cursor: pointer;
   list-style: none;
+  user-select: none;
 }
 
-.limit-summary::-webkit-details-marker {
+.references-drawer-summary::-webkit-details-marker {
   display: none;
 }
 
-.limit-body {
-  margin: 0.85rem 0 0 0;
-  padding-top: 0.75rem;
+.references-drawer-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.references-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.references-drawer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink-muted);
+}
+
+.references-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.references-section-drawer[open] .references-chevron {
+  transform: rotate(180deg);
+}
+
+.references-drawer-summary:hover .references-chevron {
+  background: var(--bg-tinted);
+  border-color: var(--border-strong);
+}
+
+.references-groups {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.references-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.references-group-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.references-ordered-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.reference-row {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.reference-row:hover {
+  background: var(--bg-light);
+  border-color: var(--border-subtle);
+}
+
+.reference-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.reference-citation {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.reference-source {
+  font-weight: 600;
+}
+
+.reference-authors {
+  color: var(--ink-primary);
+}
+
+.reference-year {
   color: var(--ink-secondary);
-  font-size: 0.94rem;
+}
+
+.reference-venue {
+  color: var(--ink-secondary);
+}
+
+.reference-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  word-break: break-all;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.reference-link:hover {
+  color: var(--ink-primary);
+  text-decoration-color: var(--ink-primary);
+}
+
+.reference-ext {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+}
+
+.references-footer .site-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
 }
 
 /* Section 06 Summary Takeaways & Interactive Quiz */
