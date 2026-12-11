@@ -30,7 +30,7 @@
     crossorigin="anonymous"
   ></script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=20261210c" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261211a" />
 </head>
 <body>
   <!-- ========================================================================
@@ -646,10 +646,6 @@
             <span class="sub-index">2.3</span>
             <h3 class="subsection-title">Core Quantum Mechanics</h3>
           </div>
-          <div class="bento-grid" id="properties-bento-grid" style="margin-bottom: 1.75rem;">
-            <!-- 3 Bento Cards populated from SITE_CONFIG.properties.cards -->
-          </div>
-
           <div class="physics-concepts-grid">
             <article class="concept-card">
               <div class="card-top">
@@ -659,6 +655,9 @@
               <h4 class="card-subtitle">
                 <a class="concept-term-link" href="./concepts.html?from=sub-2-3#soc-dirac">Spin-Orbit Coupling (SOC)</a>
               </h4>
+              <div class="formula-box">
+                \[ H_{\text{SOC}} = \frac{\hbar}{4m^2c^2}\vec{\sigma} \cdot (\nabla V(\vec{r}) \times \vec{p}) \propto \vec{\sigma} \cdot (\vec{p} \times \vec{E}) \]
+              </div>
               <p class="card-body">
                 Spin-orbit coupling is the interaction between an electron's spin and its orbital
                 motion. It is particularly strong in materials containing heavy elements such as
@@ -669,14 +668,18 @@
               </p>
             </article>
 
-            <article class="concept-card">
+            <article class="concept-card concept-card--highlighted">
+              <div class="bento-diagram" data-property-diagram="dirac"></div>
               <div class="card-top">
-                <span class="phase-badge phase-badge--cyan">Helical Texture</span>
+                <span class="phase-badge phase-badge--cyan">Helical Texture · Surface Dispersion</span>
                 <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
                 <a class="concept-term-link" href="./concepts.html?from=sub-2-3#spin-momentum-locking">Spin-Momentum Locking</a>
               </h4>
+              <div class="formula-box">
+                \[ H_{\text{surf}}(\mathbf{k}) = \hbar v_F (\sigma_x k_y - \sigma_y k_x) \]
+              </div>
               <p class="card-body">
                 The spin orientation of an electron is related to its direction of movement.
                 Electrons travelling in opposite directions generally have opposite spin
@@ -686,6 +689,7 @@
                 associated with specific spin orientations. This makes it useful for studying spin
                 currents and developing spintronic devices.
               </p>
+              <div class="bento-highlight">Linear dispersion E ∝ |k| verified via ARPES.</div>
             </article>
 
             <article class="concept-card">
@@ -696,6 +700,9 @@
               <h4 class="card-subtitle">
                 <a class="concept-term-link" href="./concepts.html?from=sub-2-3#band-inversion">Band Inversion</a>
               </h4>
+              <div class="formula-box">
+                \[ \text{Energy}(p\text{-orbital}) > \text{Energy}(s\text{-orbital}) \quad (\text{SOC-Driven Parity Flip}) \]
+              </div>
               <p class="card-body">
                 Band inversion occurs when the normal ordering of electronic energy bands is
                 reversed. Strong spin-orbit coupling can cause this change in certain materials,
@@ -714,6 +721,9 @@
               <h4 class="card-subtitle">
                 <a class="concept-term-link" href="./concepts.html?from=sub-2-3#berry-z2">Topological Invariants</a>
               </h4>
+              <div class="formula-box">
+                \[ \vec{\Omega}_n(\vec{k}) = \nabla_{\vec{k}} \times \vec{A}_n(\vec{k}), \qquad C \in \mathbb{Z}, \quad \nu \in \mathbb{Z}_2 = \{0, 1\} \]
+              </div>
               <p class="card-body" style="margin-bottom: 0.5rem;">
                 These are mathematical quantities used to distinguish different topological phases of
                 matter.
@@ -741,6 +751,9 @@
               <h4 class="card-subtitle">
                 <a class="concept-term-link" href="./concepts.html?from=sub-2-3#bulk-boundary">Bulk-Boundary Correspondence</a>
               </h4>
+              <div class="formula-box">
+                \[ \nu_{\text{bulk}} = 1 \;\longleftrightarrow\; \nu_{\text{outside}} = 0 \;\implies\; E_g(\text{interface}) = 0 \]
+              </div>
               <p class="card-body">
                 This principle explains why conducting states can appear at the boundary between
                 materials with different topological properties. It helps explain how a material can
@@ -750,14 +763,21 @@
               </p>
             </article>
 
-            <article class="concept-card">
+            <article class="concept-card concept-card--highlighted">
+              <div class="bento-diagram-pair">
+                <div class="bento-diagram" data-property-diagram="trs"></div>
+                <div class="bento-diagram" data-property-diagram="backscattering"></div>
+              </div>
               <div class="card-top">
-                <span class="phase-badge">TRS Protection</span>
+                <span class="phase-badge">TRS Protection · Transport Robustness</span>
                 <a class="mono-code concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Concepts →</a>
               </div>
               <h4 class="card-subtitle">
-                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Suppression of Backscattering</a>
+                <a class="concept-term-link" href="./concepts.html?from=sub-2-3#backscattering-trs">Suppression of Backscattering &amp; Time-Reversal Symmetry</a>
               </h4>
+              <div class="formula-box">
+                \[ \mathcal{T}^2 = -1 \implies E(\mathbf{k},\uparrow) = E(-\mathbf{k},\downarrow), \qquad \langle -\mathbf{k}, \downarrow | V_{\text{non-mag}} | \mathbf{k}, \uparrow \rangle = 0 \]
+              </div>
               <p class="card-body">
                 Backscattering occurs when electrons are scattered into states travelling in the
                 opposite direction. In time-reversal-symmetric topological insulators,
@@ -766,6 +786,7 @@
                 disturbances. As a result, electrons can maintain their direction of movement more
                 effectively than in conventional conducting materials under suitable conditions.
               </p>
+              <div class="bento-highlight">Broken only by magnetic impurities or external B-fields · Wave packets route cleanly around vacancies and corners.</div>
             </article>
           </div>
         </div>
@@ -1115,22 +1136,21 @@
 
               <!-- Right Column: Dedicated Visual Frames for Weyl Semimetal Figures -->
               <div class="weyl-media-column">
-                <!-- Figure 1: Weyl Cones & Chirality -->
+                <!-- Figure 1: Band Dispersion Comparison (Normal Semiconductor vs Weyl Semimetal) -->
                 <figure class="weyl-figure-card">
                   <div class="weyl-figure-header">
-                    <span class="mono-label">FIGURE 3.2A · BULK WEYL CONES</span>
-                    <span class="mono-code">./assets/weyl_semimetal.png</span>
+                    <span class="mono-label">FIGURE 3.2A · BAND DISPERSION COMPARISON</span>
+                    <span class="mono-code">Normal Semiconductor vs. Weyl Semimetal</span>
                   </div>
                   <div class="weyl-figure-frame" data-media-slot="3.2_WEYL_IMAGE">
                     <!-- IMAGE SLOT: 3.2_WEYL_IMAGE -->
                     <img
-                      src="./assets/weyl_semimetal.png"
-                      alt="Weyl semimetal linear cone dispersion showing paired Weyl points of opposite chirality"
+                      src="./assets/weyl_semimetal_bands.jpg"
+                      alt="Comparison between a normal semiconductor parabolic band gap and a Weyl semimetal linear cone band crossing"
                       class="weyl-figure-img"
                       data-slot-img
-                      hidden
                     />
-                    <div class="weyl-figure-placeholder" data-slot-placeholder>
+                    <div class="weyl-figure-placeholder" data-slot-placeholder hidden>
                       <svg
                         class="weyl-diagram-svg"
                         viewBox="0 0 420 200"
@@ -1155,8 +1175,9 @@
                     </div>
                   </div>
                   <figcaption class="weyl-figure-caption">
-                    Linear 3D Weyl cones meeting at isolated momentum-space nodes \(W^+\) and \(W^-\)
-                    of opposite chirality (Berry-curvature source and sink).
+                    Comparison between a normal semiconductor with a finite parabolic band gap
+                    (\(E_g\)) and a Weyl semimetal whose conduction and valence bands cross linearly
+                    at a gapless Weyl node.
                   </figcaption>
                 </figure>
 
@@ -1991,6 +2012,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 
   <!-- Modular Application Scripts -->
-  <script type="module" src="./js/main.js?v=20261210b"></script>
+  <script type="module" src="./js/main.js?v=20261211a"></script>
 </body>
 </html>

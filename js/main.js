@@ -109,23 +109,13 @@ function hydrateContent() {
       .join("");
   }
 
-  // Section 02.3: 3-Column Bento Grid
-  const bentoGrid = document.getElementById("properties-bento-grid");
-  if (bentoGrid) {
-    bentoGrid.innerHTML = SITE_CONFIG.properties.cards
-      .map(
-        (card) => `
-        <article class="bento-card">
-          <div class="bento-diagram">${getPropertyDiagramSVG(card.id)}</div>
-          <span class="mono-label">${card.tag}</span>
-          <h4 class="card-subtitle">${card.title}</h4>
-          <div class="formula-box">\\[${card.equation}\\]</div>
-          <p class="card-body">${card.description}</p>
-          <div class="bento-highlight">${card.highlight}</div>
-        </article>`
-      )
-      .join("");
-  }
+  // Section 02.3: Hydrate merged Core Quantum Mechanics diagrams
+  document.querySelectorAll("[data-property-diagram]").forEach((container) => {
+    const diagramId = container.dataset.propertyDiagram;
+    if (diagramId) {
+      container.innerHTML = getPropertyDiagramSVG(diagramId);
+    }
+  });
 
   // Section 03.1: Materials Table
   const thead = document.getElementById("materials-thead");

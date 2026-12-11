@@ -2097,6 +2097,23 @@ body.is-at-hero .scroll-progress-bar {
   gap: 1.35rem;
 }
 
+.physics-concepts-grid .concept-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bento-diagram-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.bento-diagram-pair .bento-diagram {
+  height: 145px;
+  padding: 0.5rem;
+}
+
 .physics-sublist {
   margin: 0.5rem 0 0 0;
   padding-left: 1.15rem;
